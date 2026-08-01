@@ -2,12 +2,11 @@
 ---
 
 /*
- *    Minimal Mistakes Jekyll Theme
+ *  Site styles.
  *
- *  - Michael Rose
- *  - mademistakes.com
- *  - https://twitter.com/mmistakes
- *
+ *  Built on the Minimal Mistakes Jekyll theme by Michael Rose
+ *  (https://mademistakes.com/work/minimal-mistakes-jekyll-theme/),
+ *  with site-specific overrides in _sass/_custom.scss.
 */
 
 @import "vendor/breakpoint/breakpoint"; // media query mixins
@@ -36,6 +35,10 @@
 
 @import "vendor/font-awesome/fontawesome";
 @import "vendor/font-awesome/solid";
+@import "vendor/font-awesome/regular";
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
+
+@import "custom"; // site-specific overrides, loaded last so they win
+
 @import "print";

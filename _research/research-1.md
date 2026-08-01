@@ -1,16 +1,15 @@
 ---
-title: "Map Learning, Localization and Navigation using AI"
-#excerpt: "<br/><img src='/images/500x300.png'>"
-excerpt: Using deep neural networks to achieve localization task. 
-collection: portfolio
+title: "Map Learning, Localization and Navigation"
+excerpt: "Learning map representations that let an agent localize and navigate from its own motion."
+collection: research
 ---
 
-<br>
-**Brief description:** 
+**Overview**
 
-Physical space and psychological space 
+How does an agent know where it is? This line of work asks how a map can be *learned* rather
+than measured — building representations of space that support localization and navigation
+directly from an agent's own motion, without GPS.
 
-
-
-<br>
-**Publications:** 
+The projects below explore that question from several directions: topological map
+representations, trajectory-based localization with sequence models, and geometric
+reconstruction from imagery.

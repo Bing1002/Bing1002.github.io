@@ -1,0 +1,1029 @@
+/* ==========================================================================
+   CUSTOM
+   Site-specific refinements layered on top of the base theme.
+   Imported last so these rules win.
+   ========================================================================== */
+
+/*
+   Theme tokens
+   ========================================================================== */
+
+:root {
+  --surface: #{$background-color};
+  --surface-muted: #{$muted-background-color};
+  --surface-raised: #ffffff;
+  --text: #{$text-color};
+  --text-muted: #{$muted-text-color};
+  --text-strong: #{$darker-gray};
+  --border: #{$border-color};
+  --border-strong: #{mix($light-gray, $lighter-gray, 40%)};
+  --accent: #{$accent-color};
+  --accent-hover: #{mix(#000, $accent-color, 18%)};
+  --accent-soft: #{rgba($accent-color, 0.09)};
+  --code-bg: #{$code-background-color};
+  --shadow: #{$box-shadow};
+  --shadow-lifted: #{$box-shadow-lifted};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #11161d;
+    --surface-muted: #161d26;
+    --surface-raised: #19212b;
+    --text: #d3dae3;
+    --text-muted: #949fae;
+    --text-strong: #f1f5f9;
+    --border: #263141;
+    --border-strong: #33404f;
+    --accent: #6fb3e0;
+    --accent-hover: #93c8ec;
+    --accent-soft: rgba(111, 179, 224, 0.14);
+    --code-bg: #161d26;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-lifted: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/*
+   Base
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  /* the reset hardcodes a white background here; without this, overscroll and
+     the native scrollbar stay light in dark mode */
+  background-color: var(--surface);
+  color-scheme: light dark;
+}
+
+/* Replaces the theme's absolute-positioned "sticky footer" hack with a flex
+   column, so the footer can never overlap tall content. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+
+  &:visited { color: var(--accent); }
+  &:hover,
+  &:focus-visible { color: var(--accent-hover); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.6em 1em;
+  background: var(--surface-raised);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 0 0 $border-radius 0;
+
+  &:focus {
+    left: 0;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-strong);
+  letter-spacing: -0.011em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+/*
+   Masthead / navigation
+   ========================================================================== */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(150%) blur(12px);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+
+  @media (prefers-color-scheme: dark) {
+    background-color: rgba(17, 22, 29, 0.85);
+  }
+
+  &__inner-wrap {
+    padding: 0.6em 1em;
+    font-family: $global-font-family;
+  }
+}
+
+.greedy-nav {
+  background: transparent;
+
+  a {
+    color: var(--text-muted);
+    font-size: $type-size-6;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.5em 0.75em;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      color: var(--text-strong);
+      background-color: var(--surface-muted);
+    }
+  }
+
+  .visible-links {
+    li:first-child a {
+      color: var(--text-strong);
+      font-size: $type-size-4;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      padding-left: 0;
+
+      &:hover { background: transparent; color: var(--accent); }
+    }
+
+    a:before {
+      display: none; /* replaced by the pill hover state above */
+    }
+  }
+
+  .hidden-links {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: $border-radius;
+    box-shadow: var(--shadow-lifted);
+
+    a { color: var(--text-muted); }
+    a:hover { color: var(--text-strong); }
+
+    &:before { border-bottom-color: var(--border); }
+    &:after { border-bottom-color: var(--surface-raised); }
+  }
+
+  button {
+    background-color: transparent;
+
+    .navicon,
+    .navicon:before,
+    .navicon:after {
+      background-color: var(--text-muted);
+    }
+  }
+}
+
+/*
+   Layout
+   ========================================================================== */
+
+#main {
+  width: 100%;
+  margin-top: 2.5em;
+  margin-bottom: 1em;
+}
+
+.page {
+  @include breakpoint($large) {
+    /* The theme's suffix(2 of 12) reserves a right sidebar this site does not
+       have, squeezing posts to ~54 characters and making them narrower than the
+       archive pages. The measure is capped on .page__content instead. */
+    padding-right: 0;
+  }
+}
+
+/*
+   Author profile (sidebar)
+   ========================================================================== */
+
+.sidebar {
+  @include breakpoint($large) {
+    padding-right: 1.5em;
+  }
+}
+
+/* Below the sidebar breakpoint the theme lays the profile out as a table row
+   and hides the links behind a "Follow" button. Flex + always-visible links
+   is simpler and works without JS. */
+.author__profile {
+  @include breakpoint(max-width $large) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25em;
+    padding-bottom: 1.5em;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.author__avatar {
+  display: block;
+  width: auto;
+
+  img {
+    display: block;
+    width: 88px;
+    max-width: none;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface-muted);
+  }
+
+  @include breakpoint($large) {
+    img { width: 100%; max-width: 160px; }
+  }
+}
+
+.author__content {
+  display: block;
+  flex: 1 1 12em;
+  padding-left: 0;
+  padding-right: 0;
+  line-height: inherit;
+}
+
+.sidebar .author__name {
+  margin: 0;
+  font-size: $type-size-4;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+
+  @include breakpoint($large) {
+    margin-top: 1em;
+  }
+}
+
+.sidebar .author__bio {
+  margin: 0.35em 0 0;
+  color: var(--text-muted);
+  font-size: $type-size-6;
+  line-height: 1.5;
+}
+
+.author__urls-wrapper {
+  display: block;
+  position: static;
+  cursor: default;
+
+  @include breakpoint(max-width $large) {
+    flex: 1 1 100%;
+  }
+
+  button { display: none; }
+
+  li {
+    padding: 0.3em 0;
+    color: var(--text-muted);
+    font-size: $type-size-6;
+    white-space: nowrap;
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  }
+
+  i, .fa, .fas, .fab, .far {
+    color: var(--text-muted);
+    margin-right: 0.35em;
+  }
+}
+
+.author__urls {
+  /* The theme sets z-index:-1 for the mobile "Follow" dropdown and never resets
+     it. With the wrapper no longer positioned, that drops the list behind the
+     wrapper div, which then swallows every click. */
+  z-index: auto;
+
+  @include breakpoint(max-width $large) {
+    display: block;
+    position: static;
+    width: auto;
+    margin: 0.9em 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &:before, &:after { display: none; }
+
+    li {
+      display: inline-block;
+      margin-right: 1.25em;
+      padding: 0;
+    }
+  }
+}
+
+/*
+   Page content
+   ========================================================================== */
+
+.page__title {
+  font-size: $type-size-1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.4em;
+}
+
+.page__lead {
+  max-width: 42em;
+  color: var(--text-muted);
+  font-size: $type-size-4;
+  line-height: 1.55;
+  margin-bottom: 2em;
+}
+
+.page__meta {
+  color: var(--text-muted);
+  font-size: $type-size-6;
+
+  span + span:before {
+    content: "\00b7";
+    margin: 0 0.5em;
+  }
+}
+
+.page__citation {
+  color: var(--text-muted);
+  font-size: $type-size-6;
+}
+
+.page__content {
+  font-size: 1.0625em;
+  line-height: 1.7;
+
+  /* cap the measure so long paragraphs stay readable on wide screens */
+  > p, > ul, > ol, > dl, > blockquote, > h2, > h3, > h4, > h5, > h6 {
+    max-width: 46em;
+  }
+
+  p, li {
+    color: var(--text);
+  }
+
+  > p:first-of-type {
+    font-size: 1.06em;
+  }
+
+  h2 {
+    margin-top: 2em;
+    padding-bottom: 0.35em;
+    font-size: $type-size-2;
+    font-weight: 650;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h3 {
+    margin-top: 1.75em;
+    font-size: $type-size-3;
+    font-weight: 650;
+  }
+
+  h4, h5, h6 {
+    margin-top: 1.5em;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft);
+    text-decoration-thickness: 1.5px;
+    transition: text-decoration-color 0.15s ease;
+
+    &:hover { text-decoration-color: currentColor; }
+  }
+
+  ol, ul {
+    margin-bottom: 1.3em;
+
+    li { margin-bottom: 0.4em; }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    margin: 1.5em 0;
+    border: 1px solid var(--border);
+    border-radius: $border-radius;
+    background: var(--surface-muted);
+  }
+
+  blockquote {
+    margin: 1.5em 0;
+    padding: 0.25em 0 0.25em 1.25em;
+    border-left: 3px solid var(--accent);
+    color: var(--text-muted);
+    font-style: normal;
+  }
+
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.12em 0.35em;
+    font-size: 0.875em;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: $border-radius;
+    padding: 1em;
+    overflow-x: auto;
+
+    code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+  }
+
+  /* Scroll wide tables inside their own box. width:max-content keeps the header
+     row and the body rows the same width — with width:100% the header stretches
+     to the container while the rows size to content. */
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-color: var(--border);
+  }
+
+  /* Wide display equations scroll inside their own box rather than
+     forcing the page to scroll sideways. */
+  mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35em 0;
+  }
+}
+
+/* PDF viewer on the CV page */
+.pdf-embed {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 500px;
+  margin-top: 2em;
+  border: 1px solid var(--border);
+  border-radius: $border-radius;
+  background: var(--surface-muted);
+}
+
+/*
+   Figures, diagrams and embedded media
+   ========================================================================== */
+
+.page__content {
+  /* _base.scss makes every <figure> a flex row so galleries of images sit side
+     by side. That turns a single wrapped diagram into a flex item, which
+     shrink-to-fits instead of filling the column. This site has no galleries. */
+  figure {
+    display: block;
+    margin: 2em 0;
+    padding: 0;
+  }
+
+  figure img,
+  figure svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+  }
+
+  figcaption {
+    margin-top: 0.85em;
+    color: var(--text-muted);
+    font-size: $type-size-6;
+    line-height: 1.5;
+    text-align: center;
+
+    a { color: var(--text-muted); }
+  }
+
+  /* Inline SVG diagrams: theme-aware, capped so a small viewBox is not blown up
+     across a wide column. */
+  figure svg.figure-svg {
+    width: 100%;
+    height: auto;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+/* Below the cap, keep the diagram legible by letting it scroll inside the
+   figure rather than shrinking its type to nothing. */
+.figure-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+
+  .figure-svg {
+    min-width: 400px;
+  }
+}
+
+/* Shared vocabulary for the inline SVG diagrams, so each figure file carries
+   geometry only and picks up theme colours from here. `currentColor` on the
+   element drives strokes and arrowheads. */
+.figure-svg {
+  color: var(--border-strong);
+  font-family: $global-font-family;
+
+  .fs-box {
+    fill: var(--surface-muted);
+    stroke: currentColor;
+    stroke-width: 1.25;
+  }
+
+  .fs-box--accent {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+  }
+
+  .fs-box--plain {
+    fill: none;
+    stroke: currentColor;
+    stroke-dasharray: 4 4;
+  }
+
+  .fs-t {
+    fill: var(--text-strong);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .fs-t--sub {
+    fill: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  .fs-t--label {
+    fill: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .fs-t--stage {
+    fill: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+  }
+
+  .fs-t--accent { fill: var(--accent); }
+
+  .fs-flow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .fs-flow--accent { stroke: var(--accent); }
+  .fs-flow--dashed { stroke-dasharray: 5 4; }
+
+  /* Marker fills: `context-stroke` would inherit the line colour automatically
+     but is not supported everywhere, so arrowheads are coloured explicitly. */
+  .fs-head { fill: currentColor; }
+  .fs-head--accent { fill: var(--accent); }
+
+  .fs-axis {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  --fs-x: #d1495b;
+  --fs-y: #3f9c53;
+  --fs-z: #1d6fa5;
+
+  @media (prefers-color-scheme: dark) {
+    --fs-x: #e8788a;
+    --fs-y: #6cc47f;
+    --fs-z: #6fb3e0;
+  }
+
+  .fs-x { stroke: var(--fs-x); }
+  .fs-y { stroke: var(--fs-y); }
+  .fs-z { stroke: var(--fs-z); }
+  .fs-fill-x { fill: var(--fs-x); }
+  .fs-fill-y { fill: var(--fs-y); }
+  .fs-fill-z { fill: var(--fs-z); }
+
+  .fs-dot { fill: var(--text-muted); }
+  .fs-dot--accent { fill: var(--accent); }
+}
+
+/* Motion in diagrams is decorative; respect the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  .figure-svg * {
+    animation: none !important;
+  }
+}
+
+/* Responsive 16:9 embeds (YouTube, Vimeo, local video). The theme also loads
+   fitVids, which handles bare iframes; this covers the rest. */
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 2em 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: $border-radius;
+  background: var(--surface-muted);
+
+  iframe, video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.page__content video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: $border-radius;
+}
+
+/*
+   Code blocks
+   ========================================================================== */
+
+div.highlighter-rouge,
+figure.highlight {
+  background-color: var(--code-bg);
+  border-color: var(--border);
+  box-shadow: none;
+
+  /* The theme stamps a corner badge with content "\f121" in font-family
+     "fontawesome" — the Font Awesome *4* family name. This site ships FA5
+     ("Font Awesome 5 Free"), so the glyph never resolves and the badge renders
+     as an empty light-grey square, which also stays light in dark mode. */
+  &:before {
+    display: none;
+  }
+
+  .highlight {
+    background: transparent;
+    overflow-x: auto;
+  }
+
+  pre, code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+}
+
+/*
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 0.6em 1.15em;
+  font-size: $type-size-6;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover { transform: translateY(-1px); }
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: #fff;
+
+  &:hover, &:visited:hover { background-color: var(--accent-hover); color: #fff; }
+  &:visited { color: #fff; }
+}
+
+/*
+   Archive lists (blog, teaching)
+   ========================================================================== */
+
+.archive {
+  @include breakpoint($large) {
+    padding-right: 0;
+  }
+}
+
+.list__item {
+  padding: 1.5em 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child { border-bottom: 0; }
+}
+
+.archive__subtitle {
+  margin: 2.25em 0 0;
+  padding-bottom: 0.35em;
+  color: var(--text-muted);
+  font-size: $type-size-6;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+.archive__item-title {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+  font-size: $type-size-3;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  border-bottom: 0;
+
+  a {
+    color: var(--text-strong);
+    text-decoration: none;
+
+    &:hover { color: var(--accent); }
+  }
+}
+
+.archive__item-meta {
+  margin: 0 0 0.5em;
+  color: var(--text-muted);
+  font-size: $type-size-6;
+}
+
+.archive__item-excerpt {
+  max-width: 46em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: $type-size-5;
+  line-height: 1.6;
+}
+
+/*
+   Research card grid
+   ========================================================================== */
+
+/* One project per row: figure on the left, text on the right. */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+  margin: 2em 0 1em;
+}
+
+.card-list .card {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lifted);
+    border-color: var(--border-strong);
+    text-decoration: none;
+  }
+
+  /* stack the figure above the text on narrow screens */
+  @include breakpoint(max-width $small) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card__media {
+  display: block;
+  overflow: hidden;
+  min-height: 100%;
+  /* figures are diagrams on white, so keep the plate white in both themes */
+  background: #fff;
+  border-right: 1px solid var(--border);
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 145px;
+    /* contain, not cover: these are figures, cropping loses information */
+    object-fit: contain;
+    padding: 0.5em;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    display: block;
+  }
+
+  @include breakpoint(max-width $small) {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+
+    img { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+  }
+}
+
+/* keeps the row even when a project has no figure */
+.card__media--blank {
+  background:
+    linear-gradient(135deg, var(--accent-soft), transparent 60%),
+    repeating-linear-gradient(45deg, var(--surface-muted), var(--surface-muted) 10px, var(--surface-raised) 10px, var(--surface-raised) 20px);
+
+  @include breakpoint(max-width $small) {
+    min-height: 90px;
+  }
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25em 1.5em;
+}
+
+.card__title {
+  display: block;
+  color: var(--text-strong);
+  font-size: $type-size-4;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.card__excerpt {
+  display: block;
+  margin-top: 0.5em;
+  color: var(--text-muted);
+  font-size: $type-size-6;
+  line-height: 1.55;
+}
+
+/*
+   Pagination between posts
+   ========================================================================== */
+
+.pagination {
+  margin-top: 2.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--border);
+
+  .pagination--pager {
+    border-radius: 6px;
+    border-color: var(--border);
+    color: var(--text-muted);
+    font-size: $type-size-6;
+    font-weight: 600;
+
+    &:hover {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+      color: var(--text-strong);
+    }
+
+    &.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+}
+
+/*
+   Footer
+   ========================================================================== */
+
+.page__footer {
+  position: static;
+  float: none;
+  width: auto;
+  margin-top: auto; /* pushed to the bottom by the body flex column */
+  padding-top: 1.75em;
+  background: var(--surface-muted);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+
+  footer {
+    max-width: $large;
+    margin: 0 auto;
+    padding: 0 1em 1.75em;
+
+    @include breakpoint($x-large) {
+      max-width: $x-large;
+    }
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+
+    &:hover { color: var(--accent); text-decoration: underline; }
+  }
+
+  .fas, .fab, .far, .fal {
+    color: var(--text-muted);
+  }
+}
+
+.page__footer-copyright {
+  margin: 0;
+  font-size: $type-size-7;
+  color: var(--text-muted);
+}
+
+/*
+   Dark mode fixes for theme components that hardcode light colours
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  .page__content {
+    img {
+      /* keep light figures legible against a dark page */
+      background: #fff;
+      padding: 0.5em;
+    }
+  }
+
+  .highlight,
+  div.highlighter-rouge,
+  figure.highlight {
+    background-color: var(--code-bg);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .highlight pre { background: transparent; }
+
+  table {
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  th {
+    background-color: var(--surface-muted);
+    border-color: var(--border);
+    color: var(--text-strong);
+  }
+
+  td { border-color: var(--border); }
+
+  tbody tr:nth-child(even) { background-color: var(--surface-muted); }
+
+  .author__avatar img { background: var(--surface-muted); }
+}
+
+/*
+   Taxonomy chips
+   ========================================================================== */
+
+.page__taxonomy-item {
+  display: inline-block;
+  margin: 0 0.4em 0.4em 0;
+  padding: 0.25em 0.65em;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: $type-size-7;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}

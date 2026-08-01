@@ -1,0 +1,49 @@
+<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="sm-t sm-d" class="figure-svg">
+  <title id="sm-t">What each sensor measures about a point</title>
+  <desc id="sm-d">A camera measures bearing only: the target lies somewhere along a ray, at
+    unknown range. A lidar measures bearing and range, fixing the point in space. A radar
+    measures bearing, range and radial velocity directly from Doppler, but with a much
+    wider angular beam.</desc>
+  <defs>
+    <marker id="sm-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="fs-head--accent"/>
+    </marker>
+  </defs>
+
+  <text x="12" y="18" class="fs-t fs-t--stage">CAMERA</text>
+  <path class="fs-box" d="M 20 120 l 0 -14 l 22 -9 l 0 32 z"/>
+  <line x1="44" y1="112" x2="168" y2="72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="44" y1="112" x2="168" y2="152" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path class="fs-flow fs-flow--accent" stroke-width="2" marker-end="url(#sm-arrow)" d="M 44 112 L 170 112"/>
+  <circle cx="96"  cy="112" r="3.5" class="fs-dot"/>
+  <circle cx="128" cy="112" r="3.5" class="fs-dot"/>
+  <circle cx="160" cy="112" r="3.5" class="fs-dot"/>
+  <text x="12" y="184" class="fs-t">Bearing only</text>
+  <text x="12" y="202" class="fs-t fs-t--sub">range is inferred, never</text>
+  <text x="12" y="218" class="fs-t fs-t--sub">measured — any dot fits</text>
+
+  <text x="205" y="18" class="fs-t fs-t--stage">LIDAR</text>
+  <path class="fs-box" d="M 205 104 h 26 v 26 h -26 z"/>
+  <path class="fs-flow fs-flow--accent" stroke-width="2" marker-end="url(#sm-arrow)" d="M 231 117 L 348 117"/>
+  <circle cx="352" cy="117" r="5" class="fs-dot--accent"/>
+  <line x1="231" y1="140" x2="352" y2="140" stroke="currentColor" stroke-width="1"/>
+  <line x1="231" y1="136" x2="231" y2="144" stroke="currentColor" stroke-width="1"/>
+  <line x1="352" y1="136" x2="352" y2="144" stroke="currentColor" stroke-width="1"/>
+  <text x="266" y="158" class="fs-t fs-t--sub">r ± 2 cm</text>
+  <text x="205" y="184" class="fs-t">Bearing + range</text>
+  <text x="205" y="202" class="fs-t fs-t--sub">direct metric 3D, but the</text>
+  <text x="205" y="218" class="fs-t fs-t--sub">beams thin out with range</text>
+
+  <text x="398" y="18" class="fs-t fs-t--stage">RADAR</text>
+  <path class="fs-box" d="M 398 104 h 26 v 26 h -26 z"/>
+  <path d="M 424 117 L 545 78 L 545 156 Z" class="fs-box" opacity="0.55"/>
+  <path class="fs-flow fs-flow--accent" stroke-width="2" marker-end="url(#sm-arrow)" d="M 424 117 L 520 117"/>
+  <circle cx="524" cy="117" r="5" class="fs-dot--accent"/>
+  <path class="fs-flow fs-flow--accent" stroke-width="2" marker-end="url(#sm-arrow)" d="M 528 106 L 552 96"/>
+  <text x="502" y="90" class="fs-t fs-t--label fs-t--accent">v_r</text>
+  <text x="398" y="184" class="fs-t">+ radial velocity</text>
+  <text x="398" y="202" class="fs-t fs-t--sub">measured in one scan; wide</text>
+  <text x="398" y="218" class="fs-t fs-t--sub">beam, sees through weather</text>
+</svg>

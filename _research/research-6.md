@@ -1,17 +1,16 @@
 ---
-title: "Camera Motion Estimation and Structure from Motion(SFM)"
-# excerpt: "Short description of portfolio item number 1<br/><img src='/images/500x300.png'>"
-excerpt: Recover camera pose and 3D structure from unstructured images based on consumer camera. 
-collection: portfolio
+title: "Camera Motion Estimation and Structure from Motion"
+excerpt: "Recovering camera pose and 3D scene structure from unstructured consumer-camera imagery."
+collection: research
+header:
+  teaser: sfm.png
 ---
 
-<br>
-**Brief Description:** 
+**Overview**
 
-This is an item in your portfolio. It can be have images or nice text. If you name the file .md, it will be parsed as markdown. If you name the file .html, it will be parsed as HTML. 
+Recovering camera pose and 3D scene structure from unordered image collections captured with
+consumer cameras: feature matching, relative orientation, incremental reconstruction and
+bundle adjustment. This is the classical multi-view geometry foundation that the
+learning-based localization and perception work builds on.
 
-<br/><img src='/images/sfm.png'>
-
-
-<br>
-**Publications:** 
+<img src="/images/sfm.png" alt="Structure from motion reconstruction">

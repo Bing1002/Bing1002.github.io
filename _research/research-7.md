@@ -1,16 +1,11 @@
 ---
 title: "Object Detection"
-#excerpt: "<br/><img src='/images/500x300.png'>"
-excerpt: Using deep neural networks to detect objects in a image or video. 
-collection: portfolio
+excerpt: "Detecting and localizing objects in images and video with deep networks."
+collection: research
 ---
 
-<br>
-**Brief description:** 
+**Overview**
 
-Object detection 
-
-
-
-<br>
-**Publications:** 
+Detecting and localizing objects in images and video with deep neural networks — covering
+anchor-based and anchor-free detectors, and in particular the label assignment strategies
+that decide which predictions are trained as positives.

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="ax-t ax-d" class="figure-svg">
+  <title id="ax-t">Three right-handed axis conventions</title>
+  <desc id="ax-d">The OpenCV camera frame has X right, Y down and Z into the scene. The
+    OpenGL camera frame has X right, Y up and Z out of the scene toward the viewer. The ROS
+    body frame, viewed from above, has X forward, Y to the left and Z up out of the page.
+    All three are right-handed; they disagree about which physical direction each axis
+    points.</desc>
+  <defs>
+    <marker id="ax-hx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fs-fill-x"/></marker>
+    <marker id="ax-hy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fs-fill-y"/></marker>
+  </defs>
+
+  <text x="12" y="18" class="fs-t fs-t--stage">OPENCV / COLMAP CAMERA</text>
+  <path class="fs-axis fs-x" marker-end="url(#ax-hx)" d="M 90 110 H 158"/>
+  <text x="164" y="115" class="fs-t fs-t--label fs-fill-x">X</text>
+  <path class="fs-axis fs-y" marker-end="url(#ax-hy)" d="M 90 110 V 172"/>
+  <text x="84" y="188" class="fs-t fs-t--label fs-fill-y">Y</text>
+  <circle cx="90" cy="110" r="11" class="fs-axis fs-z"/>
+  <path class="fs-axis fs-z" d="M 82 102 L 98 118 M 98 102 L 82 118"/>
+  <text x="60" y="88" class="fs-t fs-t--label fs-fill-z">Z</text>
+  <text x="20" y="208" class="fs-t fs-t--sub">Z into the page (into the scene)</text>
+
+  <text x="205" y="18" class="fs-t fs-t--stage">OPENGL CAMERA</text>
+  <path class="fs-axis fs-x" marker-end="url(#ax-hx)" d="M 280 140 H 348"/>
+  <text x="354" y="145" class="fs-t fs-t--label fs-fill-x">X</text>
+  <path class="fs-axis fs-y" marker-end="url(#ax-hy)" d="M 280 140 V 78"/>
+  <text x="274" y="70" class="fs-t fs-t--label fs-fill-y">Y</text>
+  <circle cx="280" cy="140" r="11" class="fs-axis fs-z"/>
+  <circle cx="280" cy="140" r="3" class="fs-fill-z"/>
+  <text x="250" y="118" class="fs-t fs-t--label fs-fill-z">Z</text>
+  <text x="205" y="208" class="fs-t fs-t--sub">Z out of the page (toward viewer)</text>
+
+  <text x="400" y="18" class="fs-t fs-t--stage">ROS BODY — REP-103</text>
+  <path class="fs-axis fs-x" marker-end="url(#ax-hx)" d="M 470 140 H 538"/>
+  <text x="500" y="132" class="fs-t fs-t--sub fs-fill-x">forward</text>
+  <text x="544" y="145" class="fs-t fs-t--label fs-fill-x">X</text>
+  <path class="fs-axis fs-y" marker-end="url(#ax-hy)" d="M 470 140 V 78"/>
+  <text x="464" y="70" class="fs-t fs-t--label fs-fill-y">Y</text>
+  <text x="410" y="92" class="fs-t fs-t--sub fs-fill-y">left</text>
+  <circle cx="470" cy="140" r="11" class="fs-axis fs-z"/>
+  <circle cx="470" cy="140" r="3" class="fs-fill-z"/>
+  <text x="440" y="118" class="fs-t fs-t--label fs-fill-z">Z</text>
+  <text x="400" y="208" class="fs-t fs-t--sub">viewed from above; Z up</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="fg-t fg-d" class="figure-svg">
+  <title id="fg-t">Pose graph with odometry, loop closure and priors</title>
+  <desc id="fg-d">Vehicle poses form a chain joined by odometry factors. A loop closure
+    factor connects a late pose back to an early one, redistributing accumulated drift.
+    GNSS priors and radar ego-velocity constraints attach to individual poses as unary
+    factors.</desc>
+
+  <path d="M 60 190 Q 280 250 460 190" class="fs-flow fs-flow--accent" stroke-width="1.6"/>
+  <rect x="252" y="216" width="14" height="14" class="fs-box fs-box--accent" transform="rotate(45 259 223)"/>
+  <text x="280" y="248" class="fs-t fs-t--sub fs-t--accent" text-anchor="middle">loop closure</text>
+
+  <line x1="60" y1="120" x2="460" y2="120" class="fs-flow"/>
+
+  <g class="fs-dot">
+    <circle cx="60"  cy="120" r="13" class="fs-box"/>
+    <circle cx="160" cy="120" r="13" class="fs-box"/>
+    <circle cx="260" cy="120" r="13" class="fs-box"/>
+    <circle cx="360" cy="120" r="13" class="fs-box"/>
+    <circle cx="460" cy="120" r="13" class="fs-box"/>
+  </g>
+  <text x="60"  y="125" class="fs-t fs-t--sub" text-anchor="middle">x₁</text>
+  <text x="160" y="125" class="fs-t fs-t--sub" text-anchor="middle">x₂</text>
+  <text x="260" y="125" class="fs-t fs-t--sub" text-anchor="middle">x₃</text>
+  <text x="360" y="125" class="fs-t fs-t--sub" text-anchor="middle">x₄</text>
+  <text x="460" y="125" class="fs-t fs-t--sub" text-anchor="middle">x₅</text>
+
+  <g>
+    <rect x="103" y="113" width="14" height="14" class="fs-box" transform="rotate(45 110 120)"/>
+    <rect x="203" y="113" width="14" height="14" class="fs-box" transform="rotate(45 210 120)"/>
+    <rect x="303" y="113" width="14" height="14" class="fs-box" transform="rotate(45 310 120)"/>
+    <rect x="403" y="113" width="14" height="14" class="fs-box" transform="rotate(45 410 120)"/>
+  </g>
+  <text x="260" y="90" class="fs-t fs-t--sub" text-anchor="middle">odometry factors — VIO, lidar, wheel</text>
+
+  <line x1="60"  y1="107" x2="60"  y2="60" class="fs-flow"/>
+  <line x1="360" y1="107" x2="360" y2="60" class="fs-flow"/>
+  <rect x="53" y="42" width="14" height="14" class="fs-box" transform="rotate(45 60 49)"/>
+  <rect x="353" y="42" width="14" height="14" class="fs-box" transform="rotate(45 360 49)"/>
+  <text x="60"  y="28" class="fs-t fs-t--sub" text-anchor="middle">GNSS</text>
+  <text x="360" y="28" class="fs-t fs-t--sub" text-anchor="middle">GNSS</text>
+
+  <line x1="160" y1="133" x2="160" y2="172" class="fs-flow fs-flow--accent"/>
+  <rect x="153" y="174" width="14" height="14" class="fs-box fs-box--accent" transform="rotate(45 160 181)"/>
+  <text x="130" y="204" class="fs-t fs-t--sub fs-t--accent">radar v_ego</text>
+</svg>

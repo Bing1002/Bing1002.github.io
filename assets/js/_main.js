@@ -38,9 +38,9 @@ $(document).ready(function(){
       Stickyfill.init();
       $(".author__urls").show();
     } else {
-      // unfix
+      // unfix -- the profile links stay visible; there is no "Follow" toggle
       Stickyfill.stop();
-      $(".author__urls").hide();
+      $(".author__urls").show();
     }
   };
 

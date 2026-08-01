@@ -1,0 +1,86 @@
+<svg viewBox="0 0 560 780" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="avstack-t avstack-d" class="figure-svg">
+  <title id="avstack-t">Camera-centric autonomy stack</title>
+  <desc id="avstack-d">Eight camera streams feed a per-camera backbone, then a
+    bird's-eye-view fusion layer, then a temporal feature queue. Three heads decode
+    occupancy and flow, lane topology, and objects. An end-to-end policy produces control.
+    A separate training loop uses fleet data and a learned world model to generate rollouts
+    for reinforcement learning, which updates the policy.</desc>
+
+  <defs>
+    <marker id="avstack-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="8" y="16" class="fs-t fs-t--stage">INFERENCE</text>
+
+  <rect class="fs-box" x="130" y="30" width="300" height="54" rx="8"/>
+  <text x="280" y="52" class="fs-t" text-anchor="middle">8 camera streams</text>
+  <text x="280" y="70" class="fs-t fs-t--sub" text-anchor="middle">rolling shutter, per-camera timestamps</text>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 84 V 108"/>
+
+  <rect class="fs-box" x="130" y="110" width="300" height="54" rx="8"/>
+  <text x="280" y="132" class="fs-t" text-anchor="middle">Shared per-camera backbone</text>
+  <text x="280" y="150" class="fs-t fs-t--sub" text-anchor="middle">image-space features, weights shared across views</text>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 164 V 188"/>
+
+  <rect class="fs-box" x="130" y="190" width="300" height="54" rx="8"/>
+  <text x="280" y="212" class="fs-t" text-anchor="middle">BEV / vector-space fusion</text>
+  <text x="280" y="230" class="fs-t fs-t--sub" text-anchor="middle">attention: BEV queries attend across all views</text>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 244 V 268"/>
+
+  <rect class="fs-box" x="130" y="270" width="300" height="54" rx="8"/>
+  <text x="280" y="292" class="fs-t" text-anchor="middle">Temporal feature queue</text>
+  <text x="280" y="310" class="fs-t fs-t--sub" text-anchor="middle">indexed by time and by distance travelled</text>
+
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 324 V 340 H 95 V 366"/>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 324 V 366"/>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 324 V 340 H 465 V 366"/>
+
+  <rect class="fs-box" x="15" y="368" width="160" height="58" rx="8"/>
+  <text x="95" y="392" class="fs-t" text-anchor="middle">Occupancy</text>
+  <text x="95" y="410" class="fs-t fs-t--sub" text-anchor="middle">+ flow, class-free</text>
+
+  <rect class="fs-box" x="200" y="368" width="160" height="58" rx="8"/>
+  <text x="280" y="392" class="fs-t" text-anchor="middle">Lanes / topology</text>
+  <text x="280" y="410" class="fs-t fs-t--sub" text-anchor="middle">autoregressive</text>
+
+  <rect class="fs-box" x="385" y="368" width="160" height="58" rx="8"/>
+  <text x="465" y="392" class="fs-t" text-anchor="middle">Objects</text>
+  <text x="465" y="410" class="fs-t fs-t--sub" text-anchor="middle">boxes + tracks</text>
+
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 95 426 V 452 H 280 V 478"/>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 426 V 478"/>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 465 426 V 452 H 280 V 478"/>
+
+  <rect class="fs-box fs-box--accent" x="130" y="480" width="300" height="54" rx="8"/>
+  <text x="280" y="502" class="fs-t" text-anchor="middle">End-to-end policy</text>
+  <text x="280" y="520" class="fs-t fs-t--sub" text-anchor="middle">replaces the hand-written planner</text>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 280 534 V 558"/>
+
+  <rect class="fs-box" x="160" y="560" width="240" height="44" rx="8"/>
+  <text x="280" y="588" class="fs-t" text-anchor="middle">Steering · throttle · brake</text>
+
+  <line x1="8" y1="632" x2="552" y2="632" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="8" y="656" class="fs-t fs-t--stage">TRAINING LOOP</text>
+
+  <rect class="fs-box" x="8" y="668" width="160" height="58" rx="8"/>
+  <text x="88" y="692" class="fs-t" text-anchor="middle">Fleet data</text>
+  <text x="88" y="710" class="fs-t fs-t--sub" text-anchor="middle">imitation targets</text>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 168 697 H 196"/>
+
+  <rect class="fs-box fs-box--accent" x="198" y="668" width="170" height="58" rx="8"/>
+  <text x="283" y="692" class="fs-t" text-anchor="middle">World model</text>
+  <text x="283" y="710" class="fs-t fs-t--sub" text-anchor="middle">neural simulator</text>
+  <path class="fs-flow" marker-end="url(#avstack-arrow)" d="M 368 697 H 396"/>
+
+  <rect class="fs-box fs-box--accent" x="398" y="668" width="154" height="58" rx="8"/>
+  <text x="475" y="692" class="fs-t" text-anchor="middle">RL on rollouts</text>
+  <text x="475" y="710" class="fs-t fs-t--sub" text-anchor="middle">reward, not just copy</text>
+
+  <path class="fs-flow fs-flow--accent fs-flow--dashed" marker-end="url(#avstack-arrow)"
+        d="M 552 668 V 507 H 434"/>
+  <text x="548" y="586" class="fs-t fs-t--sub" text-anchor="end">updates policy</text>
+</svg>

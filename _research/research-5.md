@@ -1,20 +1,20 @@
 ---
 title: "Multi-modal Semantic Labeling"
-# excerpt: "Short description of portfolio item number 1<br/><img src='/images/500x300.png'>"
-excerpt: Using deep neural networks to achieve pixel-wise image labeling task. 
-collection: portfolio
+excerpt: "Fusing RGB and depth in encoder–decoder CNNs for pixel-wise scene labeling."
+collection: research
+header:
+  teaser: CNN.png
 ---
 
-<br>
-**Brief description:** 
+**Overview**
 
-This is an item in your portfolio. It can be have images or nice text. If you name the file .md, it will be parsed as markdown. If you name the file .html, it will be parsed as HTML. 
+Pixel-wise semantic labeling that fuses RGB imagery with depth, using encoder–decoder
+convolutional architectures. Depth carries geometric structure that colour alone does not,
+and fusing the two modalities improves labeling of structural elements in buildings.
 
-<br/><img src='/images/CNN.png'>
+<img src="/images/CNN.png" alt="Encoder-decoder CNN for multi-modal semantic labeling">
 
+**Related publications**
 
-
-<br>
-**Publications:** 
-
-
+- *Multimodal Semantic Segmentation: Fusion of RGB and Depth Data in Convolutional Neural Networks* (book chapter), 2019
+- *Semantic Labeling of Structural Elements in Buildings by Fusing RGB and Depth Images in an Encoder-Decoder CNN Framework*, ISPRS 2018

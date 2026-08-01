@@ -1,31 +1,10 @@
-# main links links
+# Main site navigation
 main:
-#    - title: "Publications"
-#      url: /publications/
-
-  - title: "Publications"
-    url: /publication1/
-
   - title: "Research"
     url: /research/
 
-#  - title: "Talks"
-#    url: /talks/   
-
-
   - title: "Teaching"
-    url: /teaching/    
-    
-        
+    url: /teaching/
+
   - title: "Blog"
     url: /blog/
-    
-  - title: "CV"
-    url: /cv/
-    
-  - title: "Misc"
-    url: /misc/
-    
-    
-#   - title: "Guide"
-#     url: /markdown/

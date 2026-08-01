@@ -1,0 +1,56 @@
+<svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="mtl-t mtl-d" class="figure-svg">
+  <title id="mtl-t">Shared backbone with per-task heads</title>
+  <desc id="mtl-d">A camera frame feeds one shared backbone. Four lightweight heads branch
+    from it — detection, segmentation, depth and lanes — and their losses are combined into
+    a single weighted sum. Gradients from every head flow back through the shared trunk,
+    which is where the tasks compete.</desc>
+  <defs>
+    <marker id="mtl-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect class="fs-box" x="200" y="10" width="160" height="42" rx="8"/>
+  <text x="280" y="36" class="fs-t" text-anchor="middle">Camera frame</text>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 280 52 V 76"/>
+
+  <rect class="fs-box fs-box--accent" x="120" y="78" width="320" height="62" rx="8"/>
+  <text x="280" y="102" class="fs-t" text-anchor="middle">Shared backbone</text>
+  <text x="280" y="122" class="fs-t fs-t--sub" text-anchor="middle">one forward pass, one compute budget</text>
+
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 280 140 V 160 H 72 V 184"/>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 280 140 V 160 H 211 V 184"/>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 280 140 V 160 H 349 V 184"/>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 280 140 V 160 H 488 V 184"/>
+
+  <rect class="fs-box" x="12" y="186" width="120" height="52" rx="8"/>
+  <text x="72" y="208" class="fs-t" text-anchor="middle">Detection</text>
+  <text x="72" y="226" class="fs-t fs-t--sub" text-anchor="middle">focal, ~1e-1</text>
+
+  <rect class="fs-box" x="151" y="186" width="120" height="52" rx="8"/>
+  <text x="211" y="208" class="fs-t" text-anchor="middle">Segmentation</text>
+  <text x="211" y="226" class="fs-t fs-t--sub" text-anchor="middle">CE, ~1e0</text>
+
+  <rect class="fs-box" x="289" y="186" width="120" height="52" rx="8"/>
+  <text x="349" y="208" class="fs-t" text-anchor="middle">Depth</text>
+  <text x="349" y="226" class="fs-t fs-t--sub" text-anchor="middle">L1 in m, ~1e1</text>
+
+  <rect class="fs-box" x="428" y="186" width="120" height="52" rx="8"/>
+  <text x="488" y="208" class="fs-t" text-anchor="middle">Lanes</text>
+  <text x="488" y="226" class="fs-t fs-t--sub" text-anchor="middle">CE, ~1e0</text>
+
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 72 238 V 262 H 280 V 286"/>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 211 238 V 262 H 280 V 286"/>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 349 238 V 262 H 280 V 286"/>
+  <path class="fs-flow" marker-end="url(#mtl-arrow)" d="M 488 238 V 262 H 280 V 286"/>
+
+  <rect class="fs-box" x="160" y="288" width="240" height="46" rx="8"/>
+  <text x="280" y="316" class="fs-t" text-anchor="middle">L  =  Σ  wᵢ Lᵢ</text>
+
+  <path class="fs-flow fs-flow--accent fs-flow--dashed" marker-end="url(#mtl-arrow)"
+        d="M 160 311 H 60 V 109 H 116"/>
+  <text x="66" y="360" class="fs-t fs-t--sub">gradients from every head</text>
+  <text x="66" y="376" class="fs-t fs-t--sub">meet in the shared trunk</text>
+</svg>

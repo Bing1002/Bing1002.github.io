@@ -1,0 +1,44 @@
+<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="mv-t mv-d" class="figure-svg">
+  <title id="mv-t">Triangulation and reprojection error</title>
+  <desc id="mv-d">Three calibrated cameras observe the same semantic keypoint. Their rays
+    are triangulated into a single 3D estimate, which is then projected back into each
+    image. The gap between the projected point and the detected point is the reprojection
+    residual the loss penalizes.</desc>
+  <defs>
+    <marker id="mv-arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="fs-head--accent"/>
+    </marker>
+  </defs>
+
+  <path class="fs-box" d="M 34 210 l 0 -16 l 26 -10 l 0 36 z"/>
+  <text x="20" y="242" class="fs-t fs-t--sub">cam 1</text>
+  <path class="fs-box" d="M 262 250 l 16 -10 l 16 10 l -32 0 z"/>
+  <path class="fs-box" d="M 258 250 h 40 v 22 h -40 z"/>
+  <text x="252" y="290" class="fs-t fs-t--sub">cam 2</text>
+  <path class="fs-box" d="M 500 210 l 0 -16 l 26 -10 l 0 36 z" transform="scale(-1,1) translate(-1026,0)"/>
+  <text x="504" y="242" class="fs-t fs-t--sub">cam 3</text>
+
+  <line x1="60"  y1="194" x2="276" y2="64" class="fs-flow" stroke-dasharray="4 3"/>
+  <line x1="278" y1="240" x2="278" y2="64" class="fs-flow" stroke-dasharray="4 3"/>
+  <line x1="500" y1="194" x2="280" y2="64" class="fs-flow" stroke-dasharray="4 3"/>
+
+  <circle cx="278" cy="60" r="6" class="fs-dot--accent"/>
+  <text x="292" y="50" class="fs-t fs-t--label fs-t--accent">X̂ₖ  (triangulated)</text>
+
+  <rect class="fs-box" x="86" y="96" width="96" height="66" rx="4"/>
+  <text x="134" y="88" class="fs-t fs-t--sub" text-anchor="middle">image 1</text>
+  <circle cx="118" cy="132" r="4.5" class="fs-dot"/>
+  <text x="78" y="152" class="fs-t fs-t--sub">x̂</text>
+  <circle cx="150" cy="118" r="4.5" class="fs-dot--accent"/>
+  <text x="158" y="112" class="fs-t fs-t--sub fs-t--accent">π(X̂)</text>
+  <path class="fs-flow fs-flow--accent" stroke-width="2" marker-end="url(#mv-arrow)" d="M 121 130 L 145 120"/>
+  <text x="96" y="180" class="fs-t fs-t--sub">residual</text>
+
+  <rect class="fs-box" x="380" y="96" width="96" height="66" rx="4"/>
+  <text x="428" y="88" class="fs-t fs-t--sub" text-anchor="middle">image 3</text>
+  <circle cx="424" cy="128" r="4.5" class="fs-dot"/>
+  <circle cx="430" cy="124" r="4.5" class="fs-dot--accent"/>
+  <text x="380" y="180" class="fs-t fs-t--sub">agrees — near-zero residual</text>
+</svg>
