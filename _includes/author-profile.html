@@ -1,45 +1,14 @@
-{% include base_path %}
-
-{% assign author = site.author %}
-
-<div class="author__profile" itemscope itemtype="http://schema.org/Person">
-
-  <div class="author__avatar">
-    {% if author.avatar contains "://" %}
-      <img src="{{ author.avatar }}" alt="{{ author.name }}">
-    {% else %}
-      <img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" alt="{{ author.name }}">
-    {% endif %}
-  </div>
-
-  <div class="author__content">
-    <h3 class="author__name" itemprop="name">{{ author.name }}</h3>
-    {% if author.bio %}<p class="author__bio" itemprop="description">{{ author.bio }}</p>{% endif %}
-  </div>
-
-  <div class="author__urls-wrapper">
-    <ul class="author__urls social-icons">
-      {% if author.location %}
-        <li><i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i> {{ author.location }}</li>
-      {% endif %}
-      {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> Email</a></li>
-      {% endif %}
-      {% if author.googlescholar %}
-        <li><a href="{{ author.googlescholar }}" rel="me noopener"><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a></li>
-      {% endif %}
-      {% if author.github %}
-        <li><a href="https://github.com/{{ author.github }}" rel="me noopener"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
-      {% endif %}
-      {% if author.linkedin %}
-        <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}" rel="me noopener"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-      {% endif %}
-      {% if author.twitter %}
-        <li><a href="https://twitter.com/{{ author.twitter }}" rel="me noopener"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i> Twitter</a></li>
-      {% endif %}
-      {% if author.orcid %}
-        <li><a href="{{ author.orcid }}" rel="me noopener"><i class="fas fa-fw fa-id-card" aria-hidden="true"></i> ORCID</a></li>
-      {% endif %}
-    </ul>
-  </div>
-</div>
+{% assign person = site.author %}
+  <aside class="profile" aria-labelledby="name">
+    <img src="{{ person.avatar | prepend: '/images/' | relative_url }}" alt="{{ person.name }}" width="700" height="678">
+    <div>
+      {% if page.home %}<h1 id="name">{{ person.name }}</h1>{% else %}<p id="name">{{ person.name }}</p>{% endif %}
+      <p>Machine Learning Engineer<br>at <a href="https://torc.ai/">Torc Robotics</a></p>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ person.location }}</span>
+    </div>
+    <div class="contacts">
+      <a href="mailto:{{ person.email }}"><i class="far fa-envelope" aria-hidden="true"></i>Email</a>
+      <a href="https://www.linkedin.com/in/{{ person.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      <a aria-label="Google Scholar" href="{{ person.googlescholar | escape }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a>
+    </div>
+  </aside>

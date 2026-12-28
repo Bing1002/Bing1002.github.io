@@ -9,6 +9,7 @@
 <link rel="manifest" href="{{ base_path }}/images/manifest.json">
 <meta name="theme-color" content="#1f2a37">
 
+{% unless page.home %}
 <script>
   window.MathJax = {
     tex: {
@@ -21,5 +22,6 @@
   };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+{% endunless %}
 
 <!-- end custom head snippets -->

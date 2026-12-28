@@ -11,12 +11,14 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body class="portfolio">
     <a href="#main" class="skip-link">Skip to main content</a>
 
     {% include masthead.html %}
-
-    {{ content }}
+    <main id="main" class="home-wrap">
+      {% include author-profile.html %}
+      {{ content }}
+    </main>
 
     <div class="page__footer">
       <footer>

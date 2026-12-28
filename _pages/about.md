@@ -1,36 +1,53 @@
 ---
+layout: default
 permalink: /
-excerpt: "Machine Learning Engineer at Torc Robotics working on perception, 3D geometry and localization for autonomous trucks."
-author_profile: true
+home: true
+excerpt: "Bing Zha is a machine learning engineer at Torc Robotics working on 3D perception, camera-based localization and large-scale deep learning for autonomous trucks."
+topics:
+  - title: Visual Perception
+    topic_icon: vision
+    url: /research/research-7/
+    excerpt: Object detection, semantic segmentation, and multi-task learning for visual scene understanding.
+  - title: Multi-View Geometry
+    topic_icon: geometry
+    url: /research/research-6/
+    excerpt: Geometric correspondences, structure from motion, and 3D reconstruction through classical and learning-based approaches.
+  - title: Localization and Mapping
+    topic_icon: location
+    url: /research/research-2/
+    excerpt: Visual odometry, map-based localization, and learning-based methods for estimating pose and motion.
+  - title: Deep Learning Systems
+    topic_icon: layers
+    url: /posts/2026/01/multi-task-learning/
+    excerpt: Distributed training, model optimization, and large-scale evaluation of deep learning models.
+featured_posts:
+  - multi-view-keypoint-detection-loss
+  - localization-and-mapping-without-hd-maps
 redirect_from:
   - /about/
   - /about.html
 ---
 
-I am a Machine Learning Engineer at **[Torc Robotics](https://torc.ai/)**, where I work on
-perception and geometry-centric learning systems for autonomous long-haul trucks. My current
-focus is camera-based localization, 3D geometric perception, and the large-scale deep learning
-systems that make autonomy safe and reliable.
-
-Previously, I was a Research Scientist at **Motorola Solutions**, developing deep learning–based
-perception models for large-scale video surveillance and intelligent sensing platforms.
-
-I received my Ph.D. in 2021 from the
-[Photogrammetric Computer Vision Lab](https://u.osu.edu/pcvlab/) in the
-[Department of Civil, Environmental and Geodetic Engineering](https://ceg.osu.edu/) at
-[The Ohio State University](https://www.osu.edu/), advised by
-[Prof. Alper Yilmaz](https://ceg.osu.edu/people/yilmaz.15). During my Ph.D. I also earned a
-**Graduate Minor in Computer Science (Artificial Intelligence Track)** from the
-[Department of Computer Science and Engineering](https://cse.osu.edu/).
-
-## Research interests
-
-My research centers on **computer vision and deep learning for geolocalization and 3D
-reconstruction**, with a strong foundation in photogrammetry, multi-view geometry, and
-large-scale learning systems. Today I apply and extend these ideas to autonomous driving,
-working at the intersection of:
-
-- **Perception** — detection, segmentation, multi-task learning, and multi-modal scene understanding
-- **Geometry** — multi-view geometry, static multi-view keypoint detection, structure from motion, and 3D reconstruction
-- **Localization** — visual odometry, and map-based and learning-based localization from camera and inertial sensors
-- **Systems** — large-scale distributed training and evaluation, and serving deep models at scale
+  <div class="bio">
+    <p class="intro-copy">I am a Machine Learning Engineer at <a href="https://torc.ai/">Torc Robotics</a>, working on perception, 3D geometry, and visual localization for autonomous trucks.</p>
+    <p>My background is in photogrammetry and geometric computer vision. I am particularly interested in bringing geometric reasoning and deep learning together to understand the physical world, and in building scalable systems for training and evaluating these models.</p>
+    {% for tab in site.data.navigation.main %}
+      <section>
+        <div class="section-head">
+          <h2>{{ tab.title }}</h2>
+          <a href="{{ tab.url | relative_url }}" aria-label="View all {{ tab.title }}">View all <span aria-hidden="true">→</span></a>
+        </div>
+        {% if tab.url == '/research/' %}
+          {% for post in page.topics %}
+            {% include archive-single.html %}
+          {% endfor %}
+        {% elsif tab.url == '/blog/' %}
+          {% for post in site.posts %}
+            {% if page.featured_posts contains post.slug %}
+              {% include archive-single.html %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>

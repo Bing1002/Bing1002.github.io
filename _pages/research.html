@@ -7,25 +7,6 @@ author_profile: true
 
 {% include base_path %}
 
-<p class="page__lead">Selected projects, from my Ph.D. work in photogrammetric computer vision
-through to perception and localization for autonomous driving.</p>
-
-<div class="card-list">
-  {% for post in site.research %}
-    <a class="card" href="{{ base_path }}{{ post.url }}">
-      {% if post.header.teaser %}
-        <span class="card__media">
-          <img src="{{ post.header.teaser | prepend: '/images/' | prepend: base_path }}" alt="" loading="lazy">
-        </span>
-      {% else %}
-        <span class="card__media card__media--blank" aria-hidden="true"></span>
-      {% endif %}
-      <span class="card__body">
-        <span class="card__title">{{ post.title }}</span>
-        {% if post.excerpt %}
-          <span class="card__excerpt">{{ post.excerpt | markdownify | strip_html | strip_newlines }}</span>
-        {% endif %}
-      </span>
-    </a>
-  {% endfor %}
-</div>
+{% for post in site.research %}
+  {% include archive-single.html %}
+{% endfor %}
