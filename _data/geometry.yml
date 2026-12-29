@@ -1,0 +1,42 @@
+sfm:
+  name: Structure from Motion
+  url: /research/structure-from-motion/
+  flow:
+    - [Match, Find candidate pixel pairs]
+    - [Verify, Reject inconsistent matches]
+    - [Initialize, Triangulate a seed pair]
+    - [Expand, Register a view and refine]
+  title: How much does one pixel cost?
+  controls:
+    - [Baseline, 0, 2, 0.1, 0.5, m]
+    - [Depth, 5, 50, 1, 25, m]
+  measures: [Disparity, Depth error for 1 px]
+  note: "Top view. The lateral axis is exaggerated. The dashed ray shows a disparity overestimate of one pixel at a focal length of 1,000 px."
+vio:
+  name: Visual Odometry
+  url: /research/visual-odometry/
+  flow:
+    - [Track, Follow points between images]
+    - [Estimate, Find the motion that fits]
+    - [Refine, Adjust recent poses and points]
+    - [Advance, Keep a summary and repeat]
+  title: Can the IMU tell two scales apart?
+  controls:
+    - [Acceleration, 0, 3, 0.1, 2, m/s²]
+    - [Residual bias, -0.2, 0.2, 0.01, 0.1, m/s²]
+  measures: [Visual acceleration, Inferred scale]
+  note: "Each dot is one second apart. Both paths start at 9 m/s. True scale is 2 meters per visual unit. The estimator incorrectly assumes zero residual bias."
+vggt:
+  name: VGGT
+  url: /research/vggt/
+  flow:
+    - [Encode, Split views into patch tokens]
+    - [Connect, Alternate frame and global attention]
+    - [Predict, Decode cameras and geometry]
+    - [Verify, Test in another view]
+  title: Can the wrong depth look right?
+  controls:
+    - [Predicted depth, 3, 12, 0.5, 5, units]
+    - [Predicted baseline, 0.5, 2, 0.1, 1.4, units]
+  measures: [Predicted offset, Pixel error]
+  note: "Horizontal position in the second image relative to its center. The green ring is a measured corner. The amber dot is its predicted position."

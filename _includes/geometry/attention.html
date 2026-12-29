@@ -1,0 +1,23 @@
+<figure>
+<svg viewBox="0 0 480 234" class="geo-sketch" role="img" aria-label="Attention masks for three frames. Frame attention is block diagonal. Global attention allows every token pair.">
+  <defs>
+    <pattern id="tokens" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" rx="2" class="mark"/>
+    </pattern>
+    <g id="mask"><rect width="162" height="162" fill="url(#tokens)" opacity=".15"/>
+      <path class="ink" opacity=".5" d="M-1 52H161M-1 106H161M52 -1V161M106 -1V161"/></g>
+  </defs>
+  <g transform="translate(44 22)">
+    <use href="#mask"/>
+    <path fill="url(#tokens)" d="M0 0h54v54H0zM54 54h54v54H54zM108 108h54v54h-54z"/>
+    <text x="-25" y="31">A</text><text x="-25" y="86">B</text><text x="-25" y="139">C</text>
+    <text x="80" y="196" text-anchor="middle">Within frames</text>
+  </g>
+  <g transform="translate(286 22)">
+    <use href="#mask"/><rect width="162" height="162" fill="url(#tokens)"/>
+    <text x="-25" y="31">A</text><text x="-25" y="86">B</text><text x="-25" y="139">C</text>
+    <text x="80" y="196" text-anchor="middle">Across frames</text>
+  </g>
+</svg>
+<figcaption>Which tokens can exchange information? Each frame has three tokens in this sketch. Dark squares indicate allowed interactions, regardless of the learned weights.</figcaption>
+</figure>

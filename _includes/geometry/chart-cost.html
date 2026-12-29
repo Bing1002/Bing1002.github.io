@@ -1,0 +1,35 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 640 340" class="geo-diagram" style="min-width:600px;max-width:716px" role="img" aria-label="Log-log chart of VGGT backbone runtime against number of input frames, with linear and quadratic guides.">
+<path d="M72 284L482 284" class="grid"/>
+<text x="64" y="288" text-anchor="end" class="soft num" font-size="12.5">10 ms</text>
+<path d="M72 204.625L482 204.625" class="grid"/>
+<text x="64" y="208.625" text-anchor="end" class="soft num" font-size="12.5">0.1 s</text>
+<path d="M72 125.25L482 125.25" class="grid"/>
+<text x="64" y="129.25" text-anchor="end" class="soft num" font-size="12.5">1 s</text>
+<path d="M72 45.875L482 45.875" class="grid"/>
+<text x="64" y="49.875" text-anchor="end" class="soft num" font-size="12.5">10 s</text>
+<text x="72" y="303" text-anchor="middle" class="soft num" font-size="12.5">1</text>
+<text x="250.181" y="303" text-anchor="middle" class="soft num" font-size="12.5">10</text>
+<text x="374.724" y="303" text-anchor="middle" class="soft num" font-size="12.5">50</text>
+<text x="482" y="303" text-anchor="middle" class="soft num" font-size="12.5">200</text>
+<path d="M72.0 258.8L482.0 76.1" class="series s-ref "/>
+<path d="M210.7 270.1L482.0 28.3" class="series s-ref "/>
+<path d="M72.0 236.2L125.6 228.5L179.3 216.9L232.9 201.3L250.2 193.0L303.8 165.6L374.7 123.9L428.4 86.0L482.0 50.5" class="series s-accent "/>
+<circle cx="72.0" cy="236.2" r="5" class="fill-accent ring"><title>1 frames: 0.04 s</title></circle>
+<circle cx="125.6" cy="228.5" r="5" class="fill-accent ring"><title>2 frames: 0.05 s</title></circle>
+<circle cx="179.3" cy="216.9" r="5" class="fill-accent ring"><title>4 frames: 0.07 s</title></circle>
+<circle cx="232.9" cy="201.3" r="5" class="fill-accent ring"><title>8 frames: 0.11 s</title></circle>
+<circle cx="250.2" cy="193.0" r="5" class="fill-accent ring"><title>10 frames: 0.14 s</title></circle>
+<circle cx="303.8" cy="165.6" r="5" class="fill-accent ring"><title>20 frames: 0.31 s</title></circle>
+<circle cx="374.7" cy="123.9" r="5" class="fill-accent ring"><title>50 frames: 1.04 s</title></circle>
+<circle cx="428.4" cy="86.0" r="5" class="fill-accent ring"><title>100 frames: 3.12 s</title></circle>
+<circle cx="482.0" cy="50.5" r="5" class="fill-accent ring"><title>200 frames: 8.75 s</title></circle>
+<text x="494" y="54.4781" text-anchor="start" class="" font-size="13">measured, 8.75 s</text>
+<text x="494" y="84.1095" text-anchor="start" class="soft" font-size="13">∝ N</text>
+<text x="494" y="32.4039" text-anchor="start" class="soft" font-size="13">∝ N²</text>
+<text x="277" y="328" text-anchor="middle" class="soft" font-size="13">Input frames (336 × 518 px, one H100)</text>
+</svg>
+</div>
+<figcaption>Measured runtime of the VGGT backbone (<a href="https://arxiv.org/html/2503.11651v1">Table 9</a>) between two guides that pass through the 50-frame point. A small job is dominated by fixed and per-frame work. At larger sizes the curve steepens toward the quadratic one.</figcaption>
+</figure>

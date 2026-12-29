@@ -1,0 +1,16 @@
+{% assign lab = site.data.geometry[page.guide] %}
+<figure class="geo-lab" data-lab="{{ page.guide }}" hidden>
+  <div class="lab-title"><strong>{{ lab.title }}</strong><button type="button">Reset</button></div>
+  <svg viewBox="0 0 480 190" role="img" aria-label="{{ lab.note }}"></svg>
+  <div class="lab-controls">
+    {% for c in lab.controls %}
+    <label>{{ c[0] }} <span></span>
+      <input type="range" min="{{ c[1] }}" max="{{ c[2] }}" step="{{ c[3] }}" value="{{ c[4] }}" data-unit="{{ c[5] }}" aria-label="{{ c[0] }}">
+    </label>
+    {% endfor %}
+  </div>
+  <div class="lab-results" aria-live="polite" aria-atomic="true">
+    {% for measure in lab.measures %}<div>{{ measure }}<output></output></div>{% endfor %}
+  </div>
+  <figcaption>{{ lab.note }}</figcaption>
+</figure>

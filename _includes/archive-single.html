@@ -18,7 +18,7 @@
           {% endcase %}
         </svg>
       {% endif %}
-      {% if page.home %}
+      {% if page.home or include.grouped %}
         <h3>{{ post.title | escape }}</h3>
       {% else %}
         <h2>{{ post.title | escape }}</h2>

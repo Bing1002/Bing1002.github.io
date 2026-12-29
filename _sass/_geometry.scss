@@ -1,0 +1,348 @@
+.portfolio .entry .series {
+  display: flex;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 550;
+  a { color: var(--text); }
+  span { color: var(--accent); margin-right: 3px; font-variant-numeric: tabular-nums; }
+  [aria-current] { color: var(--accent); border-bottom: 2px solid; }
+}
+
+.portfolio .geometry-guide {
+  --warm: #ae5115;
+  @media (prefers-color-scheme: dark) { --warm: #ffc186; }
+  h2, h3 { scroll-margin-top: 24px; line-height: 1.3; text-wrap: balance; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  pre { line-height: 1.55; font-size: .94em; }
+  thead { background: var(--surface-muted); }
+  td, th { border-color: var(--border); font-variant-numeric: tabular-nums; }
+  figcaption { font-family: $global-font-family; color: var(--text); }
+  .geo-flow ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    li {
+      position: relative;
+      margin: 0;
+      border-top: 2px solid var(--accent);
+      padding-top: 10px;
+      line-height: 1.45;
+      font-size: 15px;
+    }
+    strong { display: block; color: var(--accent); margin-bottom: 4px; }
+    li + li::before { content: '→'; position: absolute; top: 6px; left: -22px; color: var(--accent); font-size: 19px; }
+  }
+  .geo-lab {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    padding: clamp(14px, 3vw, 25px);
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+    &[hidden] { display: none; }
+    svg { width: 100%; max-width: 540px; height: auto; margin: 12px auto; }
+    line, .ring { stroke: var(--accent); stroke-width: 2; }
+    .axis { stroke: var(--text); opacity: .55; stroke-width: 1; }
+    .dashed { stroke-dasharray: 5 4; }
+    line.alt { stroke: var(--warm); }
+    circle { fill: var(--accent); }
+    circle.alt { fill: var(--warm); }
+    .ring { fill: none; stroke-width: 3; }
+    text { fill: var(--text-strong); font: 16px $global-font-family; }
+    .lab-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: var(--text-strong); }
+    button { flex: none; white-space: nowrap; color: var(--accent); background: transparent; padding: 6px; font-size: 14px; border: 0; cursor: pointer; }
+    button:hover { text-decoration: underline; }
+    .lab-controls, .lab-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    label { font-size: inherit; color: var(--text); margin: 0; }
+    label span { float: right; color: var(--accent); font-weight: 600; }
+    input[type=range] {
+      display: block;
+      width: 100%;
+      height: 32px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+    }
+    .lab-results { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; }
+    output { display: block; font-size: 19px; font-weight: 600; color: var(--text-strong); }
+    figcaption { text-align: left; }
+  }
+  .geo-sketch {
+    width: 100%;
+    max-width: 580px;
+    fill: var(--text-strong);
+    font: 16px $global-font-family;
+    .ink { stroke: var(--text); fill: none; }
+    .mark { fill: var(--accent); }
+    .contrast { fill: var(--warm); }
+  }
+  @media (max-width: 620px) {
+    mjx-container[display="true"] { font-size: 94% !important; }
+    pre { font-size: .86em; }
+    .geo-lab .lab-controls { grid-template-columns: 1fr; }
+    .geo-lab text, .geo-sketch { font-size: 19px; }
+    .geo-lab output { font-size: 16px; }
+    .geo-flow ol {
+      grid-template-columns: 1fr;
+      gap: 15px;
+      li { padding: 0 0 0 24px; border: 0; }
+      li + li::before { content: '↓'; left: 0; top: -8px; }
+      strong { display: inline; margin-right: 10px; }
+    }
+  }
+}
+
+/* Diagrams and charts in the geometry series. Shapes carry geometry only;
+   every colour comes from the theme tokens above. */
+.portfolio .geometry-guide {
+  .geo-scroll { max-width: 100%; overflow-x: auto; }
+  figure svg.geo-diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    text { fill: var(--text-strong); font-family: $global-font-family; }
+    .b { font-weight: 600; }
+    .soft { fill: var(--text); }
+    .num { font-variant-numeric: tabular-nums; }
+    .node { fill: var(--surface); stroke: var(--text); stroke-width: 1.2; }
+    .io { stroke-dasharray: 5 4; }
+    .key { fill: color-mix(in srgb, var(--accent) 13%, var(--surface)); stroke: var(--accent); stroke-width: 1.8; }
+    .decide { stroke: var(--warm); stroke-width: 1.6; }
+    .stop, .warmnode { fill: color-mix(in srgb, var(--warm) 11%, var(--surface)); stroke: var(--warm); }
+    .group { fill: none; stroke-dasharray: 3 4; }
+    .plane { fill: none; stroke: var(--text); stroke-width: 1.2; opacity: .7; }
+    .wire { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; }
+    .wire.accent { stroke: var(--accent); }
+    .wire.warm { stroke: var(--warm); }
+    .wire.thick { stroke-width: 3; }
+    .wire.dash { stroke-dasharray: 4 4; }
+    .tip { fill: var(--text); }
+    .tip.warm { fill: var(--warm); }
+    .wash { fill: var(--accent); opacity: .12; }
+    .wash.warm { fill: var(--warm); }
+    .region { fill: var(--accent); opacity: .75; }
+    .hollow { fill: var(--surface); stroke: var(--accent); stroke-width: 1.8; }
+    .fill-accent { fill: var(--accent); }
+    .fill-warm { fill: var(--warm); }
+    .fill-ink { fill: var(--text-strong); }
+    .fill-soft { fill: var(--accent); opacity: .32; }
+    .fill-soft2 { fill: color-mix(in srgb, var(--text) 48%, var(--surface)); }
+    .ring { stroke: var(--surface); stroke-width: 2; }
+    .grid { stroke: var(--border); stroke-width: 1; }
+    .axis { stroke: var(--text); stroke-width: 1; }
+    .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .range { fill: none; stroke-width: 6; stroke-linecap: round; opacity: .45; }
+    .s-accent { stroke: var(--accent); }
+    .s-warm { stroke: var(--warm); }
+    .s-ink { stroke: var(--text-strong); }
+    .s-ref { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  }
+}
+
+/* Reading layout: one column width for everything, few boxes, quiet rules. */
+.portfolio .geometry-guide {
+  --measure: 700px;
+  --serif: Georgia, 'Times New Roman', serif;
+  position: relative;
+  font-size: 17px;
+  line-height: 1.75;
+  > * { max-width: min(var(--measure), 100%); }
+  > p { margin: 0 0 1.25em; }
+  > p:first-of-type { font-size: inherit; }
+  strong { color: var(--text-strong); font-weight: 600; }
+  h2 {
+    margin: 3em 0 .7em;
+    padding: 0;
+    border: 0;
+    font-family: var(--serif);
+    font-size: 1.68em;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+  h3 { margin: 2.2em 0 .55em; font-size: 1.12em; font-weight: 650; letter-spacing: -.01em; }
+  > ul, > ol { margin: 0 0 1.4em; padding-left: 1.25em; }
+  > ul > li, > ol > li { margin-bottom: .55em; padding-left: .25em; &::marker { color: var(--accent); } }
+  figure { max-width: min(var(--measure), 100%); margin: 2.4em 0; }
+  figcaption { max-width: 40em; margin: 1em 0 0; text-align: left; font-size: 14.5px; line-height: 1.55; }
+
+  /* Optional detail. Neighbors stack into one list. */
+  .deep {
+    margin: 1.8em 0;
+    border-block: 1px solid var(--border);
+    & + .deep { margin-top: calc(-1.8em - 1px); }
+    summary {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: .8em 0;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 550;
+      line-height: 1.4;
+      list-style: none;
+      &::-webkit-details-marker { display: none; }
+      &::before { content: '+'; flex: none; width: .75em; color: var(--accent); font-size: 1.25em; font-weight: 400; line-height: 1; }
+      &:hover { color: var(--accent); }
+    }
+    &[open] > summary { color: var(--text-strong); font-weight: 650; }
+    &[open] > summary::before { content: '–'; }
+    > :not(summary) { margin-left: 26px; font-size: 16px; }
+    > ul, > ol { padding-left: 1.2em; }
+    > summary + * { margin-top: .6em; }
+    > table { width: calc(100% - 26px); }
+    > :last-child { margin-bottom: 1.6em; }
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    border: 0;
+    margin: 2em 0;
+    font-size: 15px;
+    line-height: 1.5;
+    thead { background: transparent; }
+    th { border: 0; border-bottom: 1.5px solid var(--text); background: transparent; color: var(--text-strong); font-weight: 600; padding: .5em 1.4em .55em 0; vertical-align: bottom; }
+    td { border: 0; border-bottom: 1px solid var(--border); padding: .7em 1.4em .7em 0; vertical-align: top; }
+    td:first-child { color: var(--text-strong); }
+    th:last-child, td:last-child { padding-right: 0; }
+    tbody tr:nth-child(even) { background: transparent; }
+    th, td { overflow-wrap: normal; }
+    td[style*="right"] { white-space: nowrap; }
+  }
+  @media (max-width: 760px) { table { display: block; } }
+
+  .cite { white-space: nowrap; overflow-wrap: normal; font-size: .7em; line-height: 0; margin-left: 1px; a { text-decoration: none; padding: 0 2px; } a:hover { text-decoration: underline; } }
+  .refs {
+    font-size: 14.5px;
+    line-height: 1.55;
+    padding-left: 2em;
+    li { margin-bottom: .5em; scroll-margin-top: 24px; padding-left: .3em; }
+    li:target { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  }
+
+  .toc-rail { display: none; }
+  @media (min-width: 1000px) {
+    .toc-rail {
+      display: block;
+      position: absolute;
+      top: 290px;
+      bottom: 0;
+      width: 176px;
+      left: calc(-176px - min(86vw, 1060px) * .05);
+    }
+    .toc-rail nav { position: sticky; top: 28px; max-height: calc(100vh - 56px); overflow-y: auto; }
+    .toc-rail ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
+    .toc-rail li { margin: 0; font-size: 13px; line-height: 1.35; }
+    .toc-rail a {
+      display: block;
+      padding: 5px 0 5px 12px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      color: var(--text);
+      text-decoration: none;
+      &:hover { color: var(--accent); }
+      &[aria-current] { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+    }
+  }
+
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .geo-motion {
+    svg { max-width: 640px; min-width: 520px; }
+    line { stroke: var(--accent); }
+    line.axis { stroke: var(--text); }
+    text { font-size: 14px; }
+    .cloud { fill: var(--accent); opacity: .22; stroke: var(--accent); }
+    .cloud.alt { fill: var(--warm); stroke: var(--warm); }
+    .truck rect { fill: var(--text-strong); }
+    .band { fill: var(--accent); opacity: .1; }
+    .trace { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+    .trace.alt { stroke: var(--warm); }
+    .token { fill: var(--text); opacity: .14; }
+    .heat { fill: var(--accent); }
+    .target { fill: none; stroke: var(--warm); stroke-width: 2; stroke-dasharray: 4 3; }
+    .frame { fill: none; stroke: var(--border); }
+    .frame.on { stroke: var(--accent); stroke-width: 1.6; }
+    .scrub { display: block; margin: 0; }
+    .readout { min-height: 1.6em; margin: .3em 0 0; color: var(--text-strong); font-size: 15px; font-variant-numeric: tabular-nums; }
+    button { min-width: 58px; }
+  }
+  .geo-lab figcaption { margin: .7em 0 0; }
+  .geo-diagram .ghost { opacity: .55; }
+}
+@media print { .portfolio .geometry-guide { .toc-rail { display: none; } } }
+
+/* Highlights, contents and metrics */
+.portfolio .geometry-guide {
+  counter-reset: section;
+  > h2 { counter-increment: section; }
+  > h2::before { content: counter(section); color: var(--accent); margin-right: .6em; font-variant-numeric: lining-nums tabular-nums; }
+  .takeaway {
+    margin: 2.2em 0;
+    padding: .1em 0 .1em 1.3em;
+    border-left: 3px solid var(--warm);
+    color: var(--text-strong);
+    font-family: var(--serif);
+    font-size: 1.24em;
+    line-height: 1.5;
+    letter-spacing: -.008em;
+    strong { font-weight: 700; }
+  }
+
+  .contents {
+    margin: 1.6em 0 0;
+    padding: 1.2em 0 .8em;
+    border-block: 1px solid var(--border);
+    > p { margin: 0 0 .6em; color: var(--accent); font-size: 14px; font-weight: 650; }
+    ol { margin: 0; padding: 0; columns: 2; column-gap: 2.4em; list-style: none; counter-reset: toc; }
+    li { counter-increment: toc; display: flex; gap: .7em; margin: 0 0 .5em; break-inside: avoid; font-size: 15px; line-height: 1.45; &::before { content: counter(toc); flex: none; width: 1.3em; white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; } }
+    a { color: var(--text-strong); text-decoration: none; &:hover { color: var(--accent); text-decoration: underline; } }
+  }
+
+  .core {
+    margin: 2em 0;
+    padding: 1.7em 1.2em 1.1em;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+    text-align: center;
+    p { margin: 0 0 .5em; color: var(--text-strong); font-family: var(--serif); font-size: 1.5em; line-height: 1.35; letter-spacing: -.015em; }
+    mjx-container[display="true"] { margin: .4em 0 !important; }
+  }
+  .metrics {
+    margin: 2em 0;
+    border-bottom: 1px solid var(--border);
+    section { padding: 1.15em 0 1.05em; border-top: 1px solid var(--border); }
+    .metric-name { margin: 0; line-height: 1.5; strong { margin-right: .5em; color: var(--accent); font-size: 1.05em; } }
+    .metric-formula { margin: .1em 0; color: var(--text-strong); }
+    .metric-formula mjx-container[display="true"] { margin: .5em 0 !important; }
+    dl { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: .3em .8em; margin: 0; font-size: 15px; line-height: 1.55; }
+    dt { margin: 0; color: var(--text-strong); font-weight: 600; }
+    dt, dd { font-size: inherit; line-height: inherit; }
+    dd { margin: 0; }
+    dl > :nth-last-child(-n + 2) { color: var(--warm); }
+  }
+  @media (max-width: 560px) {
+    .contents ol { columns: 1; }
+    .deep > :not(summary) { margin-left: 0; }
+    .deep > table { width: 100%; }
+    .core { padding-inline: .8em; p { font-size: 1.3em; } mjx-container[display="true"] { font-size: 74% !important; } }
+  }
+}
+
+.portfolio .entry .pagination + .series, .portfolio .entry footer + .series { margin: 3em 0 0; padding-top: 1.4em; border-top: 1px solid var(--border); }

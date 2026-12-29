@@ -1,0 +1,48 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 700 330" class="geo-diagram" style="min-width:600px;max-width:784px" role="img" aria-label="Decision flowchart for choosing between structure from motion, visual-inertial odometry and VGGT.">
+<path d="M130 20.0L240.0 64L130 108.0L20.0 64Z" class="node decide"/>
+<text x="130" y="61" text-anchor="middle" class="" font-size="13">Need a pose now,</text>
+<text x="130" y="77" text-anchor="middle" class="" font-size="13">on a moving platform?</text>
+<rect x="330" y="38" width="170" height="52" rx="8" class="node key"/>
+<text x="415" y="60.5" text-anchor="middle" class="b" font-size="14.5">Visual odometry</text>
+<text x="415" y="77.5" text-anchor="middle" class="soft" font-size="12.5">stereo, IMU, or wheels</text>
+<path d="M240 64L330 64" class="wire "/>
+<path d="M330.0 64.0L322.8 60.5L322.8 67.5Z" class="tip "/>
+<text x="284" y="55" text-anchor="middle" class="soft" font-size="13">yes</text>
+<path d="M130 140.0L240.0 184L130 228.0L20.0 184Z" class="node decide"/>
+<text x="130" y="181" text-anchor="middle" class="" font-size="13">Enough texture</text>
+<text x="130" y="197" text-anchor="middle" class="" font-size="13">and overlap?</text>
+<path d="M130 108L130 140" class="wire "/>
+<path d="M130.0 140.0L133.5 132.8L126.5 132.8Z" class="tip "/>
+<text x="146" y="129" text-anchor="middle" class="soft" font-size="13">no</text>
+<rect x="330" y="158" width="170" height="52" rx="8" class="node key"/>
+<text x="415" y="180.5" text-anchor="middle" class="b" font-size="14.5">SfM</text>
+<text x="415" y="197.5" text-anchor="middle" class="soft" font-size="12.5">then bundle adjustment</text>
+<path d="M240 184L330 184" class="wire "/>
+<path d="M330.0 184.0L322.8 180.5L322.8 187.5Z" class="tip "/>
+<text x="284" y="175" text-anchor="middle" class="soft" font-size="13">yes</text>
+<rect x="45" y="268" width="170" height="52" rx="8" class="node key"/>
+<text x="130" y="290.5" text-anchor="middle" class="b" font-size="14.5">Feed-forward model</text>
+<text x="130" y="307.5" text-anchor="middle" class="soft" font-size="12.5">cameras and depth</text>
+<path d="M130 228L130 268" class="wire "/>
+<path d="M130.0 268.0L133.5 260.8L126.5 260.8Z" class="tip "/>
+<text x="146" y="252" text-anchor="middle" class="soft" font-size="13">no</text>
+<rect x="330" y="268" width="170" height="52" rx="8" class="node "/>
+<text x="415" y="290.5" text-anchor="middle" class="b" font-size="14.5">Refine if possible</text>
+<text x="415" y="307.5" text-anchor="middle" class="soft" font-size="12.5">tracks + BA</text>
+<path d="M215 294L330 294" class="wire "/>
+<path d="M330.0 294.0L322.8 290.5L322.8 297.5Z" class="tip "/>
+<rect x="546" y="158" width="140" height="52" rx="8" class="node io"/>
+<text x="616" y="180.5" text-anchor="middle" class="b" font-size="14.5">Verify</text>
+<text x="616" y="197.5" text-anchor="middle" class="soft" font-size="12.5">held-out views, scale</text>
+<path d="M500 184L546 184" class="wire "/>
+<path d="M546.0 184.0L538.8 180.5L538.8 187.5Z" class="tip "/>
+<path d="M500 294L616 294L616 210" class="wire "/>
+<path d="M616.0 210.0L612.5 217.2L619.5 217.2Z" class="tip "/>
+<path d="M500 64L616 64L616 158" class="wire "/>
+<path d="M616.0 158.0L619.5 150.8L612.5 150.8Z" class="tip "/>
+</svg>
+</div>
+<figcaption>A first cut at choosing a method. Every path ends in the same place, because none of the three can certify its own scale or its own correspondences.</figcaption>
+</figure>

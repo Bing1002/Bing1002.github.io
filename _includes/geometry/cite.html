@@ -1,0 +1,1 @@
+{%- assign refs = site.data.references[page.guide] -%}{%- for r in refs -%}{%- if r.k == include.k -%}<sup class="cite"><a href="#ref-{{ r.k }}" aria-label="Reference {{ forloop.index }}">{{ forloop.index }}</a></sup>{%- endif -%}{%- endfor -%}

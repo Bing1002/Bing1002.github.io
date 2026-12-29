@@ -1,0 +1,5 @@
+<ol class="refs">
+  {% for r in site.data.references[page.guide] %}
+  <li id="ref-{{ r.k }}">{{ r.a }} <a href="{{ r.u }}">{{ r.t }}</a>. {{ r.v }}.</li>
+  {% endfor %}
+</ol>

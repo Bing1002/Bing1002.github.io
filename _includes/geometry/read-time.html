@@ -1,0 +1,6 @@
+{%- comment -%} Count the main text only, without folded sections and figures. {%- endcomment -%}
+{%- assign parts = content | split: '<details class="deep"' -%}
+{%- capture main -%}{%- for part in parts -%}{%- if forloop.first -%}{{ part }}{%- else -%}{{ part | split: '</details>' | last }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign pieces = main | split: '<figure' -%}
+{%- capture prose -%}{%- for piece in pieces -%}{%- if forloop.first -%}{{ piece }}{%- else -%}{{ piece | split: '</figure>' | last }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{{ prose | strip_html | number_of_words | divided_by: site.words_per_minute }} minute read

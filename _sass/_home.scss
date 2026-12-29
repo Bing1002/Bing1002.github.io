@@ -93,6 +93,10 @@
     font-size: clamp(27px, 3vw, 32px);
     line-height: 1.2;
   }
+  .research-group {
+    scroll-margin-top: 24px;
+    > h2 { font-size: 21px; margin: 26px 0 12px; color: var(--accent); }
+  }
   .listing-row {
     border-top: 1px solid var(--border);
     a {

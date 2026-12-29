@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266" role="img" aria-labelledby="rays-title rays-desc">
+  <title id="rays-title">One bearing and two-view triangulation</title>
+  <desc id="rays-desc">Two points on a ray through camera A give the same pixel in A. Seen from B they produce two distinct pixels.</desc>
+  <rect width="600" height="266" fill="#f6f8f3"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M300 21V244" stroke="#cad8d1"/>
+    <path d="M134 215V32M404 215V32M528 215V32" stroke="#97a9a1" stroke-dasharray="4 6"/>
+    <path d="M61 167H213M332 167H454M465 167H578" stroke="#82948d" stroke-width="4"/>
+    <path d="M134 215L194 35M404 215L464 35L528 215" stroke="#106852" stroke-width="3"/>
+    <path d="M528 215L434 125" stroke="#b55a21" stroke-dasharray="6 5" stroke-width="3"/>
+  </g>
+  <g fill="#106852">
+    <circle cx="194" cy="35" r="7"/><circle cx="464" cy="35" r="7"/>
+    <circle cx="150" cy="167" r="5"/><circle cx="420" cy="167" r="5"/><circle cx="510.93" cy="167" r="5"/>
+  </g>
+  <g fill="#b55a21">
+    <circle cx="164" cy="125" r="7"/><circle cx="434" cy="125" r="7"/><circle cx="477.87" cy="167" r="5"/>
+  </g>
+  <g fill="#183933">
+    <circle cx="134" cy="215" r="7"/><circle cx="404" cy="215" r="7"/><circle cx="528" cy="215" r="7"/>
+    <g font-family="system-ui, sans-serif" font-size="20">
+      <text x="209" y="41">Far</text><text x="178" y="130">Near</text>
+      <text x="124" y="248">A</text><text x="395" y="248">A</text><text x="520" y="248">B</text>
+      <text x="42" y="153">One pixel</text><text x="538" y="122">Two<tspan x="538" dy="22">pixels</tspan></text>
+    </g>
+  </g>
+</svg>

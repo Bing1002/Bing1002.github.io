@@ -1,0 +1,50 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 720 268" class="geo-diagram" style="min-width:600px;max-width:806px" role="img" aria-label="Four sensor setups for visual odometry and where each one gets meters from.">
+<rect x="8" y="12" width="164" height="168" rx="10" class="plane"/>
+<text x="90" y="206" text-anchor="middle" class="b" font-size="14.5">One camera</text>
+<rect x="188" y="12" width="164" height="168" rx="10" class="plane"/>
+<text x="270" y="206" text-anchor="middle" class="b" font-size="14.5">Stereo</text>
+<rect x="368" y="12" width="164" height="168" rx="10" class="plane"/>
+<text x="450" y="206" text-anchor="middle" class="b" font-size="14.5">Camera rig</text>
+<rect x="548" y="12" width="164" height="168" rx="10" class="plane"/>
+<text x="630" y="206" text-anchor="middle" class="b" font-size="14.5">Camera + IMU</text>
+<text x="90" y="227" text-anchor="middle" class="soft" font-size="13">no meters at all</text>
+<text x="270" y="227" text-anchor="middle" class="soft" font-size="13">from the baseline B</text>
+<text x="450" y="227" text-anchor="middle" class="soft" font-size="13">from the lever arm r</text>
+<text x="630" y="227" text-anchor="middle" class="soft" font-size="13">from acceleration a</text>
+<text x="90" y="246" text-anchor="middle" class="soft" font-size="12.5">only a ratio</text>
+<text x="270" y="246" text-anchor="middle" class="soft" font-size="12.5">always present</text>
+<text x="450" y="246" text-anchor="middle" class="soft" font-size="12.5">only while turning</text>
+<text x="630" y="246" text-anchor="middle" class="soft" font-size="12.5">only when speed changes</text>
+<path d="M66.0 140.0L55.6 120.5L76.4 120.5Z" class="fill-accent"/>
+<path d="M116.0 112.0L105.6 92.5L126.4 92.5Z" class="fill-soft"/>
+<path d="M66 140L90 40" class="wire accent"/>
+<path d="M116 112L90 40" class="wire accent"/>
+<circle cx="90" cy="40" r="5" class="fill-ink"/>
+<text x="103" y="146" text-anchor="middle" class="b" font-size="19">?</text>
+<path d="M236.0 140.0L225.6 120.5L246.4 120.5Z" class="fill-accent"/>
+<path d="M304.0 140.0L293.6 120.5L314.4 120.5Z" class="fill-accent"/>
+<path d="M236 140L270 40" class="wire accent"/>
+<path d="M304 140L270 40" class="wire accent"/>
+<circle cx="270" cy="40" r="5" class="fill-ink"/>
+<path d="M236 154L304 154" class="wire warm"/>
+<text x="270" y="171" text-anchor="middle" class="" font-size="14">B</text>
+<rect x="424" y="62" width="52" height="78" rx="8" class="node"/>
+<path d="M450.0 62.0L439.6 42.5L460.4 42.5Z" class="fill-accent"/>
+<path d="M424.0 96.0L404.5 106.4L404.5 85.6Z" class="fill-accent"/>
+<path d="M476.0 96.0L495.5 85.6L495.5 106.4Z" class="fill-accent"/>
+<path d="M450.0 140.0L460.4 159.5L439.6 159.5Z" class="fill-accent"/>
+<path d="M450 103L476 96" class="wire warm"/>
+<circle cx="450" cy="103" r="3.5" class="fill-warm"/>
+<text x="461" y="118" text-anchor="middle" class="" font-size="14">r</text>
+<path d="M630.0 92.0L619.6 72.5L640.4 72.5Z" class="fill-accent"/>
+<rect x="604" y="98" width="52" height="30" rx="6" class="node warmnode"/>
+<text x="630" y="118" text-anchor="middle" class="" font-size="13">IMU</text>
+<path d="M674 140L674 62" class="wire warm"/>
+<path d="M674.0 62.0L670.5 69.2L677.5 69.2Z" class="tip warm"/>
+<text x="689" y="106" text-anchor="middle" class="" font-size="14">a</text>
+</svg>
+</div>
+<figcaption>Four ways to build visual odometry. The geometry of image motion is the same in all of them. They differ in where a length enters the problem, and when.</figcaption>
+</figure>

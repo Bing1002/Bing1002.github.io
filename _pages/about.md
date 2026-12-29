@@ -2,24 +2,24 @@
 layout: default
 permalink: /
 home: true
-excerpt: "Bing Zha is a machine learning engineer at Torc Robotics working on 3D perception, camera-based localization and large-scale deep learning for autonomous trucks."
+excerpt: "Bing Zha is a machine learning engineer at Torc Robotics working on 3D perception, visual localization, and deep learning systems for autonomous driving."
 topics:
   - title: Visual Perception
     topic_icon: vision
     url: /research/research-7/
-    excerpt: Object detection, semantic segmentation, and multi-task learning for visual scene understanding.
-  - title: Multi-View Geometry
+    excerpt: Object detection, tracking, semantic segmentation, and human pose and action understanding.
+  - title: Geometric Computer Vision
     topic_icon: geometry
-    url: /research/research-6/
-    excerpt: Geometric correspondences, structure from motion, and 3D reconstruction through classical and learning-based approaches.
+    url: /research/#geometric-computer-vision
+    excerpt: Camera calibration, multi-view geometry, structure from motion, and differentiable 3D reconstruction.
   - title: Localization and Mapping
     topic_icon: location
     url: /research/research-2/
-    excerpt: Visual odometry, map-based localization, and learning-based methods for estimating pose and motion.
+    excerpt: Visual-inertial odometry, map-based localization, and learned representations for spatial and temporal reasoning.
   - title: Deep Learning Systems
     topic_icon: layers
-    url: /posts/2026/01/multi-task-learning/
-    excerpt: Distributed training, model optimization, and large-scale evaluation of deep learning models.
+    url: /research/
+    excerpt: Self-supervised and multi-task learning, distributed training, model evaluation, and efficient deployment.
 featured_posts:
   - multi-view-keypoint-detection-loss
   - localization-and-mapping-without-hd-maps
@@ -29,8 +29,8 @@ redirect_from:
 ---
 
   <div class="bio">
-    <p class="intro-copy">I am a Machine Learning Engineer at <a href="https://torc.ai/">Torc Robotics</a>, working on perception, 3D geometry, and visual localization for autonomous trucks.</p>
-    <p>My background is in photogrammetry and geometric computer vision. I am particularly interested in bringing geometric reasoning and deep learning together to understand the physical world, and in building scalable systems for training and evaluating these models.</p>
+    <p class="intro-copy">I am a Machine Learning Engineer at <a href="https://torc.ai/">Torc Robotics</a>, working on 3D perception, visual localization, and deep learning systems for autonomous driving.</p>
+    <p>My background spans photogrammetry, geometric computer vision, and machine learning. I am particularly interested in integrating geometric reasoning with deep learning, from self-supervised representation learning and differentiable 3D reconstruction to large-scale model training and evaluation.</p>
     {% for tab in site.data.navigation.main %}
       <section>
         <div class="section-head">

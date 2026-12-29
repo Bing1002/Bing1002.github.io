@@ -1,0 +1,69 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 724 390" class="geo-diagram" style="min-width:600px;max-width:810px" role="img" aria-label="VGGT architecture from images to tokens, alternating attention and prediction heads.">
+<rect x="16" y="40" width="92" height="48" rx="8" class="node io"/>
+<text x="62" y="69" text-anchor="middle" class="b" font-size="14.5">Image 1</text>
+<rect x="16" y="118" width="92" height="48" rx="8" class="node io"/>
+<text x="62" y="147" text-anchor="middle" class="b" font-size="14.5">Image 2</text>
+<rect x="16" y="196" width="92" height="48" rx="8" class="node io"/>
+<text x="62" y="225" text-anchor="middle" class="b" font-size="14.5">Image N</text>
+<rect x="140" y="40" width="100" height="204" rx="8" class="node "/>
+<text x="190" y="121.5" text-anchor="middle" class="b" font-size="14.5">DINO</text>
+<text x="190" y="138.5" text-anchor="middle" class="soft" font-size="12.5">14 × 14 px</text>
+<text x="190" y="155.5" text-anchor="middle" class="soft" font-size="12.5">patches</text>
+<text x="190" y="172.5" text-anchor="middle" class="soft" font-size="12.5">→ tokens</text>
+<path d="M108 64L140 64" class="wire "/>
+<path d="M140.0 64.0L132.8 60.5L132.8 67.5Z" class="tip "/>
+<path d="M108 142L140 142" class="wire "/>
+<path d="M140.0 142.0L132.8 138.5L132.8 145.5Z" class="tip "/>
+<path d="M108 220L140 220" class="wire "/>
+<path d="M140.0 220.0L132.8 216.5L132.8 223.5Z" class="tip "/>
+<rect x="272" y="24" width="226" height="236" rx="10" class="node group"/>
+<text x="385" y="48" text-anchor="middle" class="soft" font-size="13">repeat 24 times</text>
+<rect x="288" y="62" width="194" height="76" rx="8" class="node "/>
+<text x="385" y="88" text-anchor="middle" class="b" font-size="14.5">Frame attention</text>
+<text x="385" y="105" text-anchor="middle" class="soft" font-size="12.5">each view alone</text>
+<text x="385" y="122" text-anchor="middle" class="soft" font-size="12.5">cost grows as N</text>
+<rect x="288" y="166" width="194" height="76" rx="8" class="node key"/>
+<text x="385" y="192" text-anchor="middle" class="b" font-size="14.5">Global attention</text>
+<text x="385" y="209" text-anchor="middle" class="soft" font-size="12.5">all views together</text>
+<text x="385" y="226" text-anchor="middle" class="soft" font-size="12.5">cost grows as N²</text>
+<path d="M385 138L385 166" class="wire "/>
+<path d="M385.0 166.0L388.5 158.8L381.5 158.8Z" class="tip "/>
+<path d="M240 142L272 142" class="wire "/>
+<path d="M272.0 142.0L264.8 138.5L264.8 145.5Z" class="tip "/>
+<rect x="546" y="16" width="160" height="52" rx="8" class="node "/>
+<text x="626" y="38.5" text-anchor="middle" class="b" font-size="14.5">Camera head</text>
+<text x="626" y="55.5" text-anchor="middle" class="soft" font-size="12.5">q, t, field of view</text>
+<path d="M498 142L522 142L522 42L546 42" class="wire "/>
+<path d="M546.0 42.0L538.8 38.5L538.8 45.5Z" class="tip "/>
+<rect x="546" y="80" width="160" height="52" rx="8" class="node "/>
+<text x="626" y="102.5" text-anchor="middle" class="b" font-size="14.5">Depth head</text>
+<text x="626" y="119.5" text-anchor="middle" class="soft" font-size="12.5">depth + confidence</text>
+<path d="M498 142L522 142L522 106L546 106" class="wire "/>
+<path d="M546.0 106.0L538.8 102.5L538.8 109.5Z" class="tip "/>
+<rect x="546" y="144" width="160" height="52" rx="8" class="node "/>
+<text x="626" y="166.5" text-anchor="middle" class="b" font-size="14.5">Point head</text>
+<text x="626" y="183.5" text-anchor="middle" class="soft" font-size="12.5">XYZ + confidence</text>
+<path d="M498 142L522 142L522 170L546 170" class="wire "/>
+<path d="M546.0 170.0L538.8 166.5L538.8 173.5Z" class="tip "/>
+<rect x="546" y="208" width="160" height="52" rx="8" class="node "/>
+<text x="626" y="230.5" text-anchor="middle" class="b" font-size="14.5">Track features</text>
+<text x="626" y="247.5" text-anchor="middle" class="soft" font-size="12.5">matches for a query</text>
+<path d="M498 142L522 142L522 234L546 234" class="wire "/>
+<path d="M546.0 234.0L538.8 230.5L538.8 237.5Z" class="tip "/>
+<text x="190" y="272" text-anchor="middle" class="soft" font-size="12.5">+ 1 camera token</text>
+<text x="190" y="289" text-anchor="middle" class="soft" font-size="12.5">+ 4 registers per view</text>
+<rect x="288" y="314" width="194" height="60" rx="8" class="node warmnode"/>
+<text x="385" y="340.5" text-anchor="middle" class="b" font-size="14.5">Unproject and compare</text>
+<text x="385" y="357.5" text-anchor="middle" class="soft" font-size="12.5">depth + camera vs. points</text>
+<path d="M706 42L714 42" class="wire warm"/>
+<path d="M706 106L714 106" class="wire warm"/>
+<path d="M706 170L714 170" class="wire warm"/>
+<path d="M714 42L714 344L482 344" class="wire warm"/>
+<path d="M482.0 344.0L489.2 347.5L489.2 340.5Z" class="tip warm"/>
+<text x="556" y="334" text-anchor="middle" class="soft" font-size="12.5">at test time</text>
+</svg>
+</div>
+<figcaption>The original VGGT. Learned blocks are in the top part. The box at the bottom is not part of the network. It is the consistency check this article builds.</figcaption>
+</figure>

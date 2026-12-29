@@ -1,0 +1,16 @@
+{% assign sections = content | split: '<h2 id="' %}
+{% capture toc %}
+  <ol>
+    {% for section in sections offset:1 %}
+      {% assign target = section | split: '"' | first %}
+      {% assign heading = section | split: '</h2>' | first | split: '">' | last %}
+      <li><a href="#{{ target }}">{{ heading | strip_html }}</a></li>
+    {% endfor %}
+  </ol>
+{% endcapture %}
+<nav class="contents" aria-labelledby="contents-title">
+  <p id="contents-title">Contents</p>
+  {{ toc }}
+</nav>
+<div class="toc-rail"><nav aria-label="Contents, side menu">{{ toc }}</nav></div>
+{{ content }}

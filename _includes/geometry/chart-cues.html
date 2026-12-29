@@ -1,0 +1,34 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 660 222" class="geo-diagram" style="min-width:600px;max-width:739px" role="img" aria-label="Dot and range chart. A classical plane sweep weights parallax 0.97. Ten feed-forward models weight parallax 0.01 to 0.16 and the picture 0.47 to 0.72.">
+<path d="M250 20L250 160" class="axis"/>
+<text x="250" y="180" text-anchor="middle" class="soft num" font-size="12.5">0</text>
+<path d="M342.5 20L342.5 160" class="grid"/>
+<text x="342.5" y="180" text-anchor="middle" class="soft num" font-size="12.5">0.25</text>
+<path d="M435 20L435 160" class="grid"/>
+<text x="435" y="180" text-anchor="middle" class="soft num" font-size="12.5">0.5</text>
+<path d="M527.5 20L527.5 160" class="grid"/>
+<text x="527.5" y="180" text-anchor="middle" class="soft num" font-size="12.5">0.75</text>
+<path d="M620 20L620 160" class="grid"/>
+<text x="620" y="180" text-anchor="middle" class="soft num" font-size="12.5">1</text>
+<text x="236" y="40" text-anchor="end" class="" font-size="14">Plane sweep</text>
+<text x="236" y="56" text-anchor="end" class="soft" font-size="12.5">weight on parallax</text>
+<circle cx="608.9" cy="40.0" r="5" class="fill-accent ring"><title>Plane sweep, weight on parallax: 0.97</title></circle>
+<text x="594.9" y="45" text-anchor="end" class="num" font-size="13">0.97</text>
+<text x="236" y="90" text-anchor="end" class="" font-size="14">Ten learned models</text>
+<text x="236" y="106" text-anchor="end" class="soft" font-size="12.5">weight on parallax</text>
+<path d="M253.7 90H309.2" class="range s-accent"/>
+<circle cx="309.2" cy="90.0" r="5" class="fill-accent ring"><title>Ten learned models, weight on parallax: 0.16</title></circle>
+<circle cx="253.7" cy="90.0" r="5" class="fill-accent ring"><title>Ten learned models, weight on parallax: 0.01</title></circle>
+<text x="323.2" y="95" text-anchor="start" class="num" font-size="13">0.01 to 0.16</text>
+<text x="236" y="140" text-anchor="end" class="" font-size="14">Ten learned models</text>
+<text x="236" y="156" text-anchor="end" class="soft" font-size="12.5">weight on the picture</text>
+<path d="M423.9 140H516.4" class="range s-warm"/>
+<rect x="419.4" y="135.5" width="9" height="9" rx="1" class="fill-warm ring"><title>Ten learned models, weight on the picture: 0.47</title></rect>
+<rect x="511.9" y="135.5" width="9" height="9" rx="1" class="fill-warm ring"><title>Ten learned models, weight on the picture: 0.72</title></rect>
+<text x="530.4" y="145" text-anchor="start" class="num" font-size="13">0.47 to 0.72</text>
+<text x="435" y="208" text-anchor="middle" class="soft" font-size="13">Regression weight at about one patch of parallax</text>
+</svg>
+</div>
+<figcaption>When a picture and parallax disagree, which one sets the depth? Ranges over ten feed-forward models from <a href="https://arxiv.org/abs/2612.03965">Picture over Parallax</a> (preprint, December 2026), including VGGT, π³, MapAnything and Depth Anything 3.</figcaption>
+</figure>

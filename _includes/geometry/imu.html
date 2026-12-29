@@ -1,0 +1,12 @@
+<figure>
+<svg viewBox="0 0 480 204" class="geo-sketch" role="img" aria-label="In 100 milliseconds, twenty IMU intervals span two camera intervals. Preintegration connects the two keyframes.">
+  <text x="16" y="23">Camera · 20 Hz</text>
+  <path class="ink" d="M36 46H444M36 114H444M36 148v10h408v-10"/>
+  <g class="mark"><circle cx="36" cy="46" r="8"/><circle cx="240" cy="46" r="6"/><circle cx="444" cy="46" r="8"/></g>
+  <text x="18" y="77">0 ms</text><text x="240" text-anchor="middle" y="77">50 ms</text><text x="464" text-anchor="end" y="77">100 ms</text>
+  {% for i in (0..20) %}<rect x="{{ i | times: 20.4 | plus: 34 }}" y="104" width="4" height="20" class="contrast"/>{% endfor %}
+  <text x="240" y="146" text-anchor="middle">IMU · 200 Hz</text>
+  <text x="240" y="190" text-anchor="middle">One keyframe constraint · ΔR, Δv, Δp</text>
+</svg>
+<figcaption>Two selected keyframes bracket 20 inertial intervals. The middle image can still contribute to feature tracking.</figcaption>
+</figure>

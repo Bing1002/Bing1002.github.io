@@ -1,0 +1,29 @@
+# Numbered references for each article, in order of first citation.
+sfm:
+  - {"k": "lh", "a": "H. C. Longuet-Higgins.", "t": "A Computer Algorithm for Reconstructing a Scene from Two Projections", "v": "Nature 293, 1981", "u": "https://doi.org/10.1038/293133a0"}
+  - {"k": "gluemap", "a": "L. Pan et al.", "t": "Global Structure-from-Motion Meets Feedforward Reconstruction", "v": "CVPR 2026", "u": "https://arxiv.org/abs/2605.26103"}
+  - {"k": "mrasfm", "a": "L. Xuan et al.", "t": "MRASfM: Multi-Camera Reconstruction and Aggregation through Structure-from-Motion in Driving Scenes", "v": "arXiv, 2025", "u": "https://arxiv.org/abs/2510.15467"}
+  - {"k": "truckdrive", "a": "F. Ghilotti et al.", "t": "TruckDrive: Long-Range Autonomous Highway Driving Dataset", "v": "arXiv, 2026", "u": "https://arxiv.org/abs/2603.02413"}
+  - {"k": "colmap", "a": "J. L. Schönberger and J.-M. Frahm.", "t": "Structure-from-Motion Revisited", "v": "CVPR 2016", "u": "https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf"}
+  - {"k": "triggs", "a": "B. Triggs et al.", "t": "Bundle Adjustment: A Modern Synthesis", "v": "Vision Algorithms: Theory and Practice, 2000", "u": "https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Triggs00.pdf"}
+vio:
+  - {"k": "forster", "a": "C. Forster et al.", "t": "On-Manifold Preintegration for Real-Time Visual-Inertial Odometry", "v": "IEEE Transactions on Robotics, 2017", "u": "https://arxiv.org/abs/1512.02363"}
+  - {"k": "kitti", "a": "A. Geiger et al.", "t": "KITTI Visual Odometry / SLAM Evaluation", "v": "Benchmark introduced at CVPR 2012, leaderboard read December 2026", "u": "https://www.cvlibs.net/datasets/kitti/eval_odometry.php"}
+  - {"k": "align", "a": "W. Zhang et al.", "t": "VGGT-Align: Bridging Local Reconstruction and Global Consistency for Long-Sequence 3D Reconstruction", "v": "ACM Multimedia 2026", "u": "https://arxiv.org/abs/2608.15260"}
+  - {"k": "mrasfm", "a": "L. Xuan et al.", "t": "MRASfM: Multi-Camera Reconstruction and Aggregation through Structure-from-Motion in Driving Scenes", "v": "arXiv, 2025", "u": "https://arxiv.org/abs/2510.15467"}
+  - {"k": "anyvio", "a": "O. Atekha et al.", "t": "AnyVIO: Feed-Forward Streaming Visual-Inertial Odometry Across Platforms", "v": "arXiv, November 2026", "u": "https://arxiv.org/abs/2611.26625"}
+  - {"k": "orb3", "a": "C. Campos et al.", "t": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM", "v": "IEEE Transactions on Robotics, 2021", "u": "https://arxiv.org/abs/2007.11898"}
+  - {"k": "okvis", "a": "S. Boche et al.", "t": "OKVIS2-X: Open Keyframe-based Visual-Inertial SLAM Configurable with Dense Depth or LiDAR, and GNSS", "v": "IEEE Transactions on Robotics, 2025", "u": "https://arxiv.org/abs/2510.04612"}
+  - {"k": "viwo", "a": "Z. Zhang et al.", "t": "PL-VIWO2: A Lightweight, Fast and Robust Visual-Inertial-Wheel Odometry Using Points and Lines", "v": "arXiv, 2025", "u": "https://arxiv.org/abs/2509.21563"}
+  - {"k": "highway", "a": "D. Cheng et al.", "t": "Robust Localization for Autonomous Vehicles in Highway Scenes", "v": "ICRA 2026", "u": "https://arxiv.org/abs/2604.22040"}
+  - {"k": "kaist", "a": "J. Jeong et al.", "t": "Complex Urban Dataset with Multi-Level Sensors from Highly Diverse Urban Environments", "v": "International Journal of Robotics Research, 2019", "u": "https://doi.org/10.1177/0278364919843996"}
+vggt:
+  - {"k": "vggt", "a": "J. Wang et al.", "t": "VGGT: Visual Geometry Grounded Transformer", "v": "CVPR 2025", "u": "https://arxiv.org/abs/2503.11651"}
+  - {"k": "dust3r", "a": "S. Wang et al.", "t": "DUSt3R: Geometric 3D Vision Made Easy", "v": "CVPR 2024", "u": "https://arxiv.org/abs/2312.14132"}
+  - {"k": "pi3", "a": "Y. Wang et al.", "t": "π³: Permutation-Equivariant Visual Geometry Learning", "v": "arXiv, 2025", "u": "https://arxiv.org/abs/2507.13347"}
+  - {"k": "picture", "a": "Z. Zhan et al.", "t": "Picture over Parallax: A Cue-Conflict Study of Feed-Forward 3D Reconstruction Models", "v": "arXiv, December 2026", "u": "https://arxiv.org/abs/2612.03965"}
+  - {"k": "omega", "a": "J. Wang et al.", "t": "VGGT-Ω", "v": "CVPR 2026", "u": "https://arxiv.org/abs/2605.15195"}
+  - {"k": "dvgt", "a": "S. Zuo et al.", "t": "DVGT: Driving Visual Geometry Transformer", "v": "CVPR 2026", "u": "https://arxiv.org/abs/2512.16919"}
+  - {"k": "align", "a": "W. Zhang et al.", "t": "VGGT-Align: Bridging Local Reconstruction and Global Consistency for Long-Sequence 3D Reconstruction", "v": "ACM Multimedia 2026", "u": "https://arxiv.org/abs/2608.15260"}
+  - {"k": "vlong", "a": "K. Deng et al.", "t": "VGGT-Long: Chunk it, Loop it, Align it. Pushing VGGT's Limits on Kilometer-scale Long RGB Sequences", "v": "ICRA 2026", "u": "https://arxiv.org/abs/2507.16443"}
+  - {"k": "truckdrive", "a": "F. Ghilotti et al.", "t": "TruckDrive: Long-Range Autonomous Highway Driving Dataset", "v": "arXiv, 2026", "u": "https://arxiv.org/abs/2603.02413"}

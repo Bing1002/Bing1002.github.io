@@ -1,0 +1,5 @@
+<nav class="series" aria-label="Geometric computer vision series">
+  {% for pair in site.data.geometry %}
+    <a href="{{ pair[1].url | relative_url }}"{% if pair[0] == page.guide %} aria-current="page"{% endif %}><span>0{{ forloop.index }}</span> {{ pair[1].name }}</a>
+  {% endfor %}
+</nav>

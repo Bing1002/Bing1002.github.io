@@ -1,0 +1,8 @@
+<figure class="geo-flow">
+  <ol>
+    {% for item in site.data.geometry[page.guide].flow %}
+    <li><strong>{{ item[0] }}</strong> {{ item[1] }}</li>
+    {% endfor %}
+  </ol>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>

@@ -1,0 +1,12 @@
+<div class="metrics">
+  {% assign from = include.from | plus: 0 %}{% assign to = include.to | plus: 0 %}{% for m in site.data.metrics[page.guide] %}{% if forloop.index >= from and forloop.index <= to %}<section>
+    <p class="metric-name"><strong>{{ m[0] }}</strong> {{ m[1] }}</p>
+    <div class="metric-formula">{{ m[2] }}</div>
+    <dl>
+      <dt>Measure</dt><dd>{{ m[3] }}</dd>
+      <dt>Read</dt><dd>{{ m[4] }}</dd>
+      <dt>Watch</dt><dd>{{ m[5] }}</dd>
+    </dl>
+  </section>
+  {% endif %}{% endfor %}
+</div>

@@ -1,0 +1,7 @@
+<figure class="geo-lab geo-motion" data-motion="{{ include.id }}" hidden>
+  <div class="lab-title"><strong>{{ include.title }}</strong><button type="button" aria-pressed="false">Play</button></div>
+  <div class="geo-scroll"><svg viewBox="0 0 640 {{ include.h }}" role="img" aria-label="{{ include.alt }}"></svg></div>
+  <label class="scrub"><span class="visually-hidden">Animation time</span><input type="range" min="0" max="1000" value="0" step="1"></label>
+  <p class="readout"></p>
+  <figcaption>{{ include.note }}</figcaption>
+</figure>
