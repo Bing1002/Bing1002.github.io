@@ -66,7 +66,7 @@ The weights always sum to one, even when nothing matches. For $N$ views of $P$ p
 
 $$\ell=c\,|e|-\alpha\log c$$
 
-The best confidence is $\alpha/|e|$, so the network learns to doubt itself where it is often wrong. In a kind of scene it has never seen, that doubt may not appear.
+The best confidence is $\alpha/\lvert e\rvert$, so the network learns to doubt itself where it is often wrong. In a kind of scene it has never seen, that doubt may not appear.
 
 **Units.** The first camera is the origin, and the average distance to the scene is one. A predicted depth of 5 means nothing in meters until a ruler is supplied. [π³](https://arxiv.org/abs/2507.13347){% include geometry/cite.html k="pi3" %} removes the special role of the first view.
 

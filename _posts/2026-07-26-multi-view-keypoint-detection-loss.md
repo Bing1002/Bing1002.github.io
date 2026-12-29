@@ -136,10 +136,10 @@ than triangulation — it constrains each point to a line, not to a point — bu
 
 $$\mathcal{L} = \lambda_{\text{hm}}\mathcal{L}_{\text{hm}} + \lambda_{\text{rep}}\mathcal{L}_{\text{rep}} + \lambda_{3\text{D}}\mathcal{L}_{3\text{D}} + \lambda_{\text{vis}}\mathcal{L}_{\text{vis}}$$
 
-Ordering matters as much as the weights. Train on $\mathcal{L}_{\text{hm}}$ alone first.
+Ordering matters as much as the weights. Train on $\mathcal{L}\_{\text{hm}}$ alone first.
 Reprojection loss on a randomly initialized detector triangulates noise, and pulling every
 view toward a meaningless 3D point is an efficient way to reach a bad local minimum. Warm
-up the heatmaps, then ramp $\lambda_{\text{rep}}$ in.
+up the heatmaps, then ramp $\lambda\_{\text{rep}}$ in.
 
 Keep the heatmap term for the whole run. It is the only term anchored to the annotation —
 drop it and the geometric losses will happily agree with each other on the wrong answer,
