@@ -74,9 +74,10 @@ mapless:
   - {"k": "radgeo", "a": "S. Kolhe et al.", "t": "RadGeoLoc: Radar Geolocalization via Particle Filtering", "v": "2026", "u": "https://arxiv.org/html/2610.27310"}
   - {"k": "recall", "a": "NHTSA.", "t": "Part 573 Safety Recall Report 26E035, Waymo", "v": "July 2026", "u": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E035-3773.pdf"}
 tesla:
+  - {"k": "wiki", "a": "Wikipedia.", "t": "Tesla Autopilot hardware", "v": "Comparison table, read December 2026", "u": "https://en.wikipedia.org/wiki/Tesla_Autopilot_hardware"}
+  - {"k": "ai21", "a": "Tesla.", "t": "AI Day 2021", "v": "Video, August 2021", "u": "https://www.youtube.com/watch?v=j0z4FweCy4M"}
   - {"k": "karp", "a": "Analytics India Magazine.", "t": "Tesla's Karpathy On The Tech Behind Its Autopilot Project", "v": "Report on a 2019 talk", "u": "https://analyticsindiamag.com/ai-origins-evolution/teslas-karpathy-on-the-tech-behind-its-autopilot-project/"}
   - {"k": "chip", "a": "VentureBeat.", "t": "Tesla claims its latest self-driving chip is six times more powerful than its rivals", "v": "April 2019", "u": "https://venturebeat.com/business/tesla-claims-its-latest-self-driving-chip-is-six-times-more-powerful-than-its-rivals"}
-  - {"k": "ai21", "a": "Tesla.", "t": "AI Day 2021", "v": "Video, August 2021", "u": "https://www.youtube.com/watch?v=j0z4FweCy4M"}
   - {"k": "attn", "a": "A. Vaswani et al.", "t": "Attention Is All You Need", "v": "NeurIPS 2017", "u": "https://arxiv.org/abs/1706.03762"}
   - {"k": "karp21", "a": "B. Dickson.", "t": "Tesla AI chief explains why self-driving cars don't need lidar", "v": "TechTalks, June 2021, on a talk by Andrej Karpathy", "u": "https://bdtechtalks.com/2021/06/28/tesla-computer-vision-autonomous-driving/"}
   - {"k": "v1069", "a": "Not a Tesla App.", "t": "FSD Beta v10.69.1 release notes", "v": "2022", "u": "https://www.notateslaapp.com/software-updates/version/2022.20.10/release-notes"}
@@ -86,8 +87,8 @@ tesla:
   - {"k": "cvpr26", "a": "Vehicle, on OFweek.", "t": "Report on Ashok Elluswamy, Building Foundational Models for Robotics at Tesla", "v": "CVPR 2026, in Chinese", "u": "https://mp.ofweek.com/ai/a356714133687"}
   - {"k": "isaac", "a": "W. Isaacson.", "t": "How Elon Musk set Tesla on a new course for self-driving", "v": "CNBC, September 2023, book excerpt", "u": "https://www.cnbc.com/2023/09/09/ai-for-cars-walter-isaacson-biography-of-elon-musk-excerpt.html"}
   - {"k": "v13", "a": "Not a Tesla App.", "t": "FSD (Supervised) v13.2 release notes", "v": "November 2024", "u": "https://www.notateslaapp.com/software-updates/version/2024.39.10/release-notes"}
+  - {"k": "q424", "a": "Tesla.", "t": "Q4 2024 Update", "v": "January 2025, filed with the SEC", "u": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"}
   - {"k": "manual", "a": "Tesla.", "t": "Model Y Owner's Manual, Cameras", "v": "Read December 2026", "u": "https://www.tesla.com/ownersmanual/modely/en_us/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html"}
-  - {"k": "wiki", "a": "Wikipedia.", "t": "Tesla Autopilot hardware", "v": "Comparison table, read December 2026", "u": "https://en.wikipedia.org/wiki/Tesla_Autopilot_hardware"}
   - {"k": "tear", "a": "Electrek.", "t": "Tesla's new self-driving (HW4) computer leaks: Here's a teardown", "v": "February 2023", "u": "https://electrek.co/2023/02/15/tesla-self-driving-hw4-computer-leaks-teardown/"}
   - {"k": "cvpr23", "a": "A. Elluswamy.", "t": "Keynote at the Workshop on Autonomous Driving", "v": "CVPR 2023, video", "u": "https://www.youtube.com/watch?v=6x-Xb_uT7ts"}
   - {"k": "v143", "a": "Electrek.", "t": "Tesla FSD v14.3 rolls out with MLIR rewrite, 20% faster reactions", "v": "April 2026", "u": "https://electrek.co/2026/04/07/tesla-fsd-14-3-rolling-out-mlir-lattner/"}
@@ -96,11 +97,12 @@ tesla:
   - {"k": "gs", "a": "B. Kerbl et al.", "t": "3D Gaussian Splatting for Real-Time Radiance Field Rendering", "v": "SIGGRAPH 2023", "u": "https://arxiv.org/abs/2308.04079"}
   - {"k": "kd", "a": "G. Hinton et al.", "t": "Distilling the Knowledge in a Neural Network", "v": "2015", "u": "https://arxiv.org/abs/1503.02531"}
   - {"k": "lite", "a": "A. Elluswamy.", "t": "FSD v14 Lite is now rolling out to AI3 early-access customers", "v": "Post on X, 2026", "u": "https://x.com/aelluswamy/status/2071487485172134131"}
+  - {"k": "q126", "a": "Tesla.", "t": "Q1 2026 Update", "v": "April 2026, page 8", "u": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf"}
   - {"k": "ross", "a": "S. Ross and J. A. Bagnell.", "t": "Efficient Reductions for Imitation Learning", "v": "AISTATS 2010", "u": "http://proceedings.mlr.press/v9/ross10a.html"}
   - {"k": "dagger", "a": "S. Ross et al.", "t": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning", "v": "AISTATS 2011", "u": "https://arxiv.org/abs/1011.0686"}
   - {"k": "v152", "a": "Not a Tesla App.", "t": "FSD (Supervised) v15.2 release notes, version 2026.44.25.15", "v": "December 2026", "u": "https://www.notateslaapp.com/software-updates/version/2026.44.25.15/release-notes"}
   - {"k": "uve", "a": "King of Computer Media.", "t": "Elon Musk personally explains Tesla's World Model and FSD v15 Reality View", "v": "2026, quoting the original post", "u": "https://en.kocpc.com.tw/archives/28114"}
-  - {"k": "mw", "a": "CleanTechnica.", "t": "Tesla Reports A Great 3rd Quarter, Robotaxi & FSD Finally Taking Off", "v": "October 2026", "u": "https://cleantechnica.com/2026/10/21/tesla-reports-a-great-3rd-quarter-robotaxi-fsd-finally-taking-off/"}
+  - {"k": "mw", "a": "Tesla.", "t": "Q3 2026 Update", "v": "October 2026, page 7", "u": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf"}
   - {"k": "ddpm", "a": "J. Ho et al.", "t": "Denoising Diffusion Probabilistic Models", "v": "NeurIPS 2020", "u": "https://arxiv.org/abs/2006.11239"}
   - {"k": "mf", "a": "Z. Geng et al.", "t": "Mean Flows for One-step Generative Modeling", "v": "2025", "u": "https://arxiv.org/abs/2505.13447"}
   - {"k": "wchip", "a": "WikiChip.", "t": "FSD Chip, Tesla", "v": "", "u": "https://en.wikichip.org/wiki/FSD_Chip"}

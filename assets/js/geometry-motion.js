@@ -634,6 +634,66 @@
       }};
     },
 
+    // Forty drives around a crate, half on each side: a least-squares fit against a two-component mixture.
+    average() {
+      let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd()), smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+      const L = 72, C = 38, bump = x => smooth((x - 12) / 17) - smooth((x - 47) / 17);
+      const D = Array.from({length: 40}, (_, i) => (i % 20 < 11 ? 1 : -1) * 2.75 + .3 * gauss()), mean = D.reduce((a, b) => a + b) / D.length;
+      let m = [1, -1], s = [1, 1], w = [.5, .5];
+      for (let k = 0; k < 60; k++) {
+        const r = D.map(d => { const p = m.map((c, j) => w[j] / s[j] * Math.exp(-(((d - c) / s[j]) ** 2) / 2)), q = p[0] + p[1]; return p.map(v => v / q); });
+        m = m.map((_, j) => { const n = r.reduce((a, v) => a + v[j], 0); w[j] = n / D.length; return r.reduce((a, v, i) => a + v[j] * D[i], 0) / n; });
+        s = s.map((_, j) => Math.sqrt(r.reduce((a, v, i) => a + v[j] * (D[i] - m[j]) ** 2, 0) / (w[j] * D.length)));
+      }
+      const best = w[0] > w[1] ? 0 : 1;
+      return {seconds: 10, render(t, g) {
+        const f = Math.min(1, t / .25), u = Math.max(0, Math.min(1, (t - .3) / .6)), X = x => 16 + 8.4 * x;
+        let hit = false;
+        [['Learned one answer: the average', mean, 'alt', 58], ['Learned the odds of each answer', m[best], '', 192]].forEach(([name, A, c, oy]) => {
+          const Y = y => oy - 10.5 * y;
+          g.draw('rect', {x: 10, y: oy - 48, width: 620, height: 96, class: 'road'});
+          D.forEach(d => { const p = []; for (let x = 0; x <= L * f; x += 2) p.push([X(x), Y(d * bump(x))]); if (p.length > 1) g.path(p, 'try faded'); });
+          g.draw('rect', {x: X(C) - 11, y: oy - 11, width: 22, height: 22, rx: 3, class: 'obstacle'});
+          const stop = Math.abs(A) < 2.1 ? C - 3.9 : L, x = Math.min(stop, L * u), p = [];
+          for (let k = 0; k <= x; k += .5) p.push([X(k), Y(A * bump(k))]);
+          if (p.length > 1) g.path(p, 'trace' + (c ? ' alt' : ''));
+          const a = Math.atan2(Y(A * bump(x + .5)) - Y(A * bump(x)), 4.2) * 180 / Math.PI;
+          g.car(X(x), Y(A * bump(x)), a, 7.4, c);
+          g.text(14, oy + 66, name, 'start');
+          if (c && x >= stop && u) { hit = true; g.text(X(C) + 24, oy + 5, 'hits the crate', 'start', 'warn'); }
+          if (!c) g.text(626, oy + 66, `left ${Math.round(100 * w[m[0] > 0 ? 0 : 1])}%, right ${Math.round(100 * w[m[0] > 0 ? 1 : 0])}%`, 'end', 'faint');
+        });
+        return t < .3 ? 'Forty good drives. Some pass on the left, some on the right. Nobody goes through the middle.' : !hit ? 'Two networks learned from the same drives.'
+          : 'The average of two good answers is a bad answer. A driver needs the odds, and then a choice.';
+      }};
+    },
+
+    // Twelve remembered frames, stacked as seen and after removing the car's own motion.
+    egomotion() {
+      const v = 12, dt = .1, K = 12, parked = [14, 36, 58, 80, 102], lead = 24, SIM = 3.2;
+      return {seconds: 11, render(t, g) {
+        const now = 1.2 + SIM * t, S = 9.4, X = x => 62 + S * x, slope = z => { const n = z.length, a = (n - 1) / 2, b = z.reduce((p, q) => p + q) / n;
+          return z.reduce((p, q, i) => p + (i - a) * (q - b), 0) / z.reduce((p, _, i) => p + (i - a) ** 2, 0) / -dt; };
+        [['As seen', 0, 'alt', 52], ['Own motion removed', 1, '', 176]].forEach(([name, fix, c, oy]) => {
+          g.draw('rect', {x: 10, y: oy - 42, width: 620, height: 84, class: 'road'});
+          g.draw('path', {d: `M10 ${oy - 3}H630`, class: 'mark dashed'});
+          const seen = (world, k) => world(now - k * dt) - v * (now - k * dt) - (fix ? v * k * dt : 0);
+          const tracks = [...parked.map(p => [() => p, oy - 23]), [s => lead + v * s, oy + 19]];
+          tracks.forEach(([world, y]) => {
+            for (let k = K; k > 0; k--) { const x = X(seen(world, k)); if (x > 14 && x < 626) g.draw('circle', {cx: x, cy: y, r: 4, class: c, style: `opacity:${.85 - .055 * k}`}); }
+            const x = X(seen(world, 0)); if (x > 30 && x < 606) g.car(x, y, 0, 6.6, 'ghost');
+          });
+          g.car(X(0), oy + 19, 0, 6.6);
+          const at = w => Math.abs(slope(Array.from({length: K + 1}, (_, k) => seen(w, k)))).toFixed(0);
+          g.text(14, oy + 61, name, 'start');
+          g.text(626, oy + 61, `parked ${at(() => 0)} m/s, moving ${at(s => lead + v * s)} m/s`, 'end', fix ? 'faint' : 'warn');
+        });
+        return t < .5 ? 'The dots are the last twelve memories. The two rows disagree about who is moving.'
+          : 'Without its own motion, the car believes the parked cars are driving and the moving car is parked.';
+      }};
+    },
+
     // Schematic of alternating attention. Weights are invented for illustration.
     attention() {
       const cols = 5, rows = 4, step = 27, views = [[56, 56], [262, 56], [468, 56]];

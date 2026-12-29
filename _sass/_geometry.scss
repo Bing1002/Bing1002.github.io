@@ -319,7 +319,7 @@
     .drive { fill: none; stroke: var(--accent); stroke-width: 2.2; opacity: .55; }
     .truthline { fill: none; stroke: var(--surface); stroke-width: 5; }
     .paint { fill: var(--accent); }
-    .try { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .6; &.alt { stroke: var(--warm); opacity: .5; } }
+    .try { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .6; &.alt { stroke: var(--warm); opacity: .5; } &.faded { opacity: .2; } }
     .obstacle { fill: color-mix(in srgb, var(--text-strong) 22%, var(--surface)); stroke: var(--text-strong); }
     .frame { fill: none; stroke: var(--border); }
     .frame.on { stroke: var(--accent); stroke-width: 1.6; }
@@ -419,7 +419,7 @@
 
 /* On phones the road scenes shrink to fit, so the action is never cut off. */
 @media (max-width: 560px) {
-  .portfolio .geometry-guide .geo-motion:is([data-motion="occupancy"], [data-motion="compound"], [data-motion="practice"], [data-motion="hindsight"], [data-motion="stale"], [data-motion="streets"], [data-motion="relative"], [data-motion="stitch"]) {
+  .portfolio .geometry-guide .geo-motion:is([data-motion="occupancy"], [data-motion="compound"], [data-motion="practice"], [data-motion="hindsight"], [data-motion="stale"], [data-motion="streets"], [data-motion="relative"], [data-motion="stitch"], [data-motion="average"], [data-motion="egomotion"]) {
     svg { min-width: 0; }
     text { font-size: 24px; }
     .tiny { font-size: 17px; }
