@@ -37,19 +37,19 @@ What the network learns from changed as much as the network. The input grew from
 
 {% include tesla/samples.html %}
 
-*I work on autonomous trucks at Torc Robotics and have no inside knowledge of Tesla. Figures from Tesla's talks and release notes are the company's own claims. The equations are my way of writing down what the talks describe.*
+*This article uses only public sources. Figures from Tesla's talks and release notes are the company's own claims. The equations are my way of writing down what the talks describe.*
 
 ## 2019: One body, many heads
 
-The first network of the modern era was called HydraNet. Its idea was thrift. Finding cars, traffic lights, and lanes all begins the same way, with edges, textures, and shapes. So let one shared body do that work once, and let many small heads read from it.
+Tesla's network of this period was called HydraNet. Its idea was thrift. Finding cars, traffic lights, and lanes all begins the same way, with edges, textures, and shapes. So let one shared body do that work once, and let many small heads read from it.
 
 {% include tesla/hydranet.html %}
 
-RegNet shrinks the image in four steps. Early features know *where*, late features know *what*, and BiFPN lets them talk.
+In the version Tesla later showed, a backbone called RegNet shrinks the image in four steps. Early features know *where*, late features know *what*, and BiFPN lets them talk.
 
-**How it learned.** The input was a single image from a customer's car. The label was a set of boxes and lines drawn on that image by a person, first at an outside firm, later in Tesla's own team of more than 1,000. The data had to be sharp, varied, and outlined the same way every time. A full build meant [48 networks and 70,000 GPU hours](https://analyticsindiamag.com/ai-origins-evolution/teslas-karpathy-on-the-tech-behind-its-autopilot-project/){% include geometry/cite.html k="karp" %}.
+**How it learned.** The input was a single image from a customer's car. The label was a set of boxes and lines drawn on that image by a person, first at an outside firm, later in Tesla's own team, which had passed 1,000 people by 2021. The data had to be sharp, varied, and outlined the same way every time. A full build meant [48 networks and 70,000 GPU hours](https://analyticsindiamag.com/ai-origins-evolution/teslas-karpathy-on-the-tech-behind-its-autopilot-project/){% include geometry/cite.html k="karp" %}.
 
-**In the car.** That year Tesla also began to build its own computer, now called Hardware 3. A neural network is mostly multiplication, so [the chip](https://venturebeat.com/business/tesla-claims-its-latest-self-driving-chip-is-six-times-more-powerful-than-its-rivals){% include geometry/cite.html k="chip" %} is mostly multipliers, set in a square grid and working on small 8-bit numbers.
+**In the car.** That year Tesla also began to ship its own computer, now called Hardware 3. A neural network is mostly multiplication, so [the chip](https://venturebeat.com/business/tesla-claims-its-latest-self-driving-chip-is-six-times-more-powerful-than-its-rivals){% include geometry/cite.html k="chip" %} is mostly multipliers, set in a square grid and working on small 8-bit numbers.
 
 <div class="eq">
 <p>One accelerator, counted</p>
@@ -94,7 +94,7 @@ The asking is done by attention, the core of the [transformer](https://arxiv.org
 </dl>
 </div>
 
-Around that one step, Tesla built the network behind FSD Beta v9 and v10.
+Around that one step, Tesla built the network it showed in August 2021, in the months of FSD Beta v9 and v10.
 
 {% include tesla/arch.html %}
 
@@ -109,7 +109,7 @@ Around that one step, Tesla built the network behind FSD Beta v9 and v10.
 
 **The axes change meaning.** Before attention, moving along an axis means turning your head. After it, moving along an axis means walking across the ground. Distance, speed, and free space are simple only in the second world.
 
-**The network remembers.** It stores features by time, every 27 milliseconds, and by distance traveled. The second kind matters at a red light. A clock would forget the lane arrow you passed fifty meters ago. An odometer does not.
+**The network remembers.** It stores features by time, every 27 milliseconds, and by distance traveled. The second kind matters at a red light. While you wait, a clock forgets the lane arrow you drove over earlier. An odometer does not.
 
 <figure>
 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/j0z4FweCy4M?start=2924" title="Tesla AI Day 2021, Tesla Vision section" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -162,7 +162,7 @@ A network that answers in meters needs labels in meters, for every moment, throu
 
 Large networks, too slow for a car, estimate depth, motion, and surfaces, and geometry joins them into one scene. Ten thousand clips took a week instead of months.
 
-**Train.** To drive without radar, which Tesla began to remove that year, it made 10 billion labels from 2.5 million clips, each about a minute long with video, motion, and position. Simulation added 300 million images.
+**Train.** To drive without radar, which Tesla began to remove that year, it made more than 10 billion labels from 2.5 million clips. A clip holds video, motion, and position together. Networks of that time had also learned from 300 million simulated images.
 
 Combine evidence before you decide, not after.
 {: .takeaway}
@@ -183,7 +183,7 @@ It needs no names. A mattress, a fallen ladder, and a trailer that bends in the 
 
 {% include tesla/occupancy.html %}
 
-The input is the sensor's raw 12-bit light counts, not a finished photograph. A photo is processed to please people, and in deep shadow that processing throws away exactly what a driver needs.
+The input is the sensor's raw 12-bit light counts, not a finished photograph. A photo is processed to please people, and in deep shadow that processing can throw away exactly what a driver needs.
 
 ### How do the lanes connect?
 
@@ -193,7 +193,7 @@ A map of an intersection is not a picture. It is a set of connections, and conne
 
 {% include tesla/lanes.html %}
 
-This matters most when the view is unclear. Asked to color in lanes that might be two or three, an image network gives something like two and a half. A sentence has to commit. Tesla reported 44% fewer errors in how lanes connect.
+This matters most when the view is unclear. Asked to color in lanes that might be two or three, an image network gives something like two and a half. A sentence has to commit. By adding coarse map data, such as lane counts, Tesla cut errors in how lanes connect by a reported 44%.
 
 ### Which future is best?
 
@@ -201,7 +201,7 @@ With twenty road users nearby, the possible futures outrun any computer. The pla
 
 {% include tesla/planner.html %}
 
-**How it learned.** Occupancy took 1.4 billion frames, labeled entirely by machines. Lanes needed many cars through the same place. Their trips were laid on top of each other, and by Tesla's count 12 hours on a cluster replaced 5 million hours of drawing by hand. The planner's networks learned from human driving, from moments when drivers took over, and from a slow, exact solver. The data engine closed the gaps. When the network misjudged cars parked at a turn, engineers corrected 13,900 similar clips and retrained. No code changed.
+**How it learned.** Occupancy took 1.4 billion frames, labeled entirely by machines. Lanes needed many cars through the same place. Their trips were laid on top of each other, with a person checking the result. By Tesla's count, 12 hours on a cluster replaced 5 million hours of drawing by hand. The planner's networks learned from human driving, from moments when drivers took over, and from a slow, exact solver. The data engine closed the gaps. When the network misjudged cars parked at a turn, engineers corrected 13,900 similar clips and retrained. The architecture did not change.
 
 **In the car.** About 1 billion parameters now ran across both chips. Occupancy and lanes took about 10 milliseconds each, and a new plan came every 50. In 2023, [version 11](https://www.notateslaapp.com/software-updates/version/2022.45.11/release-notes){% include geometry/cite.html k="v11" %} carried all of this onto the highway.
 
@@ -255,7 +255,7 @@ Suppose there is a deep puddle ahead and an empty oncoming lane beside it. Shoul
 
 {% include tesla/v12.html %}
 
-[Version 12](https://electrek.co/2024/01/22/tesla-releases-fsd-v12-last-hope-self-driving/){% include geometry/cite.html k="v12" %} removed the door. Its release notes describe one network for city streets, in place of more than 300,000 lines of code. Now an error in steering could correct the eyes.
+[Version 12](https://electrek.co/2024/01/22/tesla-releases-fsd-v12-last-hope-self-driving/){% include geometry/cite.html k="v12" %} removed the door. Its release notes describe one network for city streets, in place of more than 300,000 lines of code. In principle, an error in steering could now correct the eyes.
 
 <div class="eq">
 <p>Blame, traced back to the first layer</p>
@@ -269,21 +269,21 @@ Suppose there is a deep puddle ahead and an empty oncoming lane beside it. Shoul
 
 With hand-written code in the middle, this chain breaks at the second term.
 
-What happened to BEV and occupancy? They became optional. The network keeps its own inner picture, and people can still ask it to show the older ones.
+What happened to BEV and occupancy? As Tesla describes it, they became optional. The network keeps its own inner picture, and people can still ask it to show occupancy, objects, and lanes.
 
 {% include tesla/worlds.html %}
 
-This is what Tesla means by a **foundation model**: one large network, trained broadly, that serves many tasks. It now [shares the approach with its Optimus robot](https://mp.ofweek.com/ai/a356714133687){% include geometry/cite.html k="cvpr26" %}.
+Tesla now calls this a **foundation model** for robotics: one large network, trained broadly, that serves many tasks. The same approach [is meant to run its Optimus robot](https://mp.ofweek.com/ai/a356714133687){% include geometry/cite.html k="cvpr26" %}.
 
-**How it learned.** By imitation. The label was no longer *what is there* but *what did a good driver do*. [Labelers, many of them in Buffalo](https://www.cnbc.com/2023/09/09/ai-for-cars-walter-isaacson-biography-of-elon-musk-excerpt.html){% include geometry/cite.html k="isaac" %}, graded videos of customers driving and kept what a five-star Uber driver would do. The network worked poorly until it had seen about a million clips. By early 2023 it had seen ten million.
+**How it learned.** By imitation. The label was no longer *what is there* but *what did a good driver do*. [Labelers, many of them in Buffalo](https://www.cnbc.com/2023/09/09/ai-for-cars-walter-isaacson-biography-of-elon-musk-excerpt.html){% include geometry/cite.html k="isaac" %}, graded videos of customers driving and kept what a five-star Uber driver would do. By that account, the network worked poorly until it had seen at least a million clips, and by early 2023 it had analyzed ten million.
 
 ### Version 13: better eyes, and a new chip
 
-[Version 13](https://www.notateslaapp.com/software-updates/version/2024.39.10/release-notes){% include geometry/cite.html k="v13" %}, late the same year, was the first built for the newer cars.
+[Version 13](https://www.notateslaapp.com/software-updates/version/2024.39.10/release-notes){% include geometry/cite.html k="v13" %}, late the same year, was the first designed around the newer cars' cameras and computer.
 
 {% include tesla/v13.html %}
 
-These cars see differently. A current Model Y has [eight outside cameras](https://www.tesla.com/ownersmanual/modely/en_us/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html){% include geometry/cite.html k="manual" %}, with about 5 megapixels where older ones had 1.2.
+These cars see differently. A current Model Y has [eight outside cameras](https://www.tesla.com/ownersmanual/modely/en_us/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html){% include geometry/cite.html k="manual" %}, with up to about 5 megapixels each, where older ones had 1.2.
 
 {% include tesla/sensors.html %}
 
@@ -298,7 +298,7 @@ Pixels are reach. Spread them over an angle, and count how many land on a person
 </dl>
 </div>
 
-For someone 1.7 m tall at 150 m, Hardware 3's main camera gives 17 pixels. A 2,896-pixel camera with the same view gives 38. That is the difference between a smudge and a shape. Around the cameras, motion sensors and wheels report how the car moves, and microphones listen for sirens. [Radar and ultrasonic sensors](https://en.wikipedia.org/wiki/Tesla_Autopilot_hardware){% include geometry/cite.html k="wiki" %} are gone from FSD.
+For someone 1.7 m tall at 150 m, Hardware 3's main camera gives 17 pixels. A 2,896-pixel camera, the reported width on newer cars, would give 38 with the same view. That is the difference between a smudge and a shape. Around the cameras, motion sensors and wheels report how the car moves, and microphones listen for sirens. [Radar and ultrasonic sensors](https://en.wikipedia.org/wiki/Tesla_Autopilot_hardware){% include geometry/cite.html k="wiki" %} are gone from FSD.
 
 The computer changed too. AI4 has [three accelerators on each chip](https://electrek.co/2023/02/15/tesla-self-driving-hw4-computer-leaks-teardown/){% include geometry/cite.html k="tear" %} instead of two, and much faster memory.
 
@@ -348,10 +348,10 @@ With the route, motion, and sound added, he puts the total near 2 billion. The n
 
 - **The route moved inside.** [Version 14](https://www.notateslaapp.com/software-updates/version/2025.32.8.5/release-notes){% include geometry/cite.html k="v14" %} can plan around a blocked road as it sees it.
 - **It can reason in words.** In a 2026 talk, a car facing a closed road asks itself whether it can go straight, sees the detour sign, and turns left.
-- **It can show its geometry.** With [Gaussian splatting](https://arxiv.org/abs/2308.04079){% include geometry/cite.html k="gs" %}, it rebuilds the scene as soft 3D blobs in about 220 milliseconds. Seen from a new angle, any mistake in depth becomes visible.
+- **It can show its geometry.** Tesla has shown a form of [Gaussian splatting](https://arxiv.org/abs/2308.04079){% include geometry/cite.html k="gs" %} that rebuilds the scene as soft 3D blobs in about 220 milliseconds. Seen from a new angle, any mistake in depth becomes visible.
 - **It can teach a smaller network.** This is [distillation](https://arxiv.org/abs/1503.02531){% include geometry/cite.html k="kd" %}, and it is how older cars received [v14 Lite](https://x.com/aelluswamy/status/2071487485172134131){% include geometry/cite.html k="lite" %}.
 
-**In the car.** A new compiler made reactions 20% faster.
+**In the car.** With version 14.3, a rewritten compiler made reactions 20% faster, by Tesla's measure.
 
 <details class="deep" markdown="1">
 <summary>Copying, practicing, splatting, and distilling in equations</summary>
@@ -489,9 +489,9 @@ The features refresh every 56 milliseconds. At 30 m/s, the car moves 1.7 meters 
 <div>$$\underbrace{\class{hue-a}{3\ \text{GB}}}_{\text{weights}}\;\times\;\underbrace{\class{hue-b}{18\ \text{s}^{-1}}}_{\text{looks per second}}\;=\;54\ \text{GB/s}$$</div>
 </div>
 
-One Hardware 3 chip can move about [68 GB/s](https://en.wikichip.org/wiki/FSD_Chip){% include geometry/cite.html k="wchip" %}. These weights alone would take four fifths of that, before a single image arrives. AI4 is estimated at [384 GB/s](https://electrek.co/2025/11/25/tesla-ai4-vs-nvidia-thor-reality-self-driving-computers/){% include geometry/cite.html k="thor" %}. This is my rough count, but it suggests why older cars did not receive v15.
+One Hardware 3 chip can move about [68 GB/s](https://en.wikichip.org/wiki/FSD_Chip){% include geometry/cite.html k="wchip" %}. These weights alone would take four fifths of that, before a single image arrives. AI4 is estimated at [384 GB/s](https://electrek.co/2025/11/25/tesla-ai4-vs-nvidia-thor-reality-self-driving-computers/){% include geometry/cite.html k="thor" %}. This is my rough count, but it suggests one reason why older cars did not receive v15.
 
-Even AI4 is [nearly full](https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/){% include geometry/cite.html k="ai4" %}. The second chip, meant to take over if the first fails, now also decodes video and paints the display. Tesla has not explained how much of the driving one chip can carry alone. Nor has it explained how a driving model of 3 billion parameters fits its earlier talk of [10 billion](https://www.notateslaapp.com/news/4679/tesla-ai-chief-talks-about-whats-coming-in-fsd-v15){% include geometry/cite.html k="p10" %}.
+Even AI4 is [nearly full](https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/){% include geometry/cite.html k="ai4" %}. The second chip, meant to take over if the first fails, now also paints the display. Tesla has not explained how much of the driving one chip can carry alone. Nor has it explained how a driving model of 3 billion parameters fits its earlier talk of [10 billion](https://www.notateslaapp.com/news/4679/tesla-ai-chief-talks-about-whats-coming-in-fsd-v15){% include geometry/cite.html k="p10" %}.
 
 A chip is not as fast as it can multiply. It is as fast as it can remember.
 {: .takeaway}

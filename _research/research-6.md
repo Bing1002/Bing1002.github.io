@@ -133,12 +133,12 @@ Two numbers tell most of the story.
 
 | Task | Benchmark | Metric | Best | System |
 | --- | --- | --- | ---: | --- |
-| Precise photos | ETH3D | AUC at 1° | 53.0 | [GLUEMAP](https://arxiv.org/html/2605.26103){% include geometry/cite.html k="gluemap" %}, hybrid |
+| Precise photos, lens not given | ETH3D | AUC at 1° | 53.0 | [GLUEMAP](https://arxiv.org/html/2605.26103){% include geometry/cite.html k="gluemap" %}, hybrid |
 | Few tourist photos | IMC 2021, 5 images | AUC at 3° | 54.3 | GLUEMAP |
 | Many tourist photos | IMC 2021, all images | AUC at 3° | 76.9 | GLOMAP with SIFT |
 | Single objects | CO3Dv2, 10 images | AUC at 30° | 90.3 | GLUEMAP |
 | Large buildings | LaMAR, thousands of images | AUC at 10° | 59.1 | GLUEMAP |
-| Highway drive | KITTI 01 | Median position error | 0.6 m | [MRASfM](https://arxiv.org/html/2510.15467){% include geometry/cite.html k="mrasfm" %}, camera rig |
+| Highway drive | KITTI 01 | Median position error | 0.6 m | [MRASfM](https://arxiv.org/html/2510.15467){% include geometry/cite.html k="mrasfm" %}, camera rig, tied with MGSfM |
 | City drives | nuScenes | Position error | 0.124 m | MRASfM |
 
 Best results in the papers cited here, as of December 2026. Many are reported by the authors of the winning system.
@@ -169,7 +169,7 @@ The cameras on a vehicle are bolted together at known distances. Solve for the b
 
 ### Two hundred meters away
 
-A loaded truck needs 150 to 200 m to stop from 120 km/h, according to [TruckDrive](https://arxiv.org/html/2603.02413){% include geometry/cite.html k="truckdrive" %}, a 2026 dataset from Torc Robotics, where I work, and Princeton. At that range, camera depth has nearly dissolved.
+A loaded truck needs 150 to 200 m to stop from 120 km/h, according to [TruckDrive](https://arxiv.org/html/2603.02413){% include geometry/cite.html k="truckdrive" %}, a 2026 highway dataset. At that range, camera depth has nearly dissolved.
 
 {% include geometry/chart-range.html %}
 

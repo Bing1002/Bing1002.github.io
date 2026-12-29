@@ -141,7 +141,7 @@ VGGT treats every image as a stranger, but a vehicle's cameras are bolted togeth
 
 ### The road is longer than the training data
 
-On [TruckDrive](https://arxiv.org/html/2603.02413){% include geometry/cite.html k="truckdrive" %}, from my colleagues at Torc Robotics and Princeton, a related model is off by 5 m within 50 m, and by 39 m at 150 to 250 m. That is where a loaded truck must begin to brake.
+On [TruckDrive](https://arxiv.org/html/2603.02413){% include geometry/cite.html k="truckdrive" %}, a 2026 highway dataset, a related model is off by 5 m within 50 m, and by 39 m at 150 to 250 m. That is where a loaded truck must begin to brake.
 
 ### The usual scores are too kind
 

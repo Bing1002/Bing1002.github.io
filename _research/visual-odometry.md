@@ -137,8 +137,8 @@ Two numbers tell most of the story.
 | Six cameras | nuScenes, car | ATE | 0.140 m | OCC-VO, listed by [MRASfM](https://arxiv.org/html/2510.15467){% include geometry/cite.html k="mrasfm" %} |
 | One camera, IMU | KITTI-360, car | Drift | 1.37% | FoundationVIO, run by [AnyVIO](https://arxiv.org/html/2611.26625){% include geometry/cite.html k="anyvio" %} |
 | One camera, IMU | EuRoC, drone | ATE | 0.043 m | [ORB-SLAM3](https://arxiv.org/abs/2007.11898){% include geometry/cite.html k="orb3" %} |
-| Stereo, IMU | EuRoC, drone, real time | ATE | 0.066 m | [OKVIS2-X](https://arxiv.org/abs/2510.04612){% include geometry/cite.html k="okvis" %} |
-| Stereo, IMU | EuRoC, drone, after the flight | ATE | 0.030 m | OKVIS2-X |
+| Stereo, IMU | EuRoC, drone, live, no loop closing | ATE | 0.066 m | [OKVIS2-X](https://arxiv.org/abs/2510.04612){% include geometry/cite.html k="okvis" %} |
+| Stereo, IMU | EuRoC, drone, after the flight | ATE | 0.028 m | OKVIS2-X |
 | Stereo, IMU, wheels | KAIST, highway | ATE | 29 m | [PL-VIWO2](https://arxiv.org/html/2509.21563){% include geometry/cite.html k="viwo" %} |
 
 Best results in the papers cited here, as of December 2026. Many are reported by the authors of the winning system. Compare numbers only within one benchmark, because path lengths differ from meters to kilometers.
