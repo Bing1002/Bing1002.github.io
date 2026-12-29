@@ -669,6 +669,39 @@
       }};
     },
 
+    // A car creeps toward a round pillar: clearance read from 33 cm filled cells, and from signed distances sampled at cell centers.
+    clearance() {
+      const S = 36, h = .33, cx = 15.71, r = .6, keep = .3, half = .95, true_ = (x, y) => Math.hypot(x - cx, y) - r;
+      const full = [];
+      for (let i = 40; i < 56; i++) for (let j = -4; j < 4; j++) {
+        const x = i * h, y = j * h, nx = Math.max(x, Math.min(cx, x + h)), ny = Math.max(y, Math.min(0, y + h));
+        if (Math.hypot(nx - cx, ny) < r) full.push([x, y]);
+      }
+      const wall = Math.min(...full.map(c => c[0]));
+      const field = (x, y) => {                                   // bilinear, between cell centers
+        const a = x / h - .5, b = y / h - .5, i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, s = (p, q) => true_((p + .5) * h, (q + .5) * h);
+        return (1 - u) * (1 - v) * s(i, j) + u * (1 - v) * s(i + 1, j) + (1 - u) * v * s(i, j + 1) + u * v * s(i + 1, j + 1);
+      };
+      const near = (f, x) => { let m = 1e9; for (let y = -half; y <= half + 1e-9; y += .05) m = Math.min(m, f(x, y)); return m; };
+      const reads = [x => wall - x, x => near(field, x)], stops = reads.map(f => { let x = 6; while (f(x) > keep) x += .002; return x; });
+      return {seconds: 9, render(t, g) {
+        const u = Math.min(1, t / .75), x0 = 10, at = x0 + (stops[1] - x0) * (1 - (1 - u) ** 2);
+        [['Filled or empty', 'alt', 52], ['Signed distance', '', 176]].forEach(([name, c, oy], k) => {
+          const X = x => 10 + S * x, Y = y => oy + S * y, nose = Math.min(stops[k], at), cm = v => Math.round(100 * v);
+          g.draw('rect', {x: 10, y: oy - 48, width: 620, height: 96, class: 'road'});
+          if (k) [.7, .45, .2].forEach(d => g.draw('circle', {cx: X(cx), cy: oy, r: S * (r + d), class: 'cloud'}));
+          else full.forEach(([x, y]) => g.draw('rect', {x: X(x) + .5, y: Y(y) + .5, width: S * h - 1, height: S * h - 1, class: 'cloud alt'}));
+          g.draw('circle', {cx: X(cx), cy: oy, r: S * r, class: 'obstacle'});
+          g.car(X(nose - 2.4), oy, 0, S, c);
+          g.text(14, oy + 68, name, 'start');
+          const says = cm(reads[k](nose)), is = cm(near(true_, nose));
+          g.text(626, oy + 68, `reads ${says} cm, truly ${is} cm`, 'end', k ? 'faint' : 'warn');
+        });
+        return at < stops[0] ? 'Both cars creep toward a pillar. Each will stop when it reads 30 cm.'
+          : t < .75 ? 'The first car has stopped. A filled cell does not say how much of it is filled.' : 'The first car stopped too early. In a tight garage, that is the difference between fitting and not.';
+      }};
+    },
+
     // Twelve remembered frames, stacked as seen and after removing the car's own motion.
     egomotion() {
       const v = 12, dt = .1, K = 12, parked = [14, 36, 58, 80, 102], lead = 24, SIM = 3.2;

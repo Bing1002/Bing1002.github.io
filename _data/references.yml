@@ -79,9 +79,13 @@ tesla:
   - {"k": "karp", "a": "Analytics India Magazine.", "t": "Tesla's Karpathy On The Tech Behind Its Autopilot Project", "v": "Report on a 2019 talk", "u": "https://analyticsindiamag.com/ai-origins-evolution/teslas-karpathy-on-the-tech-behind-its-autopilot-project/"}
   - {"k": "chip", "a": "VentureBeat.", "t": "Tesla claims its latest self-driving chip is six times more powerful than its rivals", "v": "April 2019", "u": "https://venturebeat.com/business/tesla-claims-its-latest-self-driving-chip-is-six-times-more-powerful-than-its-rivals"}
   - {"k": "attn", "a": "A. Vaswani et al.", "t": "Attention Is All You Need", "v": "NeurIPS 2017", "u": "https://arxiv.org/abs/1706.03762"}
+  - {"k": "pmem", "a": "Tesla.", "t": "US 12,789,834: Aggregation of static objects", "v": "First filed August 2021, granted November 2026", "u": "https://patents.google.com/patent/US12789834B2/en"}
+  - {"k": "pcam", "a": "Tesla.", "t": "US 2023/0057509: Autonomous driving with adjustable virtual camera", "v": "First filed August 2021, published February 2023", "u": "https://patents.google.com/patent/US20230057509A1/en"}
   - {"k": "karp21", "a": "B. Dickson.", "t": "Tesla AI chief explains why self-driving cars don't need lidar", "v": "TechTalks, June 2021, on a talk by Andrej Karpathy", "u": "https://bdtechtalks.com/2021/06/28/tesla-computer-vision-autonomous-driving/"}
+  - {"k": "ptrig", "a": "A. Karpathy, Tesla.", "t": "US 12,792,972: System and method for obtaining training data", "v": "First filed September 2018, granted November 2026", "u": "https://patents.google.com/patent/US12792972B2/en"}
   - {"k": "v1069", "a": "Not a Tesla App.", "t": "FSD Beta v10.69.1 release notes", "v": "2022", "u": "https://www.notateslaapp.com/software-updates/version/2022.20.10/release-notes"}
   - {"k": "ai22", "a": "Tesla.", "t": "AI Day 2022", "v": "Video, September 2022", "u": "https://www.youtube.com/watch?v=ODSJsviD_SU"}
+  - {"k": "ptrip", "a": "Tesla.", "t": "US 2026/0105765: Labeling training data using high-volume navigation data", "v": "First filed September 2022, published April 2026", "u": "https://patents.google.com/patent/US20260105765A1/en"}
   - {"k": "v11", "a": "Not a Tesla App.", "t": "FSD Beta v11.3.2 release notes", "v": "2023", "u": "https://www.notateslaapp.com/software-updates/version/2022.45.11/release-notes"}
   - {"k": "v12", "a": "Electrek.", "t": "Tesla finally releases FSD v12, its last hope for self-driving", "v": "January 2024, quoting the release notes", "u": "https://electrek.co/2024/01/22/tesla-releases-fsd-v12-last-hope-self-driving/"}
   - {"k": "cvpr26", "a": "Vehicle, on OFweek.", "t": "Report on Ashok Elluswamy, Building Foundational Models for Robotics at Tesla", "v": "CVPR 2026, in Chinese", "u": "https://mp.ofweek.com/ai/a356714133687"}
@@ -89,6 +93,8 @@ tesla:
   - {"k": "v13", "a": "Not a Tesla App.", "t": "FSD (Supervised) v13.2 release notes", "v": "November 2024", "u": "https://www.notateslaapp.com/software-updates/version/2024.39.10/release-notes"}
   - {"k": "q424", "a": "Tesla.", "t": "Q4 2024 Update", "v": "January 2025, filed with the SEC", "u": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"}
   - {"k": "manual", "a": "Tesla.", "t": "Model Y Owner's Manual, Cameras", "v": "Read December 2026", "u": "https://www.tesla.com/ownersmanual/modely/en_us/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html"}
+  - {"k": "praw", "a": "Tesla.", "t": "US 2026/0019717: Direct raw bayer image input to compute hardware", "v": "First filed July 2024, published January 2026", "u": "https://patents.google.com/patent/US20260019717A1/en"}
+  - {"k": "psdf", "a": "Tesla.", "t": "US 2025/0285372: High-fidelity occupancy determination and assisted parking", "v": "First filed March 2024, published September 2025", "u": "https://patents.google.com/patent/US20250285372A1/en"}
   - {"k": "tear", "a": "Electrek.", "t": "Tesla's new self-driving (HW4) computer leaks: Here's a teardown", "v": "February 2023", "u": "https://electrek.co/2023/02/15/tesla-self-driving-hw4-computer-leaks-teardown/"}
   - {"k": "cvpr23", "a": "A. Elluswamy.", "t": "Keynote at the Workshop on Autonomous Driving", "v": "CVPR 2023, video", "u": "https://www.youtube.com/watch?v=6x-Xb_uT7ts"}
   - {"k": "v143", "a": "Electrek.", "t": "Tesla FSD v14.3 rolls out with MLIR rewrite, 20% faster reactions", "v": "April 2026", "u": "https://electrek.co/2026/04/07/tesla-fsd-14-3-rolling-out-mlir-lattner/"}
@@ -107,7 +113,9 @@ tesla:
   - {"k": "mf", "a": "Z. Geng et al.", "t": "Mean Flows for One-step Generative Modeling", "v": "2025", "u": "https://arxiv.org/abs/2505.13447"}
   - {"k": "wchip", "a": "WikiChip.", "t": "FSD Chip, Tesla", "v": "", "u": "https://en.wikichip.org/wiki/FSD_Chip"}
   - {"k": "thor", "a": "Electrek.", "t": "Tesla AI4 vs. NVIDIA Thor: the brutal reality of self-driving computers", "v": "November 2025", "u": "https://electrek.co/2025/11/25/tesla-ai4-vs-nvidia-thor-reality-self-driving-computers/"}
+  - {"k": "pattn", "a": "Tesla.", "t": "US 2026/0299946: Quantized flash attention", "v": "First filed March 2025, published October 2026", "u": "https://patents.google.com/patent/US20260299946A1/en"}
   - {"k": "ai4", "a": "F. Lambert.", "t": "Tesla FSD v15 is AI4's last shot as Musk reveals how little compute is left", "v": "Electrek, November 2026", "u": "https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/"}
+  - {"k": "pfail", "a": "Tesla.", "t": "US 2026/0413743: Multiple autonomous compute systems with failover maneuver", "v": "First filed June 2025, published December 2026", "u": "https://patents.google.com/patent/US20260413743A1/en"}
   - {"k": "p10", "a": "Not a Tesla App.", "t": "Tesla VP Talks About What's Coming in FSD V15", "v": "2026", "u": "https://www.notateslaapp.com/news/4679/tesla-ai-chief-talks-about-whats-coming-in-fsd-v15"}
   - {"k": "map", "a": "Electrek.", "t": "Tesla now says it needs its own maps for FSD after years of dismissing maps", "v": "October 2026", "u": "https://electrek.co/2026/10/22/tesla-building-own-maps-fsd-after-mocking-maps/"}
   - {"k": "ai5m", "a": "Not a Tesla App.", "t": "Musk Reveals Tesla AI5 Specs", "v": "2025", "u": "https://www.notateslaapp.com/news/3115/musk-calls-teslas-ai5-chip-a-monster-reveals-specs-for-next-gen-fsd-hardware"}

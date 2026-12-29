@@ -50,7 +50,7 @@ What the network learns from changed as much as the network. The input grew from
 
 {% include tesla/samples.html %}
 
-*This article uses only public sources. Figures from Tesla's talks and release notes are the company's own claims. The equations are my way of writing down what the talks describe.*
+*This article uses only public sources. Figures from Tesla's talks and release notes are the company's own claims. The equations are my way of writing down what the talks describe. Some details come from Tesla's patents. A patent is often published years after it is filed, and it shows what was tried, not what a car runs. So each one appears here by the year it was first filed.*
 
 ## 2019: One body, many heads
 
@@ -126,7 +126,9 @@ Around that one step, Tesla built the network it showed in August 2021, in the m
 
 **The axes change meaning.** Before attention, moving along an axis means turning your head. After it, moving along an axis means walking across the ground. Distance, speed, and free space are simple only in the second world.
 
-**The network remembers.** It stores features by time, every 27 milliseconds, and by distance traveled. The second kind matters at a red light. While you wait, a clock forgets the lane arrow you drove over earlier. An odometer does not.
+**The network remembers.** It stores features by time, every 27 milliseconds, and by distance traveled. The second kind matters at a red light. While you wait, a clock forgets the lane arrow you drove over earlier. An odometer does not. [Tesla's patent on this memory](https://patents.google.com/patent/US12789834B2/en){% include geometry/cite.html k="pmem" %} suggests saving every meter or so, and looking back 50 to 100 meters.
+
+**It chooses where to stand.** Seen from high above, a car is a clear rectangle and a person is a dot. So [a companion patent](https://patents.google.com/patent/US20230057509A1/en){% include geometry/cite.html k="pcam" %} imagines two viewpoints: one 13 to 20 meters up for vehicles, and one at about a person's height for people on foot.
 
 **Memory needs to know how the car moved.** At 30 m/s, a parked car slides 3 meters toward you every tenth of a second. Unless that is taken out, the past lands in the wrong place.
 
@@ -187,7 +189,11 @@ A network that answers in meters needs labels in meters, for every moment, throu
 
 {% include tesla/cycle.html %}
 
-**Find.** Most driving teaches nothing new. Tesla wrote [more than 200 triggers](https://bdtechtalks.com/2021/06/28/tesla-computer-vision-autonomous-driving/){% include geometry/cite.html k="karp21" %} that save rare moments, such as two cameras that disagree or a tunnel entrance. New networks also ran in *shadow mode*, predicting silently while a person drove. Wherever the two disagreed, there was a lesson. But shadow mode has a limit. It cannot show what would have happened next if the silent driver had been in charge.
+**Find.** Most driving teaches nothing new. Tesla wrote [more than 200 triggers](https://bdtechtalks.com/2021/06/28/tesla-computer-vision-autonomous-driving/){% include geometry/cite.html k="karp21" %} that save rare moments, such as two cameras that disagree or a tunnel entrance. New networks also ran in *shadow mode*, predicting silently while a person drove. Wherever the two disagreed, there was a lesson.
+
+Some things are too rare even to disagree about, such as a tire lying in the road. For those, [a patent by Andrej Karpathy](https://patents.google.com/patent/US12792972B2/en){% include geometry/cite.html k="ptrig" %}, first filed in 2018, adds a tiny classifier that listens to the middle of the network already running in the car. It can learn from as few as a hundred examples, because the hard part of seeing is already done. The fleet then sends back more of the same.
+
+Shadow mode has a limit, though. It cannot show what would have happened next if the silent driver had been in charge.
 
 **Label.** A network in the car knows only the past. A computer on the ground has the whole clip, and it can look ahead.
 
@@ -238,7 +244,7 @@ With twenty road users nearby, the possible futures outrun any computer. The pla
 
 {% include tesla/planner.html %}
 
-**How it learned.** Occupancy took 1.4 billion frames, labeled entirely by machines. Lanes needed many cars through the same place. Their trips were laid on top of each other, with a person checking the result. By Tesla's count, 12 hours on a cluster replaced 5 million hours of drawing by hand. The planner's networks learned from human driving, from moments when drivers took over, and from a slow, exact solver. The data engine closed the gaps. When the network misjudged cars parked at a turn, engineers corrected 13,900 similar clips and retrained. The architecture did not change.
+**How it learned.** Occupancy took 1.4 billion frames, labeled entirely by machines. Lanes needed many cars through the same place. [A patent first filed in September 2022](https://patents.google.com/patent/US20260105765A1/en){% include geometry/cite.html k="ptrip" %} gives the steps. [Recover each car's path]({{ '/research/visual-odometry/' | relative_url }}) from its cameras and motion sensors. Line up the trips, roughly at first, then all together. Let a person check the result. From then on, any new car that drives through can find its place in the model, and its video arrives already labeled. By Tesla's count, 12 hours on a cluster replaced 5 million hours of drawing by hand. The planner's networks learned from human driving, from moments when drivers took over, and from a slow, exact solver. The data engine closed the gaps. When the network misjudged cars parked at a turn, engineers corrected 13,900 similar clips and retrained. The architecture did not change.
 
 **In the car.** About 1 billion parameters now ran across both chips. Occupancy and lanes took about 10 milliseconds each, and a new plan came every 50. In 2023, [version 11](https://www.notateslaapp.com/software-updates/version/2022.45.11/release-notes){% include geometry/cite.html k="v11" %} carried all of this onto the highway, in place of a separate system more than four years old. One system now drove on every road. It was still a chain of modules.
 
@@ -353,6 +359,19 @@ Pixels are reach. Spread them over an angle, and count how many land on a person
 </div>
 
 For someone 1.7 m tall at 150 m, Hardware 3's main camera gives 17 pixels. A 2,896-pixel camera, the reported width on newer cars, would give 38 with the same view. That is the difference between a smudge and a shape. Around the cameras, motion sensors and wheels report how the car moves, and microphones listen for sirens. [Radar and ultrasonic sensors](https://en.wikipedia.org/wiki/Tesla_Autopilot_hardware){% include geometry/cite.html k="wiki" %} are gone from FSD.
+
+Raw light is also awkward to swallow. It arrives as numbers of 12 bits or more, while efficient multipliers take 8. [A patent first filed in July 2024](https://patents.google.com/patent/US20260019717A1/en){% include geometry/cite.html k="praw" %} splits each number into a high byte and a low byte. The network's own multipliers pull the halves apart, so nothing has to be rounded away, and much of the usual photo processing can be skipped. Whether version 13 works this way is not public.
+
+**Parking made centimeters matter.** Version 13 could pull out of a spot, reverse, and park at the end. A road forgives cells 33 cm wide, the default in Tesla's patent. A garage does not. So [the patent, first filed in March 2024](https://patents.google.com/patent/US20250285372A1/en){% include geometry/cite.html k="psdf" %}, asks each cell for a number instead of a yes or no.
+
+<div class="eq">
+<p>Distance, with a sign</p>
+<div>$$s(\mathbf x)=\begin{cases}+\,\text{distance to surface} &amp; \class{hue-a}{\text{outside}}\\[4pt] -\,\text{distance to surface} &amp; \class{hue-b}{\text{inside}}\end{cases}$$</div>
+</div>
+
+The surface is where $s=0$, and that line can run anywhere between the cell centers.
+
+{% include geometry/motion.html id="clearance" h="252" title="How close is close enough?" alt="Two copies of a car creeping toward a round pillar. With filled cells it stops about 55 centimeters away while believing it is at 30. With signed distances it stops close to 30." note="A real calculation with 33 cm cells. The first car's error can be anything from 0 to 33 cm, depending on where the pillar falls in its cell. The second starts from exact distances, which a network would only estimate." %}
 
 The computer changed too. AI4 has [three accelerators on each chip](https://electrek.co/2023/02/15/tesla-self-driving-hw4-computer-leaks-teardown/){% include geometry/cite.html k="tear" %} instead of two, and much faster memory.
 
@@ -545,7 +564,24 @@ The features refresh every 56 milliseconds. At 30 m/s, the car moves 1.7 meters 
 
 One Hardware 3 chip can move about [68 GB/s](https://en.wikichip.org/wiki/FSD_Chip){% include geometry/cite.html k="wchip" %}. These weights alone would take four fifths of that, before a single image arrives. AI4 is estimated at [384 GB/s](https://electrek.co/2025/11/25/tesla-ai4-vs-nvidia-thor-reality-self-driving-computers/){% include geometry/cite.html k="thor" %}. This is my rough count, but it suggests one reason why older cars did not receive v15.
 
-Even AI4 is [nearly full](https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/){% include geometry/cite.html k="ai4" %}. The second chip, meant to take over if the first fails, now also paints the display. Tesla has not explained how much of the driving one chip can carry alone. Nor has it explained how a driving model of 3 billion parameters fits its earlier talk of [10 billion](https://www.notateslaapp.com/news/4679/tesla-ai-chief-talks-about-whats-coming-in-fsd-v15){% include geometry/cite.html k="p10" %}.
+Attention has a memory problem of its own. Let 100,000 tokens each score all the others, and the table holds 10 billion scores. At one byte each, that is 10 GB. [A patent first filed in March 2025](https://patents.google.com/patent/US20260299946A1/en){% include geometry/cite.html k="pattn" %} never builds the table. It computes one small tile at a time, keeps the sum, and throws the tile away. It also returns to the old worry about rounding.
+
+<div class="eq">
+<p>Attention with small numbers</p>
+<div>$$\class{hue-a}{q_i}^{\top}\class{hue-b}{k_j}\;\approx\;\underbrace{\class{hue-a}{s_i}\,\class{hue-b}{s_j}}_{\text{precise}}\;\underbrace{\big(\class{hue-a}{\hat q_i}^{\top}\class{hue-b}{\hat k_j}\big)}_{\text{8-bit, cheap}}$$</div>
+<dl>
+<dt>$\class{hue-a}{\hat q_i},\ \class{hue-b}{\hat k_j}$</dt><dd>query and key, rounded to whole numbers</dd>
+<dt>$\class{hue-a}{s_i},\ \class{hue-b}{s_j}$</dt><dd>a scale chosen for each token as it arrives</dd>
+</dl>
+</div>
+
+Billions of multiplications stay cheap. Only the scales, and the final softmax where near ties are settled, keep more digits.
+
+Even AI4 is [nearly full](https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/){% include geometry/cite.html k="ai4" %}. The second chip, meant to take over if the first fails, now also paints the display.
+
+How would it take over? [A patent application published on December 24, 2026](https://patents.google.com/patent/US20260413743A1/en){% include geometry/cite.html k="pfail" %} describes one way. Each computer keeps reporting its own health, and a small circuit picks which one drives. If the one now driving fails as well, a simple program follows a path to a safe stop that was worked out in advance. If there is no usable path, it runs a fixed maneuver. The cleverest part of the car is not the part that has to work last.
+
+Whether cars on the road do this is not public. Tesla has not explained how much of the driving one chip can carry alone. Nor has it explained how a driving model of 3 billion parameters fits its earlier talk of [10 billion](https://www.notateslaapp.com/news/4679/tesla-ai-chief-talks-about-whats-coming-in-fsd-v15){% include geometry/cite.html k="p10" %}.
 
 A chip is not as fast as it can multiply. It is as fast as it can remember.
 {: .takeaway}
