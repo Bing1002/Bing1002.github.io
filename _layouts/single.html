@@ -21,7 +21,7 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
-          {% if page.guide %}{% include geometry/guide.html %}{% endif %}
+          {% if site.data.geometry[page.guide] %}{% include geometry/guide.html %}{% endif %}
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
 
           <p class="page__meta">
@@ -29,6 +29,7 @@ layout: default
               <span>{{ page.type }}{% if page.venue %} &middot; {{ page.venue }}{% endif %} &middot; {{ page.date | default: "1900-01-01" | date: "%Y" }}</span>
             {% elsif page.date %}
               <time datetime="{{ page.date | date_to_xmlschema }}"><i class="far fa-fw fa-calendar" aria-hidden="true"></i> {{ page.date | date: "%B %-d, %Y" }}</time>
+              {% if page.last_modified_at %}<span>&middot; Updated {{ page.last_modified_at | date: "%B %-d, %Y" }}</span>{% endif %}
             {% endif %}
             {% if page.guide %}
               <span><i class="far fa-fw fa-clock" aria-hidden="true"></i> {% include geometry/read-time.html %}</span>
@@ -52,6 +53,6 @@ layout: default
         {% include page__taxonomy.html %}
       </footer>
 
-      {% if page.guide %}{% include geometry/guide.html %}{% else %}{% include post_pagination.html %}{% endif %}
+      {% if site.data.geometry[page.guide] %}{% include geometry/guide.html %}{% else %}{% include post_pagination.html %}{% endif %}
     </div>
   </article>

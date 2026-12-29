@@ -1,0 +1,125 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 740 560" class="geo-diagram" style="min-width:680px;max-width:828px" role="img" aria-label="One training example in each generation. Columns show the input, the output, and the label. Labels change from boxes drawn by people, to scenes rebuilt by machines, to what a driver did, to a score.">
+<text x="106" y="22" text-anchor="start" class="b" font-size="13.5">Input</text>
+<text x="154" y="22" text-anchor="start" class="soft" font-size="12">the question</text>
+<text x="322" y="22" text-anchor="start" class="b" font-size="13.5">Output</text>
+<text x="378" y="22" text-anchor="start" class="soft" font-size="12">the guess</text>
+<text x="538" y="22" text-anchor="start" class="b" font-size="13.5">Label</text>
+<text x="586" y="22" text-anchor="start" class="soft" font-size="12">the right answer</text>
+<rect x="6" y="34" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="59" text-anchor="start" class="soft num" font-size="12">2019</text>
+<text x="16" y="77" text-anchor="start" class="b" font-size="12.5">HydraNet</text>
+<text x="106" y="59" text-anchor="start" class="b" font-size="12.5">One image</text>
+<text x="106" y="76" text-anchor="start" class="soft" font-size="11.5">one camera, one instant</text>
+<text x="322" y="59" text-anchor="start" class="b" font-size="12.5">On a grid, 640 × 480</text>
+<text x="322" y="76" text-anchor="start" class="soft" font-size="11.5">object? how big? what kind?</text>
+<rect x="530" y="39" width="198" height="48" rx="7" class="node warmnode"/>
+<text x="538" y="59" text-anchor="start" class="b" font-size="12.5">Boxes and lines</text>
+<text x="538" y="76" text-anchor="start" class="soft" font-size="11.5">drawn on that image</text>
+<path d="M288 63L310 63" class="wire "/>
+<path d="M310.0 63.0L302.8 59.5L302.8 66.5Z" class="tip "/>
+<path d="M504 63L524 63" class="wire "/>
+<path d="M524.0 63.0L516.8 59.5L516.8 66.5Z" class="tip "/>
+<rect x="6" y="98" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="123" text-anchor="start" class="soft num" font-size="12">2021</text>
+<text x="16" y="141" text-anchor="start" class="b" font-size="12.5">v9, v10</text>
+<text x="106" y="123" text-anchor="start" class="b" font-size="12.5">Video, all cameras</text>
+<text x="106" y="140" text-anchor="start" class="soft" font-size="11.5">plus the car&#x27;s own motion</text>
+<text x="322" y="123" text-anchor="start" class="b" font-size="12.5">Things in meters</text>
+<text x="322" y="140" text-anchor="start" class="soft" font-size="11.5">position, size, speed, edges</text>
+<rect x="530" y="103" width="198" height="48" rx="7" class="node key"/>
+<text x="538" y="123" text-anchor="start" class="b" font-size="12.5">The scene over time</text>
+<text x="538" y="140" text-anchor="start" class="soft" font-size="11.5">rebuilt from the whole clip</text>
+<path d="M288 127L310 127" class="wire "/>
+<path d="M310.0 127.0L302.8 123.5L302.8 130.5Z" class="tip "/>
+<path d="M504 127L524 127" class="wire "/>
+<path d="M524.0 127.0L516.8 123.5L516.8 130.5Z" class="tip "/>
+<rect x="6" y="162" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="187" text-anchor="start" class="soft num" font-size="12">2022</text>
+<text x="16" y="205" text-anchor="start" class="b" font-size="12.5">Occupancy</text>
+<text x="106" y="187" text-anchor="start" class="b" font-size="12.5">Raw video, all cameras</text>
+<text x="106" y="204" text-anchor="start" class="soft" font-size="11.5">12-bit, with short history</text>
+<text x="322" y="187" text-anchor="start" class="b" font-size="12.5">A volume</text>
+<text x="322" y="204" text-anchor="start" class="soft" font-size="11.5">solid? moving? what kind?</text>
+<rect x="530" y="167" width="198" height="48" rx="7" class="node key"/>
+<text x="538" y="187" text-anchor="start" class="b" font-size="12.5">A rebuilt volume</text>
+<text x="538" y="204" text-anchor="start" class="soft" font-size="11.5">no person involved</text>
+<path d="M288 191L310 191" class="wire "/>
+<path d="M310.0 191.0L302.8 187.5L302.8 194.5Z" class="tip "/>
+<path d="M504 191L524 191" class="wire "/>
+<path d="M524.0 191.0L516.8 187.5L516.8 194.5Z" class="tip "/>
+<rect x="6" y="226" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="251" text-anchor="start" class="soft num" font-size="12">2022</text>
+<text x="16" y="269" text-anchor="start" class="b" font-size="12.5">Lanes</text>
+<text x="106" y="251" text-anchor="start" class="b" font-size="12.5">Video and a coarse map</text>
+<text x="106" y="268" text-anchor="start" class="soft" font-size="11.5">lane counts and links</text>
+<text x="322" y="251" text-anchor="start" class="b" font-size="12.5">A sentence</text>
+<text x="322" y="268" text-anchor="start" class="soft" font-size="11.5">points, types, connections</text>
+<rect x="530" y="231" width="198" height="48" rx="7" class="node key"/>
+<text x="538" y="251" text-anchor="start" class="b" font-size="12.5">A lane graph</text>
+<text x="538" y="268" text-anchor="start" class="soft" font-size="11.5">from many trips, merged</text>
+<path d="M288 255L310 255" class="wire "/>
+<path d="M310.0 255.0L302.8 251.5L302.8 258.5Z" class="tip "/>
+<path d="M504 255L524 255" class="wire "/>
+<path d="M524.0 255.0L516.8 251.5L516.8 258.5Z" class="tip "/>
+<rect x="6" y="290" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="315" text-anchor="start" class="soft num" font-size="12">2024</text>
+<text x="16" y="333" text-anchor="start" class="b" font-size="12.5">v12, v13</text>
+<text x="106" y="315" text-anchor="start" class="b" font-size="12.5">Video of a drive</text>
+<text x="106" y="332" text-anchor="start" class="soft" font-size="11.5">v13: full size, 36 a second</text>
+<text x="322" y="315" text-anchor="start" class="b" font-size="12.5">Controls</text>
+<text x="322" y="332" text-anchor="start" class="soft" font-size="11.5">steer, speed up, slow down</text>
+<rect x="530" y="295" width="198" height="48" rx="7" class="node "/>
+<text x="538" y="315" text-anchor="start" class="b" font-size="12.5">What the driver did</text>
+<text x="538" y="332" text-anchor="start" class="soft" font-size="11.5">in clips graded as good</text>
+<path d="M288 319L310 319" class="wire "/>
+<path d="M310.0 319.0L302.8 315.5L302.8 322.5Z" class="tip "/>
+<path d="M504 319L524 319" class="wire "/>
+<path d="M524.0 319.0L516.8 315.5L516.8 322.5Z" class="tip "/>
+<rect x="6" y="354" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="379" text-anchor="start" class="soft num" font-size="12">2025</text>
+<text x="16" y="397" text-anchor="start" class="b" font-size="12.5">v14</text>
+<text x="106" y="379" text-anchor="start" class="b" font-size="12.5">30 s of video, and more</text>
+<text x="106" y="396" text-anchor="start" class="soft" font-size="11.5">route, motion, sound</text>
+<text x="322" y="379" text-anchor="start" class="b" font-size="12.5">Controls, and reasons</text>
+<text x="322" y="396" text-anchor="start" class="soft" font-size="11.5">2 tokens, plus explanations</text>
+<rect x="530" y="359" width="198" height="48" rx="7" class="node "/>
+<text x="538" y="379" text-anchor="start" class="b" font-size="12.5">The driver, then a score</text>
+<text x="538" y="396" text-anchor="start" class="soft" font-size="11.5">reward for the outcome</text>
+<path d="M288 383L310 383" class="wire "/>
+<path d="M310.0 383.0L302.8 379.5L302.8 386.5Z" class="tip "/>
+<path d="M504 383L524 383" class="wire "/>
+<path d="M524.0 383.0L516.8 379.5L516.8 386.5Z" class="tip "/>
+<rect x="6" y="418" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="443" text-anchor="start" class="soft num" font-size="12">2025</text>
+<text x="16" y="461" text-anchor="start" class="b" font-size="12.5">Simulator</text>
+<text x="106" y="443" text-anchor="start" class="b" font-size="12.5">Video and an action</text>
+<text x="106" y="460" text-anchor="start" class="soft" font-size="11.5">what was seen, what was done</text>
+<text x="322" y="443" text-anchor="start" class="b" font-size="12.5">The next video</text>
+<text x="322" y="460" text-anchor="start" class="soft" font-size="11.5">every camera, in agreement</text>
+<rect x="530" y="423" width="198" height="48" rx="7" class="node io"/>
+<text x="538" y="443" text-anchor="start" class="b" font-size="12.5">What really came next</text>
+<text x="538" y="460" text-anchor="start" class="soft" font-size="11.5">the recording is the label</text>
+<path d="M288 447L310 447" class="wire "/>
+<path d="M310.0 447.0L302.8 443.5L302.8 450.5Z" class="tip "/>
+<path d="M504 447L524 447" class="wire "/>
+<path d="M524.0 447.0L516.8 443.5L516.8 450.5Z" class="tip "/>
+<rect x="6" y="482" width="728" height="58" rx="8" class="panel"/>
+<text x="16" y="507" text-anchor="start" class="soft num" font-size="12">2026</text>
+<text x="16" y="525" text-anchor="start" class="b" font-size="11">v15 encoder</text>
+<text x="106" y="507" text-anchor="start" class="b" font-size="12.5">Internet and fleet video</text>
+<text x="106" y="524" text-anchor="start" class="soft" font-size="11.5">millions of clips</text>
+<text x="322" y="507" text-anchor="start" class="b" font-size="12.5">Features</text>
+<text x="322" y="524" text-anchor="start" class="soft" font-size="11.5">useful for any task</text>
+<rect x="530" y="487" width="198" height="48" rx="7" class="node io"/>
+<text x="538" y="507" text-anchor="start" class="b" font-size="12.5">Not published</text>
+<text x="538" y="524" text-anchor="start" class="soft" font-size="11.5">my guess: the video itself</text>
+<path d="M288 511L310 511" class="wire "/>
+<path d="M310.0 511.0L302.8 507.5L302.8 514.5Z" class="tip "/>
+<path d="M504 511L524 511" class="wire "/>
+<path d="M524.0 511.0L516.8 507.5L516.8 514.5Z" class="tip "/>
+</svg>
+</div>
+<figcaption><strong>Figure 3.</strong> One training example, generation by generation. Orange labels are made by people, green by machines, solid outlines by drivers. Dashed ones need no annotator.</figcaption>
+</figure>

@@ -1,0 +1,100 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 740 336" class="geo-diagram" style="min-width:680px;max-width:828px" role="img" aria-label="Occupancy network. Image features and 3D queries meet in attention, past features are aligned using the car motion, deconvolutions enlarge the volume 16 times per axis, and a small network answers questions at any point.">
+<rect x="6" y="6" width="132" height="324" rx="10" class="panel"/>
+<text x="18" y="27" text-anchor="start" class="b accent-text" font-size="13">1</text>
+<text x="30" y="27" text-anchor="start" class="b" font-size="13">Images</text>
+<path d="M26 46l6 -6h60v38l-6 6h-60Z" class="slab side img"/><rect x="26" y="46" width="60" height="38" class="slab top img"/>
+<path d="M34 54l6 -6h60v38l-6 6h-60Z" class="slab side img"/><rect x="34" y="54" width="60" height="38" class="slab top img"/>
+<path d="M42 62l6 -6h60v38l-6 6h-60Z" class="slab side img"/><rect x="42" y="62" width="60" height="38" class="slab top img"/>
+<text x="72" y="120" text-anchor="middle" class="soft" font-size="12">8 cameras, raw</text>
+<path d="M72 128L72 150" class="wire "/>
+<path d="M72.0 150.0L75.5 142.8L68.5 142.8Z" class="tip "/>
+<rect x="18" y="152" width="108" height="46" rx="8" class="node "/>
+<text x="72" y="171.5" text-anchor="middle" class="b" font-size="14.5">RegNet</text>
+<text x="72" y="188.5" text-anchor="middle" class="soft" font-size="12.5">+ BiFPN</text>
+<text x="72" y="226" text-anchor="middle" class="soft" font-size="11.5">12-bit light counts,</text>
+<text x="72" y="242" text-anchor="middle" class="soft" font-size="11.5">before any photo</text>
+<text x="72" y="258" text-anchor="middle" class="soft" font-size="11.5">processing</text>
+<rect x="150" y="6" width="142" height="324" rx="10" class="panel"/>
+<text x="162" y="27" text-anchor="start" class="b accent-text" font-size="13">2</text>
+<text x="174" y="27" text-anchor="start" class="b" font-size="13">Attention</text>
+<path d="M173.0 62.0L221.0 79.0L221.0 91.0L173.0 74.0Z" class="slab side key"/><path d="M221.0 79.0L269.0 62.0L269.0 74.0L221.0 91.0Z" class="slab side2 key"/><path d="M221.0 45.0L269.0 62.0L221.0 79.0L173.0 62.0Z" class="slab top key"/>
+<path d="M185 57.75L233 74.75" class="mesh"/>
+<path d="M197 53.5L245 70.5" class="mesh"/>
+<path d="M209 49.25L257 66.25" class="mesh"/>
+<path d="M185 66.25L233 49.25" class="mesh"/>
+<path d="M197 70.5L245 53.5" class="mesh"/>
+<path d="M209 74.75L257 57.75" class="mesh"/>
+<text x="221" y="112" text-anchor="middle" class="mono" font-size="11.5">C×X×Y×Z</text>
+<text x="221" y="128" text-anchor="middle" class="soft" font-size="11.5">one query per volume</text>
+<path d="M221 134L221 152" class="wire "/>
+<path d="M221.0 152.0L224.5 144.8L217.5 144.8Z" class="tip "/>
+<text x="231" y="148" text-anchor="start" class="b" font-size="12.5">Q</text>
+<rect x="166" y="154" width="110" height="44" rx="8" class="node key"/>
+<text x="221" y="172.5" text-anchor="middle" class="b" font-size="14.5">Attention</text>
+<text x="221" y="189.5" text-anchor="middle" class="soft" font-size="12.5"></text>
+<path d="M126 175L166 175" class="wire "/>
+<path d="M166.0 175.0L158.8 171.5L158.8 178.5Z" class="tip "/>
+<text x="146" y="168" text-anchor="middle" class="b" font-size="12">K, V</text>
+<path d="M221 198L221 226" class="wire "/>
+<path d="M221.0 226.0L224.5 218.8L217.5 218.8Z" class="tip "/>
+<path d="M177.0 248.0L221.0 263.0L221.0 273.0L177.0 258.0Z" class="slab side key"/><path d="M221.0 263.0L265.0 248.0L265.0 258.0L221.0 273.0Z" class="slab side2 key"/><path d="M221.0 233.0L265.0 248.0L221.0 263.0L177.0 248.0Z" class="slab top key"/>
+<text x="221" y="290" text-anchor="middle" class="soft" font-size="12">features in space</text>
+<rect x="304" y="6" width="142" height="324" rx="10" class="panel"/>
+<text x="316" y="27" text-anchor="start" class="b accent-text" font-size="13">3</text>
+<text x="328" y="27" text-anchor="start" class="b" font-size="13">Alignment</text>
+<path d="M328.0 64.0L364.0 75.0L364.0 81.0L328.0 70.0Z" class="slab side key"/><path d="M364.0 75.0L400.0 64.0L400.0 70.0L364.0 81.0Z" class="slab side2 key"/><path d="M364.0 53.0L400.0 64.0L364.0 75.0L328.0 64.0Z" class="slab top key"/>
+<text x="438" y="70" text-anchor="end" class="soft num" font-size="11.5">now</text>
+<path d="M328.0 102.0L364.0 113.0L364.0 119.0L328.0 108.0Z" class="slab side "/><path d="M364.0 113.0L400.0 102.0L400.0 108.0L364.0 119.0Z" class="slab side2 "/><path d="M364.0 91.0L400.0 102.0L364.0 113.0L328.0 102.0Z" class="slab top "/>
+<text x="438" y="108" text-anchor="end" class="soft num" font-size="11.5">−1</text>
+<path d="M328.0 140.0L364.0 151.0L364.0 157.0L328.0 146.0Z" class="slab side "/><path d="M364.0 151.0L400.0 140.0L400.0 146.0L364.0 157.0Z" class="slab side2 "/><path d="M364.0 129.0L400.0 140.0L364.0 151.0L328.0 140.0Z" class="slab top "/>
+<text x="438" y="146" text-anchor="end" class="soft num" font-size="11.5">−2</text>
+<path d="M328.0 178.0L364.0 189.0L364.0 195.0L328.0 184.0Z" class="slab side "/><path d="M364.0 189.0L400.0 178.0L400.0 184.0L364.0 195.0Z" class="slab side2 "/><path d="M364.0 167.0L400.0 178.0L364.0 189.0L328.0 178.0Z" class="slab top "/>
+<text x="438" y="184" text-anchor="end" class="soft num" font-size="11.5">−3</text>
+<path d="M265 250L298 250L298 67L326 67" class="wire "/>
+<path d="M326.0 67.0L318.8 63.5L318.8 70.5Z" class="tip "/>
+<text x="375" y="226" text-anchor="middle" class="soft" font-size="11.5">old features are moved</text>
+<text x="375" y="242" text-anchor="middle" class="soft" font-size="11.5">by how far the car</text>
+<text x="375" y="258" text-anchor="middle" class="soft" font-size="11.5">has traveled</text>
+<text x="375" y="290" text-anchor="middle" class="mono" font-size="11.5">C×T×X×Y×Z</text>
+<rect x="458" y="6" width="126" height="324" rx="10" class="panel"/>
+<text x="470" y="27" text-anchor="start" class="b accent-text" font-size="13">4</text>
+<text x="482" y="27" text-anchor="start" class="b" font-size="13">Enlarge</text>
+<path d="M494.0 292.0L508.0 297.0L508.0 300.1L494.0 295.1Z" class="slab side "/><path d="M508.0 297.0L522.0 292.0L522.0 295.1L508.0 300.1Z" class="slab side2 "/><path d="M508.0 287.0L522.0 292.0L508.0 297.0L494.0 292.0Z" class="slab top "/>
+<text x="580" y="297" text-anchor="end" class="mono" font-size="11">×1</text>
+<path d="M487.0 252.0L508.0 259.6L508.0 264.2L487.0 256.6Z" class="slab side "/><path d="M508.0 259.6L529.0 252.0L529.0 256.6L508.0 264.2Z" class="slab side2 "/><path d="M508.0 244.4L529.0 252.0L508.0 259.6L487.0 252.0Z" class="slab top "/>
+<text x="580" y="257" text-anchor="end" class="mono" font-size="11">×2</text>
+<path d="M479.0 204.0L508.0 214.4L508.0 220.8L479.0 210.4Z" class="slab side "/><path d="M508.0 214.4L537.0 204.0L537.0 210.4L508.0 220.8Z" class="slab side2 "/><path d="M508.0 193.6L537.0 204.0L508.0 214.4L479.0 204.0Z" class="slab top "/>
+<text x="580" y="209" text-anchor="end" class="mono" font-size="11">×4</text>
+<path d="M470.0 146.0L508.0 159.7L508.0 168.0L470.0 154.4Z" class="slab side "/><path d="M508.0 159.7L546.0 146.0L546.0 154.4L508.0 168.0Z" class="slab side2 "/><path d="M508.0 132.3L546.0 146.0L508.0 159.7L470.0 146.0Z" class="slab top "/>
+<text x="580" y="151" text-anchor="end" class="mono" font-size="11">×8</text>
+<path d="M468.0 76.0L508.0 90.4L508.0 99.2L468.0 84.8Z" class="slab side key"/><path d="M508.0 90.4L548.0 76.0L548.0 84.8L508.0 99.2Z" class="slab side2 key"/><path d="M508.0 61.6L548.0 76.0L508.0 90.4L468.0 76.0Z" class="slab top key"/>
+<text x="580" y="81" text-anchor="end" class="mono" font-size="11">×16</text>
+<path d="M420 292L492 292" class="wire "/>
+<path d="M492.0 292.0L484.8 288.5L484.8 295.5Z" class="tip "/>
+<rect x="596" y="6" width="138" height="324" rx="10" class="panel"/>
+<text x="608" y="27" text-anchor="start" class="b accent-text" font-size="13">5</text>
+<text x="620" y="27" text-anchor="start" class="b" font-size="13">Answers</text>
+<rect x="608" y="40" width="114" height="48" rx="8" class="node key"/>
+<text x="665" y="60.5" text-anchor="middle" class="b" font-size="14.5">Occupied?</text>
+<text x="665" y="77.5" text-anchor="middle" class="soft" font-size="12.5">every volume</text>
+<rect x="608" y="100" width="114" height="48" rx="8" class="node "/>
+<text x="665" y="120.5" text-anchor="middle" class="b" font-size="14.5">Moving?</text>
+<text x="665" y="137.5" text-anchor="middle" class="soft" font-size="12.5">speed of each</text>
+<rect x="608" y="160" width="114" height="48" rx="8" class="node "/>
+<text x="665" y="180.5" text-anchor="middle" class="b" font-size="14.5">What kind?</text>
+<text x="665" y="197.5" text-anchor="middle" class="soft" font-size="12.5">meaning</text>
+<path d="M508 56L508 40L590 40L590 64L608 64" class="wire "/>
+<path d="M608.0 64.0L600.8 60.5L600.8 67.5Z" class="tip "/>
+<path d="M665 208L665 230" class="wire "/>
+<path d="M665.0 230.0L668.5 222.8L661.5 222.8Z" class="tip "/>
+<rect x="608" y="232" width="114" height="44" rx="8" class="node "/>
+<text x="665" y="250.5" text-anchor="middle" class="b" font-size="14.5">Small MLP</text>
+<text x="665" y="267.5" text-anchor="middle" class="soft" font-size="12.5">any (x, y, z)</text>
+<text x="665" y="296" text-anchor="middle" class="soft" font-size="11.5">answers between</text>
+<text x="665" y="312" text-anchor="middle" class="soft" font-size="11.5">the grid points</text>
+</svg>
+</div>
+<figcaption><strong>Figure 8.</strong> The occupancy network, redrawn from <a href="https://www.youtube.com/watch?v=ODSJsviD_SU&t=4465s">AI Day 2022</a>. Tesla showed the sizes only as letters. It said one pass took about 10 ms in the car.</figcaption>
+</figure>

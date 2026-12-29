@@ -1,0 +1,100 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 740 330" class="geo-diagram" style="min-width:680px;max-width:828px" role="img" aria-label="Lane network. Vision features and a coarse map form a dense world tensor. A decoder predicts a coarse point, a fine point, a type, and links, then feeds the word back as input for the next one.">
+<rect x="6" y="6" width="196" height="318" rx="10" class="panel"/>
+<text x="18" y="27" text-anchor="start" class="b accent-text" font-size="13">1</text>
+<text x="30" y="27" text-anchor="start" class="b" font-size="13">What it reads</text>
+<rect x="20" y="44" width="168" height="46" rx="8" class="node key"/>
+<text x="104" y="63.5" text-anchor="middle" class="b" font-size="14.5">Vision</text>
+<text x="104" y="80.5" text-anchor="middle" class="soft" font-size="12.5">8 cameras, with memory</text>
+<rect x="20" y="116" width="126" height="46" rx="8" class="node io"/>
+<text x="83" y="135.5" text-anchor="middle" class="b" font-size="14.5">Coarse map</text>
+<text x="83" y="152.5" text-anchor="middle" class="soft" font-size="12.5">counts and links</text>
+<path d="M168 90L168 188" class="wire "/>
+<path d="M168.0 188.0L171.5 180.8L164.5 180.8Z" class="tip "/>
+<path d="M83 162L83 188" class="wire "/>
+<path d="M83.0 188.0L86.5 180.8L79.5 180.8Z" class="tip "/>
+<rect x="20" y="188" width="168" height="44" rx="8" class="node key"/>
+<text x="104" y="206.5" text-anchor="middle" class="b" font-size="14.5">Lane guidance</text>
+<text x="104" y="223.5" text-anchor="middle" class="soft" font-size="12.5">fuses the two</text>
+<path d="M104 232L104 254" class="wire "/>
+<path d="M104.0 254.0L107.5 246.8L100.5 246.8Z" class="tip "/>
+<path d="M54.0 276.0L104.0 292.0L104.0 302.0L54.0 286.0Z" class="slab side key"/><path d="M104.0 292.0L154.0 276.0L154.0 286.0L104.0 302.0Z" class="slab side2 key"/><path d="M104.0 260.0L154.0 276.0L104.0 292.0L54.0 276.0Z" class="slab top key"/>
+<path d="M62.3333 273.333L112.333 289.333" class="mesh"/>
+<path d="M70.6667 270.667L120.667 286.667" class="mesh"/>
+<path d="M79 268L129 284" class="mesh"/>
+<path d="M87.3333 265.333L137.333 281.333" class="mesh"/>
+<path d="M95.6667 262.667L145.667 278.667" class="mesh"/>
+<path d="M70.6667 281.333L120.667 265.333" class="mesh"/>
+<path d="M87.3333 286.667L137.333 270.667" class="mesh"/>
+<text x="104" y="318" text-anchor="middle" class="soft" font-size="12">dense world tensor</text>
+<rect x="214" y="6" width="300" height="318" rx="10" class="panel"/>
+<text x="226" y="27" text-anchor="start" class="b accent-text" font-size="13">2</text>
+<text x="238" y="27" text-anchor="start" class="b" font-size="13">How it writes one word</text>
+<rect x="262" y="40" width="166" height="48" rx="8" class="node key"/>
+<text x="345" y="60.5" text-anchor="middle" class="b" font-size="14.5">Where, roughly?</text>
+<text x="345" y="77.5" text-anchor="middle" class="soft" font-size="12.5">pick a coarse square</text>
+<path d="M154 280L236 280L236 64L262 64" class="wire "/>
+<path d="M262.0 64.0L254.8 60.5L254.8 67.5Z" class="tip "/>
+<path d="M428 64L450 64" class="wire "/>
+<path d="M450.0 64.0L442.8 60.5L442.8 67.5Z" class="tip "/>
+<rect x="452" y="50" width="50" height="28" rx="6" class="node"/>
+<text x="477" y="69" text-anchor="middle" class="" font-size="13">18</text>
+<rect x="262" y="106" width="166" height="48" rx="8" class="node key"/>
+<text x="345" y="126.5" text-anchor="middle" class="b" font-size="14.5">Where, exactly?</text>
+<text x="345" y="143.5" text-anchor="middle" class="soft" font-size="12.5">pick a point inside it</text>
+<path d="M236 130L262 130" class="wire "/>
+<path d="M262.0 130.0L254.8 126.5L254.8 133.5Z" class="tip "/>
+<path d="M428 130L450 130" class="wire "/>
+<path d="M450.0 130.0L442.8 126.5L442.8 133.5Z" class="tip "/>
+<rect x="452" y="116" width="50" height="28" rx="6" class="node"/>
+<text x="477" y="135" text-anchor="middle" class="" font-size="13">31</text>
+<path d="M345 88L345 106" class="wire "/>
+<path d="M345.0 106.0L348.5 98.8L341.5 98.8Z" class="tip "/>
+<rect x="262" y="172" width="166" height="48" rx="8" class="node key"/>
+<text x="345" y="192.5" text-anchor="middle" class="b" font-size="14.5">What type?</text>
+<text x="345" y="209.5" text-anchor="middle" class="soft" font-size="12.5">start, continue, fork</text>
+<path d="M236 196L262 196" class="wire "/>
+<path d="M262.0 196.0L254.8 192.5L254.8 199.5Z" class="tip "/>
+<path d="M428 196L450 196" class="wire "/>
+<path d="M450.0 196.0L442.8 192.5L442.8 199.5Z" class="tip "/>
+<rect x="452" y="182" width="50" height="28" rx="6" class="node"/>
+<text x="477" y="201" text-anchor="middle" class="" font-size="13">fork</text>
+<path d="M345 154L345 172" class="wire "/>
+<path d="M345.0 172.0L348.5 164.8L341.5 164.8Z" class="tip "/>
+<rect x="262" y="238" width="166" height="48" rx="8" class="node key"/>
+<text x="345" y="258.5" text-anchor="middle" class="b" font-size="14.5">Joined how?</text>
+<text x="345" y="275.5" text-anchor="middle" class="soft" font-size="12.5">link, merge, curve</text>
+<path d="M236 262L262 262" class="wire "/>
+<path d="M262.0 262.0L254.8 258.5L254.8 265.5Z" class="tip "/>
+<path d="M428 262L450 262" class="wire "/>
+<path d="M450.0 262.0L442.8 258.5L442.8 265.5Z" class="tip "/>
+<rect x="452" y="248" width="50" height="28" rx="6" class="node"/>
+<text x="477" y="267" text-anchor="middle" class="" font-size="13">to 2</text>
+<path d="M345 220L345 238" class="wire "/>
+<path d="M345.0 238.0L348.5 230.8L341.5 230.8Z" class="tip "/>
+<text x="364" y="316" text-anchor="middle" class="soft" font-size="11.5">each step sees the world and the words so far</text>
+<rect x="526" y="6" width="208" height="318" rx="10" class="panel"/>
+<text x="538" y="27" text-anchor="start" class="b accent-text" font-size="13">3</text>
+<text x="550" y="27" text-anchor="start" class="b" font-size="13">The sentence so far</text>
+<rect x="544" y="44" width="80" height="28" rx="6" class="node "/>
+<text x="584" y="63" text-anchor="middle" class="" font-size="12.5">start</text>
+<rect x="632" y="44" width="80" height="28" rx="6" class="node "/>
+<text x="672" y="63" text-anchor="middle" class="" font-size="12.5">continue</text>
+<rect x="544" y="82" width="80" height="28" rx="6" class="node "/>
+<text x="584" y="101" text-anchor="middle" class="" font-size="12.5">continue</text>
+<rect x="632" y="82" width="80" height="28" rx="6" class="node key"/>
+<text x="672" y="101" text-anchor="middle" class="" font-size="12.5">fork 2</text>
+<rect x="544" y="120" width="80" height="28" rx="6" class="node "/>
+<text x="584" y="139" text-anchor="middle" class="" font-size="12.5">…</text>
+<path d="M502 196L630 196L630 150" class="wire warm"/>
+<path d="M630.0 150.0L626.5 157.2L633.5 157.2Z" class="tip warm"/>
+<text x="636" y="216" text-anchor="middle" class="soft" font-size="12">the new word joins</text>
+<text x="636" y="232" text-anchor="middle" class="soft" font-size="12">the sentence, and</text>
+<text x="636" y="248" text-anchor="middle" class="soft" font-size="12">the decoder runs again</text>
+<text x="630" y="286" text-anchor="middle" class="mono" font-size="12">75M parameters</text>
+<text x="630" y="304" text-anchor="middle" class="soft" font-size="12">under 10 ms, 8 watts</text>
+</svg>
+</div>
+<figcaption><strong>Figure 9.</strong> The lane network, redrawn from <a href="https://www.youtube.com/watch?v=ODSJsviD_SU&t=5235s">AI Day 2022</a>. It borrows its idea from language models: the next word depends on all the words before it.</figcaption>
+</figure>

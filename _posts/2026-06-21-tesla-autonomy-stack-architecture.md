@@ -1,264 +1,563 @@
 ---
-title: "Tesla's Autonomy Stack: Five Architectural Bets"
-excerpt: "Reading the public record — from per-camera detection to BEV fusion, occupancy, an end-to-end policy, and the world model that trains it."
+title: "The Evolution of Tesla FSD: From Rules to One Neural Network"
+excerpt: "How seven years of architecture turned hand-written driving rules into a single network, from HydraNet to FSD v15.2."
 date: 2026-06-21 16:00:00 -0400
+last_modified_at: 2026-12-28
 permalink: /posts/2026/06/tesla-autonomy-stack/
 tags:
   - autonomous driving
   - perception
+guide: tesla
 ---
 
-Tesla has been unusually public about its architecture — AI Day 2021 and 2022, a series of
-CVPR workshop talks, and a steady stream of release notes — which makes it one of the few
-production autonomy stacks whose evolution can be traced from the outside.
+## The core problem
 
-What follows is my reading of that public record. Everything here is from published talks
-and releases; I have no inside knowledge, and anything about how well it *works* is a
-separate argument from how it is *built*. I am interested in the architectural decisions,
-because most of them are choices any camera-centric stack eventually has to make.
+Light falls on eight cameras. A moment later, the car must choose two numbers: how much to steer, and how much to speed up or slow down.
 
-*A caveat worth stating up front: this is a fast-moving, heavily-marketed subject, and
-some claims below come from company presentations rather than peer-reviewed work. Dates and
-numbers are as publicly reported. Treat the technical substance as more reliable than the
-performance claims.*
+<div class="core">
+  <p>Given light, choose motion.</p>
+  <div>$$\underbrace{\text{billions of measurements}}_{\text{light, half a minute of it}}\;\longrightarrow\;\underbrace{\text{what matters}}_{\text{the hard part}}\;\longrightarrow\;\underbrace{(\text{steering},\ \text{acceleration})}_{\text{two numbers}}$$</div>
+</div>
+
+Driving is an act of **forgetting well**. Light carries direction, color, and brightness. It does not carry distance, speed, or intention, and those are what a driver needs. Something must supply them, quickly, on a small computer.
+
+At first, people wrote that something by hand. Year by year, networks took it over.
+
+## The evolution at a glance
+
+{% include tesla/evolution.html %}
+
+Read the picture from left to right. Each generation moved one more job from code to learning, and each did it for the same reason. **Whatever passes between two modules is a summary, and a summary throws something away.**
+
+The terms you may have heard, from BEV to world model, are parts of one machine. Some live in the car. The others live on the ground, where the car is taught.
+
+{% include tesla/map.html %}
+
+What the network learns from changed as much as the network. The input grew from one image to half a minute of driving. The label went from boxes drawn by people, to scenes rebuilt by machines, to what a good driver did, to a score.
+
+{% include tesla/samples.html %}
+
+*I work on autonomous trucks at Torc Robotics and have no inside knowledge of Tesla. Figures from Tesla's talks and release notes are the company's own claims. The equations are my way of writing down what the talks describe.*
+
+## 2019: One body, many heads
+
+The first network of the modern era was called HydraNet. Its idea was thrift. Finding cars, traffic lights, and lanes all begins the same way, with edges, textures, and shapes. So let one shared body do that work once, and let many small heads read from it.
+
+{% include tesla/hydranet.html %}
+
+RegNet shrinks the image in four steps. Early features know *where*, late features know *what*, and BiFPN lets them talk.
+
+**How it learned.** The input was a single image from a customer's car. The label was a set of boxes and lines drawn on that image by a person, first at an outside firm, later in Tesla's own team of more than 1,000. The data had to be sharp, varied, and outlined the same way every time. A full build meant [48 networks and 70,000 GPU hours](https://analyticsindiamag.com/ai-origins-evolution/teslas-karpathy-on-the-tech-behind-its-autopilot-project/){% include geometry/cite.html k="karp" %}.
+
+**In the car.** That year Tesla also began to build its own computer, now called Hardware 3. A neural network is mostly multiplication, so [the chip](https://venturebeat.com/business/tesla-claims-its-latest-self-driving-chip-is-six-times-more-powerful-than-its-rivals){% include geometry/cite.html k="chip" %} is mostly multipliers, set in a square grid and working on small 8-bit numbers.
+
+<div class="eq">
+<p>One accelerator, counted</p>
+<div>$$\underbrace{96\times96}_{\text{multipliers}}\times\underbrace{2}_{\text{multiply, add}}\times\underbrace{2\times10^{9}\ \text{s}^{-1}}_{\text{clock}}\;\approx\;\class{hue-a}{37\ \text{trillion per second}}$$</div>
+</div>
+
+With two such grids on each of two chips, the total comes to the 144 trillion operations per second that Tesla advertised.
+
+**Where it broke.** It worked on highways. In a parking lot, it fell apart. Each camera reported its own version of the world, and hand-written code had to reconcile them. The trouble is geometry. Seen from a camera at height $h$, one row of pixels covers more and more road as the distance grows.
+
+<div class="eq">
+<p>One pixel, measured on the road</p>
+<div>$$Z=\frac{f\,h}{v}\qquad\Longrightarrow\qquad \class{hue-a}{\Delta Z}\;\approx\;\frac{\class{hue-b}{Z^{2}}}{f\,h}\,\Delta v$$</div>
+<dl>
+<dt>$Z$</dt><dd>distance to a point on a flat road</dd>
+<dt>$v$</dt><dd>how far below the horizon it appears, in pixels</dd>
+<dt>$f,\ h$</dt><dd>focal length in pixels, camera height in meters</dd>
+</dl>
+</div>
+
+For a camera 1.5 m high with a 50° view, one pixel of error moves a curb 0.3 m at a distance of 25 m, and 1.2 m at 50 m. Eight cameras make eight such errors, and they disagree.
+
+A picture is the wrong place to decide where things are.
+{: .takeaway}
+
+## 2021: One shared space, seen from above
+
+The [next network](https://www.youtube.com/watch?v=j0z4FweCy4M&t=2924s){% include geometry/cite.html k="ai21" %} turned the question around. Instead of each camera reporting what it found, each place on the ground asks every camera what it saw. The answers fill a **bird's-eye view**, or BEV: a grid laid over the road, 20 by 80 cells, with 256 numbers in each. Tesla calls it vector space.
+
+{% include geometry/motion.html id="query" h="300" title="Who sees this patch of ground?" alt="A square of ground moves around a car seen from above. Lines connect it to the cameras that can see it, and bars show how much each contributes." note="Camera directions are approximate, and the weights here come from a simple rule. In the car, attention learns them." %}
+
+The asking is done by attention, the core of the [transformer](https://arxiv.org/abs/1706.03762){% include geometry/cite.html k="attn" %}. Queries come from the ground. Keys and values come from the images.
+
+<div class="eq">
+<p>Cross-attention, from cameras to ground</p>
+<div>$$f_{\class{hue-a}{p}}\;=\;\sum_{\class{hue-b}{i}}\;\underbrace{\operatorname*{softmax}_{\class{hue-b}{i}}\!\left(\frac{\class{hue-a}{q_{p}}^{\top}\class{hue-b}{k_{i}}}{\sqrt{d}}\right)}_{\text{how relevant is this patch?}}\;\class{hue-b}{v_{i}}$$</div>
+<dl>
+<dt>$\class{hue-a}{p,\ q_p}$</dt><dd>a place on the ground, and the question it asks</dd>
+<dt>$\class{hue-b}{i,\ k_i,\ v_i}$</dt><dd>an image patch in any camera, its key, and its content</dd>
+<dt>$f_p$</dt><dd>the 256 numbers that describe the place</dd>
+<dt>$d$</dt><dd>the length of a key, which keeps the scores in range</dd>
+</dl>
+</div>
+
+Around that one step, Tesla built the network behind FSD Beta v9 and v10.
+
+{% include tesla/arch.html %}
+
+| Tensor | Shape | What one cell means |
+| --- | --- | --- |
+| Raw image | 1280 × 960, 12 bit | Light arriving from one direction |
+| Fine features | 160 × 120 × 64 | An 8-pixel patch: edges and texture |
+| Coarse features | 20 × 15 × 512 | A 64-pixel patch: what kind of scene this is |
+| Ground features | 20 × 80 × 256 | One patch of ground, in 256 numbers |
+| Motion | 1 × 1 × 4 | How the car itself moved |
+| Memory | 20 × 80 × 300 × 12 | The same patch at 12 past moments |
+
+**The axes change meaning.** Before attention, moving along an axis means turning your head. After it, moving along an axis means walking across the ground. Distance, speed, and free space are simple only in the second world.
+
+**The network remembers.** It stores features by time, every 27 milliseconds, and by distance traveled. The second kind matters at a red light. A clock would forget the lane arrow you passed fifty meters ago. An odometer does not.
 
 <figure>
-  <div class="figure-scroll">
-    {% include figures/av-stack.svg %}
-  </div>
-  <figcaption>
-    The shape most camera-centric stacks have converged on. Inference runs top to bottom;
-    the training loop below is where the world model and RL sit. Drawn from the
-    architecture described publicly rather than from any internal source.
-  </figcaption>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/j0z4FweCy4M?start=2924" title="Tesla AI Day 2021, Tesla Vision section" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<figcaption>The original slides, presented by Andrej Karpathy at AI Day 2021.</figcaption>
 </figure>
 
-## Bet 1: Own the compute
+<details class="deep" markdown="1">
+<summary>Inside the transformer and the memory</summary>
 
-Autopilot 1 (2014–2016) ran on Mobileye's EyeQ3 — a supplier part with a supplier's
-software. After that relationship ended, Hardware 2 moved to NVIDIA's Drive PX2 with
-Tesla's own perception software on top, and in 2019 Hardware 3 moved to an in-house
-dual-SoC "FSD Computer."
+A transformer block repeats two moves. First each token looks at others, then each is processed alone.
 
-The interesting part is not the silicon, it is what vertical integration removes: the
-constraint that your architecture has to fit a part designed for someone else's
-architecture. If your roadmap requires fusing eight camera streams through attention layers
-at frame rate, you can design for that rather than negotiate for it. The dual-SoC layout
-also builds the redundancy story into the compute rather than bolting it on.
+{% include tesla/transformer.html %}
 
-The corresponding risk is that you now own a hardware roadmap, and the fleet you already
-sold is fixed. Every subsequent architecture change has to fit compute specified years
-earlier — which is a real constraint on a stack whose models keep growing, and the reason
-"HW3 versus HW4 capability" has been a recurring topic.
+<div class="eq">
+<p>One transformer block</p>
+<div>$$\begin{aligned}\class{hue-a}{x}&amp;\leftarrow \class{hue-a}{x}+\operatorname{Attention}\big(\class{hue-a}{x},\;\class{hue-b}{c}\big)\\[4pt] \class{hue-a}{x}&amp;\leftarrow \class{hue-a}{x}+\operatorname{MLP}\big(\class{hue-a}{x}\big)\end{aligned}$$</div>
+<dl>
+<dt>$\class{hue-a}{x}$</dt><dd>the tokens being refined</dd>
+<dt>$\class{hue-b}{c}$</dt><dd>what they may look at: each other, or the camera features</dd>
+</dl>
+</div>
 
-## Bet 2: Fuse in vector space, not image space
+For memory, each cell $x$ of a map keeps a hidden state. New features are placed where they belong on the road, and only the cells the car can see are written.
 
-This is the change with the clearest technical lesson, presented at AI Day 2021.
+<div class="eq">
+<p>Spatial memory</p>
+<div>$$h_t(\class{hue-a}{x})=\begin{cases}\operatorname{RNN}\big(h_{t-1}(\class{hue-a}{x}),\;\class{hue-b}{z_t}(T_t^{-1}\class{hue-a}{x})\big) &amp; \text{if }\class{hue-a}{x}\text{ is visible}\\[4pt] h_{t-1}(\class{hue-a}{x}) &amp; \text{otherwise}\end{cases}$$</div>
+<dl>
+<dt>$\class{hue-a}{x}$</dt><dd>a cell fixed to the road</dd>
+<dt>$\class{hue-b}{z_t}$</dt><dd>what the car sees now, in its own frame</dd>
+<dt>$T_t$</dt><dd>where the car is and which way it points</dd>
+</dl>
+</div>
 
-The original design ran detection per camera and fused the results afterward, in a
-hand-written C++ layer that stitched per-image outputs into a single world model. It
-degrades badly in an obvious case: a vehicle spanning two cameras is two partial detections,
-each individually poor, and no amount of post-hoc geometry recovers the object cleanly. The
-fusion code accumulates special cases for every such situation.
+The second line is the important one. What the car cannot see, it does not forget.
 
-The replacement lifts all eight camera streams into a shared bird's-eye-view
-representation *before* any object reasoning, using attention to let each BEV query pull
-features from whichever cameras can see that location. Outputs come out already in a common
-metric frame — what the talks call "vector space."
+</details>
 
-The general principle: **fuse at the representation level, not the output level.** Fusing
-outputs discards exactly the information needed to fuse well — the uncertainty and the
-partial evidence. It is the same reason early-fusion beats late-fusion across most of
-multi-sensor perception, and it is not specific to Tesla.
+### The data engine
 
-The same architecture added an explicit temporal dimension — a queue of past features
-indexed by both time and ego-motion, so the model can remember what it saw before an
-occlusion, and answer "is that lane still there" for something last visible eight seconds
-ago. Static structure indexes naturally by distance travelled; dynamic objects by time.
+A network that answers in meters needs labels in meters, for every moment, through every occlusion. Nobody can draw those on images. So Tesla built a machine for making them, and this is where the **data engine** enters.
 
-## Bet 3: Predict occupancy, not just objects
+{% include tesla/cycle.html %}
 
-Object detection has a category problem: it can only report things it has a class for.
-A mattress in the road, an unusual trailer, debris — the honest answer is "something is
-there, it is this shape, do not drive into it," and a detector with a fixed label set has
-no way to say that.
+**Find.** Most driving teaches nothing new. Tesla wrote [more than 200 triggers](https://bdtechtalks.com/2021/06/28/tesla-computer-vision-autonomous-driving/){% include geometry/cite.html k="karp21" %} that save rare moments, such as two cameras that disagree or a tunnel entrance. New networks also ran in *shadow mode*, predicting silently while a person drove. Wherever the two disagreed, there was a lesson.
 
-Occupancy networks (AI Day 2022) predict volumetric occupancy — plus flow — over the space
-around the vehicle, independent of class. The planner asks "is this volume free?" rather
-than "what is this object?", which is the question it actually needed answered.
+**Label.** A network in the car knows only the past. A computer on the ground has the whole clip, and it can look ahead.
 
-Alongside it, road structure was reframed as a sequence-prediction problem: lanes as tokens
-emitted autoregressively, with the connectivity of an intersection generated the way a
-language model generates text. Framing map topology as generation rather than segmentation
-is a genuinely elegant fit — intersection connectivity is a graph with grammar-like
-constraints, and segmentation was never a good representation for it.
+{% include geometry/motion.html id="hindsight" h="240" title="Why label after the fact?" alt="Two copies of a road. A car brakes while hidden behind a parked truck. The estimate made in the car drifts and widens. The estimate made later, using the whole clip, stays on the car." note="A real calculation with a standard filter and smoother on a simulated car. The shaded ellipse is the uncertainty." %}
 
-## Bet 4: End-to-end
+Large networks, too slow for a car, estimate depth, motion, and surfaces, and geometry joins them into one scene. Ten thousand clips took a week instead of months.
 
-FSD v12 was the largest architectural change: the hand-written planning and control stack
-replaced by a network trained to map sensor input to driving actions. Musk described it as
-removing on the order of 300,000 lines of C++.
+**Train.** To drive without radar, which Tesla began to remove that year, it made 10 billion labels from 2.5 million clips, each about a minute long with video, motion, and position. Simulation added 300 million images.
 
-The argument for it is that the interfaces between modules are lossy. Perception hands the
-planner a sanitized abstraction, and every hand-designed boundary throws away information
-the downstream stage might have used. It also moves the improvement loop from "an engineer
-writes a rule" to "add data covering the case," which scales differently — and if you have
-a large fleet, it scales in the direction of your main asset.
+Combine evidence before you decide, not after.
+{: .takeaway}
 
-The arguments against are real and unresolved:
+## 2022: Solid matter, sentences, and search
 
-- **Validation.** You can unit-test a rule. What is the test for a policy? Evidence becomes
-  statistical — miles between interventions — which needs a great many miles to move, and
-  cannot easily prove a specific failure has been fixed rather than made rarer.
-- **Interpretability.** When it does something wrong, the answer to "why" is not in a
-  stack trace.
-- **Guarantees.** Hard constraints — never exceed this deceleration, never cross this
-  boundary — are properties you assert about a rule-based system and hope for from a
-  learned one. In practice this pushes toward a residual safety layer outside the network,
-  which reintroduces a hand-written module at exactly the place where its limitations
-  matter most.
+BEV is a flat map, and the world is not flat. [FSD Beta v10.69](https://www.notateslaapp.com/software-updates/version/2022.20.10/release-notes){% include geometry/cite.html k="v1069" %} and v11 asked three better questions, explained at [AI Day 2022](https://www.youtube.com/watch?v=ODSJsviD_SU&t=3480s){% include geometry/cite.html k="ai22" %}.
 
-Where the industry has landed, broadly, is that end-to-end training with intermediate
-supervision — keeping perception outputs as auxiliary tasks so the representations stay
-inspectable — captures much of the benefit while preserving something to debug. Whether
-that is a stepping stone or the destination is, I think, genuinely open.
+### What is solid, and where is it going?
 
-## Bet 5: Learn a world model, then train against it
+**3D occupancy** is BEV with height. The space around the car is cut into small volumes, and each one answers two questions. Is it filled? If so, how fast is it moving? The second answer is called **occupancy flow**.
 
-Bet 4 creates a problem that Bet 5 exists to solve.
+{% include geometry/motion.html id="lift" h="254" title="What does height add?" alt="A bridge crosses a road. On a flat map its cells look like a wall and the car stops. In a volume the space below is free and the car passes. A moving car carries an arrow for its velocity." note="A schematic scene. A flat network can learn to handle bridges as a special case. A volume does not need the special case." %}
 
-An end-to-end policy trained by imitation learns to copy expert actions on the distribution
-of states the expert visited. The moment it makes a small error it is slightly off that
-distribution, where its next action is a little worse, which takes it further off — and the
-errors compound. Ross and Bagnell formalized this in 2010: for a policy with per-step error
-$\varepsilon$ over a horizon $T$, behaviour cloning has worst-case regret
+It needs no names. A mattress, a fallen ladder, and a trailer that bends in the middle have to be avoided whatever they are called. And small volumes bend where a box cannot.
 
-$$J(\hat{\pi}) - J(\pi^\star) = O\!\left(\varepsilon T^2\right)$$
+{% include geometry/motion.html id="occupancy" h="290" title="Can a box describe a turning bus?" alt="Two copies of a road. A bus bends as it turns. Drawn as one box, its corner blocks the next lane and a car stops. Drawn as filled cells, the lane stays free and the car passes." note="A geometric simulation seen from above. The bus follows an example Tesla showed in 2022." %}
 
-while a method that lets the learner see corrections *from its own state distribution* gets
-$O(\varepsilon T)$. The quadratic term is the entire practical difficulty of imitation
-learning: at highway horizons, $T$ is large and $T^2$ is brutal.
+{% include tesla/occupancy.html %}
 
-The classic fix (DAgger) needs an expert to label the states the policy actually reaches.
-On a fleet, you get a weak version of this for free — every disengagement is a state the
-policy reached and a human correcting it. But interventions are rare, unevenly sampled, and
-you cannot ask for more of a specific kind.
+The input is the sensor's raw 12-bit light counts, not a finished photograph. A photo is processed to please people, and in deep shadow that processing throws away exactly what a driver needs.
 
-Unless you can generate them.
+### How do the lanes connect?
 
-### The world model
+A map of an intersection is not a picture. It is a set of connections, and connections have grammar. So Tesla taught a network to write them, one word at a time, as a language model does.
 
-A world model is a learned, action-conditioned simulator: a generative model of what the
-sensors will show next, given what they showed so far and what the vehicle does.
+{% include geometry/motion.html id="lanes" h="270" title="How do you write an intersection?" alt="Lanes are drawn on an intersection one piece at a time while the matching words appear below: start, continue, fork." note="A simplified version of the scheme shown at AI Day 2022. Numbers mark the points, so a fork can refer back to one." %}
 
-$$p_\theta\!\left(o_{t+1} \mid o_{\leq t},\, a_{\leq t}\right)$$
+{% include tesla/lanes.html %}
 
-Tesla demonstrated exactly this at CVPR 2023 — a generative video model producing
-multi-camera-consistent driving footage, conditioned on actions, so you can roll the same
-scene forward under different commands. The same idea shows up across the field: Wayve's
-GAIA line, NVIDIA's Cosmos, and a growing pile of academic work.
+This matters most when the view is unclear. Asked to color in lanes that might be two or three, an image network gives something like two and a half. A sentence has to commit. Tesla reported 44% fewer errors in how lanes connect.
 
-Three things it buys, in increasing order of ambition:
+### Which future is best?
 
-1. **Evaluation.** Replay a logged scene with a modified policy and see what would have
-   happened, without needing to have driven it.
-2. **Rare-event synthesis.** Condition on a description or an initial state and generate
-   variations of the case you have eleven examples of.
-3. **Policy improvement.** If the simulator is good enough to roll forward under the
-   policy's *own* actions, it supplies precisely the on-distribution states that behaviour
-   cloning cannot get — which is the $O(\varepsilon T^2)$ problem, addressed.
+With twenty road users nearby, the possible futures outrun any computer. The planner grew a tree of them and used small networks to decide which branches deserved attention.
 
-The third is the real prize and the least proven. A learned simulator has learned artifacts,
-and an optimizer pointed at it will find them: the policy discovers a behaviour that scores
-brilliantly against the model and is nonsense on the road. The failure mode is not "the sim
-is a bit inaccurate," it is "the policy is actively searching for the places where it is
-wrong."
+{% include tesla/planner.html %}
 
-### Where RL comes in
+**How it learned.** Occupancy took 1.4 billion frames, labeled entirely by machines. Lanes needed many cars through the same place. Their trips were laid on top of each other, and by Tesla's count 12 hours on a cluster replaced 5 million hours of drawing by hand. The planner's networks learned from human driving, from moments when drivers took over, and from a slow, exact solver. The data engine closed the gaps. When the network misjudged cars parked at a turn, engineers corrected 13,900 similar clips and retrained. No code changed.
 
-With a simulator you can optimize a return rather than copy a demonstration:
+**In the car.** About 1 billion parameters now ran across both chips. Occupancy and lanes took about 10 milliseconds each, and a new plan came every 50. In 2023, [version 11](https://www.notateslaapp.com/software-updates/version/2022.45.11/release-notes){% include geometry/cite.html k="v11" %} carried all of this onto the highway.
 
-$$\max_{\pi}\; \mathbb{E}_{\tau \sim p_\theta,\, \pi}\left[\sum_{t=0}^{T}\gamma^{t}\, r(s_t, a_t)\right]$$
+<details class="deep" markdown="1">
+<summary>Occupancy, flow, and lanes in equations</summary>
 
-which lets you state what you want directly — progress, comfort, clearance, rule compliance
-— instead of hoping it is implied by the demonstrations.
+Four doublings turn a coarse grid into a fine one. A small network can then be asked about any point between the cells.
 
-```python
-def rollout(policy, world_model, obs_history, horizon, gamma=0.99):
-    """Score a policy inside the learned simulator."""
-    obs, total, discount = obs_history, 0.0, 1.0
-    for t in range(horizon):
-        action = policy(obs)                       # differentiable through the rollout
-        obs = world_model.step(obs, action)        # p(o_{t+1} | o_<=t, a_<=t)
-        total = total + discount * reward(obs, action)
-        discount = discount * gamma
-        # a rollout is only worth as much as the model's calibration at this depth
-        if world_model.uncertainty(obs) > UNCERTAINTY_LIMIT:
-            break
-    return total
-```
+<div class="eq">
+<p>Occupancy at any point</p>
+<div>$$\big(\class{hue-a}{o},\;\class{hue-b}{s}\big)(\mathbf x)\;=\;\operatorname{MLP}\big(F[\mathbf x],\;\mathbf x\big),\qquad \class{hue-a}{o}\in[0,1]$$</div>
+<dl>
+<dt>$F[\mathbf x]$</dt><dd>features of the cell that contains the point</dd>
+<dt>$\class{hue-a}{o}$</dt><dd>probability that the point is solid</dd>
+<dt>$\class{hue-b}{s}$</dt><dd>what kind of thing it is</dd>
+</dl>
+</div>
 
-That `break` is the part that matters. Truncating a rollout when the model leaves the region
-it was trained on is the standard defence against optimizing into simulator artifacts, and
-it is the difference between model-based RL working and producing confident nonsense.
+Flow says where the matter will be a moment later.
 
-Reward design is the other hard half, and it is hard in a specific way: driving rewards are
-mostly *constraints*, and constraints expressed as penalties get traded off. A policy that
-can earn back a collision penalty with enough progress reward will, eventually, find the
-trade. Hard constraints belong outside the objective.
+<div class="eq">
+<p>Occupancy flow</p>
+<div>$$\class{hue-a}{o}_{t+\Delta t}\big(\mathbf x+\class{hue-b}{\mathbf v}(\mathbf x)\,\Delta t\big)\;\approx\;\class{hue-a}{o}_t(\mathbf x)$$</div>
+<dl>
+<dt>$\class{hue-b}{\mathbf v(\mathbf x)}$</dt><dd>velocity of whatever fills the point, in meters per second</dd>
+<dt>$\Delta t$</dt><dd>a short step into the future</dd>
+</dl>
+</div>
 
-Preference-based methods sidestep some of this. Rather than writing $r$, learn it from
-comparisons — this trajectory versus that one — which is the same machinery that made RLHF
-work for language models, and fleet intervention data is a natural, if biased, source of
-pairs.
+The lane decoder writes one word at a time, and each word depends on all the words before it.
 
-### Foundation models and reasoning
+<div class="eq">
+<p>The language of lanes</p>
+<div>$$\begin{gathered}p(\class{hue-a}{w_{1:n}}\mid F)\;=\;\prod_{i=1}^{n}p\big(\class{hue-a}{w_i}\mid \class{hue-a}{w_{&lt;i}},\,F\big)\\[10pt] \class{hue-a}{w_i}\;=\;\big(\underbrace{\text{coarse},\ \text{fine}}_{\text{where}},\ \underbrace{\text{type}}_{\text{start, continue, fork}},\ \underbrace{\text{link},\ \text{curve}}_{\text{how it connects}}\big)\end{gathered}$$</div>
+<dl>
+<dt>$\class{hue-a}{w_i}$</dt><dd>one word: a point on a lane</dd>
+<dt>$F$</dt><dd>the world tensor the decoder looks at</dd>
+</dl>
+</div>
 
-The other thread is scale-driven: vision-language models carry common-sense priors that no
-driving-specific dataset contains. A hand-written detour sign, a police officer waving you
-through a red light, a ball bouncing into the road ahead of a child you cannot see yet —
-these are semantics, not geometry, and they are unbounded in a way that defeats enumeration.
+</details>
 
-The obstacle is latency. Control wants 10–100 Hz; a model that reasons in tokens does not.
-The shape the field seems to be converging on is two-tier: a fast reactive policy in the
-control loop, and a slower deliberative model that supplies context, goals, and constraints
-to it — the same split as System 1 and System 2, arrived at for engineering reasons rather
-than cognitive ones.
+The right question makes a hard problem smaller.
+{: .takeaway}
 
-*How much of this is in Tesla's shipping stack is genuinely unclear from public material.*
-The BEV and occupancy work was presented in technical detail; the world model was
-demonstrated; the reasoning direction has mostly been discussed rather than documented.
-I would not read the last part of this section as a description of a deployed system —
-it is where the field is pointing, Tesla included.
+## 2024: One network
 
-## The sensor question
+By now perception was learned and planning was half learned. But between them stood a narrow door. Perception passed along boxes and lanes, and the planner never saw the rest.
 
-Tesla removed radar in 2021 and ultrasonics in 2022, going camera-only. Nearly every other
-serious program fuses lidar and radar.
+Suppose there is a deep puddle ahead and an empty oncoming lane beside it. Should the car cross the line? The answer is in the image, in the shine of the water. A list of boxes does not contain it.
 
-The case for vision-only: cameras are cheap and information-rich, sensor disagreement is
-its own hard problem, and one modality means one pipeline to improve. The case against is
-the one from [sensor physics](/posts/2026/04/localization-without-hd-maps/) — cameras infer
-range rather than measuring it, and they degrade in precisely the conditions where you would
-most like an independent measurement. Radar's direct Doppler velocity and weather
-penetration are not things a camera can be trained into having.
+{% include tesla/v12.html %}
 
-This one will be settled by fleet data neither of us has. What is fair to say is that it is
-a bet on inference quality being able to substitute for direct measurement, and that it is
-being made against the industry consensus rather than alongside it.
+[Version 12](https://electrek.co/2024/01/22/tesla-releases-fsd-v12-last-hope-self-driving/){% include geometry/cite.html k="v12" %} removed the door. Its release notes describe one network for city streets, in place of more than 300,000 lines of code. Now an error in steering could correct the eyes.
 
-## What generalizes
+<div class="eq">
+<p>Blame, traced back to the first layer</p>
+<div>$$\frac{\partial\mathcal L}{\partial \class{hue-a}{\theta_{\text{eyes}}}}\;=\;\underbrace{\frac{\partial\mathcal L}{\partial a}}_{\text{bad action}}\cdot\underbrace{\frac{\partial a}{\partial \class{hue-b}{z}}}_{\text{which feature misled it?}}\cdot\underbrace{\frac{\partial \class{hue-b}{z}}{\partial \class{hue-a}{\theta_{\text{eyes}}}}}_{\text{how to see it better}}$$</div>
+<dl>
+<dt>$\mathcal L$</dt><dd>how far the action was from a good one</dd>
+<dt>$a$</dt><dd>the action: steering and acceleration</dd>
+<dt>$\class{hue-b}{z}$</dt><dd>features passed from the eyes to the driver</dd>
+</dl>
+</div>
 
-Strip away the company and five things survive as ordinary good architecture:
+With hand-written code in the middle, this chain breaks at the second term.
 
-1. Fuse sensors at the feature level, before the semantics.
-2. Put the output in the metric frame the consumer needs, not the sensor frame it came from.
-3. Represent free space directly, so you are not limited to categories you enumerated.
-4. Be suspicious of hand-designed interfaces between learned modules — they are where
-   information goes to die.
-5. If you train a policy by imitation, you eventually need a way to generate the states
-   that policy actually reaches. A world model is one answer; it is not the only one, but
-   the $O(\varepsilon T^2)$ problem does not go away on its own.
+What happened to BEV and occupancy? They became optional. The network keeps its own inner picture, and people can still ask it to show the older ones.
 
-The end-to-end and vision-only bets are the contested ones, and reasonable people are still
-running the experiment in both directions.
+{% include tesla/worlds.html %}
+
+This is what Tesla means by a **foundation model**: one large network, trained broadly, that serves many tasks. It now [shares the approach with its Optimus robot](https://mp.ofweek.com/ai/a356714133687){% include geometry/cite.html k="cvpr26" %}.
+
+**How it learned.** By imitation. The label was no longer *what is there* but *what did a good driver do*. [Labelers, many of them in Buffalo](https://www.cnbc.com/2023/09/09/ai-for-cars-walter-isaacson-biography-of-elon-musk-excerpt.html){% include geometry/cite.html k="isaac" %}, graded videos of customers driving and kept what a five-star Uber driver would do. The network worked poorly until it had seen about a million clips. By early 2023 it had seen ten million.
+
+### Version 13: better eyes, and a new chip
+
+[Version 13](https://www.notateslaapp.com/software-updates/version/2024.39.10/release-notes){% include geometry/cite.html k="v13" %}, late the same year, was the first built for the newer cars.
+
+{% include tesla/v13.html %}
+
+These cars see differently. A current Model Y has [eight outside cameras](https://www.tesla.com/ownersmanual/modely/en_us/GUID-682FF4A7-D083-4C95-925A-5EE3752F4865.html){% include geometry/cite.html k="manual" %}, with about 5 megapixels where older ones had 1.2.
+
+{% include tesla/sensors.html %}
+
+Pixels are reach. Spread them over an angle, and count how many land on a person.
+
+<div class="eq">
+<p>How many pixels does a person get?</p>
+<div>$$n\;\approx\;\underbrace{\frac{\class{hue-a}{N}}{\class{hue-a}{\Phi}}}_{\text{pixels per degree}}\times\underbrace{\frac{180}{\pi}\,\frac{\class{hue-b}{H}}{\class{hue-b}{Z}}}_{\text{degrees the person fills}}$$</div>
+<dl>
+<dt>$\class{hue-a}{N,\ \Phi}$</dt><dd>pixels across the image, and its field of view in degrees</dd>
+<dt>$\class{hue-b}{H,\ Z}$</dt><dd>height of the person, and distance</dd>
+</dl>
+</div>
+
+For someone 1.7 m tall at 150 m, Hardware 3's main camera gives 17 pixels. A 2,896-pixel camera with the same view gives 38. That is the difference between a smudge and a shape. Around the cameras, motion sensors and wheels report how the car moves, and microphones listen for sirens. [Radar and ultrasonic sensors](https://en.wikipedia.org/wiki/Tesla_Autopilot_hardware){% include geometry/cite.html k="wiki" %} are gone from FSD.
+
+The computer changed too. AI4 has [three accelerators on each chip](https://electrek.co/2023/02/15/tesla-self-driving-hw4-computer-leaks-teardown/){% include geometry/cite.html k="tear" %} instead of two, and much faster memory.
+
+{% include tesla/board.html %}
+
+| What one network gains | What it gives up |
+| --- | --- |
+| Nothing useful is discarded early | A clear place to look when something goes wrong |
+| It improves by adding examples | Rules that can be checked one at a time |
+| It learns habits nobody wrote down | A guarantee that a rule will hold |
+
+Code fails where you can read it. A network fails where you must measure it.
+{: .takeaway}
+
+## 2025: A world to practice in
+
+A network that only copies good drivers has a hidden weakness. It has never seen how to recover.
+
+{% include geometry/motion.html id="compound" h="250" title="Why is copying not enough?" alt="Two cars receive the same small pushes. One drifts further each time and leaves the road. The other steers back to the center." note="An illustrative simulation, not data from any vehicle. Arrows mark the pushes, such as gusts of wind." %}
+
+The cure is practice, and nobody can practice crashes on a real road. So Tesla trained a second network to imagine one. This is the **world model**. Given what the cameras saw and what the car did, it produces what every camera would see next. Its label is free, because the recording already shows what came next.
+
+{% include tesla/v14.html %}
+
+Tesla first spoke of such a model [in 2023](https://www.youtube.com/watch?v=6x-Xb_uT7ts){% include geometry/cite.html k="cvpr23" %}. By late 2025, a person could drive inside it for more than six minutes, with eight cameras generated at 24 frames a second. It can replay a real mistake, make another car cut in that never did, or let the network act, fail, and learn.
+
+### Reinforcement learning
+
+Copying asks, "What would a person do here?" Reinforcement learning asks, "What happened after I did it?" Try many actions, score the results, and make the better ones more likely.
+
+{% include geometry/motion.html id="practice" h="222" title="How does reward shape a habit?" alt="A car tries many paths around a stopped truck in eight rounds. Failed paths are orange, safe ones green. Bars show the share of safe tries rising." note="A toy example with my own reward: avoid the truck, stay on the road, move no more than needed. Tesla has not published its rewards." %}
+
+[Version 14.3](https://electrek.co/2026/04/07/tesla-fsd-14-3-rolling-out-mlir-lattner/){% include geometry/cite.html k="v143" %} upgraded this stage, drew hard cases from the fleet, such as unusual traffic lights, and added rewards for protecting small animals early.
+
+There is a trap. A network trained inside a dream will learn the flaws of the dream. The simulator must be hard in the same ways the world is hard.
+
+### What version 14 takes in
+
+[Ashok Elluswamy](https://x.com/aelluswamy/status/1981644831790379245){% include geometry/cite.html k="iccv" %}, who leads the work, gave a sense of the scale.
+
+<div class="eq">
+<p>Half a minute of driving, counted</p>
+<div>$$\underbrace{7}_{\text{cameras}}\times\underbrace{36\ \tfrac{1}{\text s}}_{\text{frames}}\times\underbrace{30\ \text s}_{\text{history}}\times\underbrace{\frac{5\,000\,000}{5\times5}}_{\text{patches per frame}}\;\approx\;\class{hue-a}{1.5\ \text{billion}}\;\longrightarrow\;\class{hue-b}{2}$$</div>
+</div>
+
+With the route, motion, and sound added, he puts the total near 2 billion. The network must find the few that truly caused the right action. The fleet drives the equivalent of 500 years a day, and the data engine keeps only the moments worth learning from.
+
+- **The route moved inside.** [Version 14](https://www.notateslaapp.com/software-updates/version/2025.32.8.5/release-notes){% include geometry/cite.html k="v14" %} can plan around a blocked road as it sees it.
+- **It can reason in words.** In a 2026 talk, a car facing a closed road asks itself whether it can go straight, sees the detour sign, and turns left.
+- **It can show its geometry.** With [Gaussian splatting](https://arxiv.org/abs/2308.04079){% include geometry/cite.html k="gs" %}, it rebuilds the scene as soft 3D blobs in about 220 milliseconds. Seen from a new angle, any mistake in depth becomes visible.
+- **It can teach a smaller network.** This is [distillation](https://arxiv.org/abs/1503.02531){% include geometry/cite.html k="kd" %}, and it is how older cars received [v14 Lite](https://x.com/aelluswamy/status/2071487485172134131){% include geometry/cite.html k="lite" %}.
+
+**In the car.** A new compiler made reactions 20% faster.
+
+<details class="deep" markdown="1">
+<summary>Copying, practicing, splatting, and distilling in equations</summary>
+
+Let a copying network make a mistake with probability $\varepsilon$ at each of $T$ steps. [Ross and Bagnell](http://proceedings.mlr.press/v9/ross10a.html){% include geometry/cite.html k="ross" %} showed how its extra cost can grow.
+
+<div class="eq">
+<p>The price of only copying</p>
+<div>$$J(\class{hue-b}{\hat\pi})-J(\class{hue-a}{\pi^{\star}})\;=\;O\big(\varepsilon\,T^{2}\big)$$</div>
+<dl>
+<dt>$\class{hue-a}{\pi^{\star}},\ \class{hue-b}{\hat\pi}$</dt><dd>the expert, and the network that copies it</dd>
+<dt>$J$</dt><dd>total cost over the whole drive</dd>
+</dl>
+</div>
+
+If the network also trains on the situations it gets itself into, as in [DAgger](https://arxiv.org/abs/1011.0686){% include geometry/cite.html k="dagger" %}, the cost grows closer to $O(\varepsilon T)$ when mistakes can be recovered. A world model supplies those situations without a road.
+
+<div class="eq">
+<p>Practice inside the model</p>
+<div>$$\max_{\class{hue-a}{\pi}}\;\;\mathbb E_{\,\class{hue-a}{\pi},\;\class{hue-b}{p_\theta}}\left[\,\sum_{t=0}^{H}\gamma^{t}\,r(o_t,a_t)\right]$$</div>
+<dl>
+<dt>$\class{hue-a}{\pi}$</dt><dd>the driver being trained</dd>
+<dt>$\class{hue-b}{p_\theta}$</dt><dd>the world model that answers it</dd>
+<dt>$r$</dt><dd>reward for progress, comfort, and no collisions</dd>
+<dt>$\gamma,\ H$</dt><dd>how much, and how far ahead, the future counts</dd>
+</dl>
+</div>
+
+The simplest way to climb toward that goal is the policy gradient.
+
+<div class="eq">
+<p>Make good actions more likely</p>
+<div>$$\nabla_\theta J=\mathbb E\left[\;\sum_{t}\,\underbrace{\nabla_\theta\log\pi_\theta(\class{hue-a}{a_t}\mid o_t)}_{\text{do this more often}}\;\cdot\underbrace{\class{hue-b}{\hat A_t}}_{\text{was it better than expected?}}\right]$$</div>
+<dl>
+<dt>$o_t,\ \class{hue-a}{a_t}$</dt><dd>what the car saw, and what it did</dd>
+<dt>$\class{hue-b}{\hat A_t}$</dt><dd>reward that followed, minus the reward that was expected</dd>
+</dl>
+</div>
+
+In a splatted scene, a pixel adds up the blobs along its ray, and each one hides part of what lies behind.
+
+<div class="eq">
+<p>The color of one pixel</p>
+<div>$$C=\sum_{i}\class{hue-b}{c_i}\,\class{hue-a}{\alpha_i}\prod_{j&lt;i}\big(1-\class{hue-a}{\alpha_j}\big)$$</div>
+<dl>
+<dt>$\class{hue-b}{c_i}$</dt><dd>color of the i-th blob along the ray, nearest first</dd>
+<dt>$\class{hue-a}{\alpha_i}$</dt><dd>how much light it blocks at this pixel</dd>
+</dl>
+</div>
+
+Distillation asks the small network to match the large one's choices.
+
+<div class="eq">
+<p>A large network teaches a small one</p>
+<div>$$\min_{\class{hue-b}{\phi}}\;\mathbb E_{o}\Big[\,\operatorname{KL}\big(\class{hue-a}{\pi_{\text{large}}}(\cdot\mid o)\;\big\|\;\class{hue-b}{\pi_{\phi}}(\cdot\mid o)\big)\Big]$$</div>
+<dl>
+<dt>$\class{hue-a}{\pi_{\text{large}}}$</dt><dd>the driver on the newer computer</dd>
+<dt>$\class{hue-b}{\pi_\phi}$</dt><dd>the smaller driver that learns to act like it</dd>
+</dl>
+</div>
+
+These are textbook forms. Tesla has not published its own.
+
+</details>
+
+Watching teaches you the road. Practice teaches you the way back.
+{: .takeaway}
+
+## 2026: Shared eyes
+
+Version 15 began reaching customers in November 2026, and [v15.2](https://www.notateslaapp.com/software-updates/version/2026.44.25.15/release-notes){% include geometry/cite.html k="v152" %} a first few cars in the last week of December. Elon Musk [described its shape](https://en.kocpc.com.tw/archives/28114){% include geometry/cite.html k="uve" %} in unusual detail.
+
+{% include tesla/v15.html %}
+
+| Part | Takes in | Gives out | Size and pace |
+| --- | --- | --- | --- |
+| Vision encoder | Video from all cameras | Features | 18 times a second, size not published |
+| Driving model | Recent features, route, own motion | Steering and acceleration | About 3 billion parameters |
+| Display model | The same features, its last picture with added noise | 8 frames at screen resolution | About 1 billion parameters, 36 frames a second |
+
+This is the foundation model idea taken further. One vision encoder serves customer cars, robotaxis, and the Optimus robot.
+
+**How it learned.** The encoder was trained on millions of internet videos, in the hope that it will recognize things no Tesla has met. Navigation learned from the routes that drivers in the fleet prefer, and parking from your own history. By late 2026, Tesla reported more than [225 megawatts](https://cleantechnica.com/2026/10/21/tesla-reports-a-great-3rd-quarter-robotaxi-fsd-finally-taking-off/){% include geometry/cite.html k="mw" %} of training computers.
+
+### Reality View: a picture made from noise
+
+The screen no longer draws icons from a list. A network paints the scene from above the car. It is a small relative of the world model, and it rests on [diffusion](https://arxiv.org/abs/2006.11239){% include geometry/cite.html k="ddpm" %}. Destroying a picture with noise is easy. So show a network the damage, and teach it to undo a little at a time.
+
+{% include geometry/motion.html id="denoise" h="226" title="How does noise become a picture?" alt="Three panels start from the same random dots. Many small steps form a car. One careless jump collapses to a point. One mean-flow jump forms the car at once." note="A real calculation on a toy picture made of dots. The third panel uses the exact end point, which a trained network would only approximate." %}
+
+Small steps are accurate but slow, because the whole network runs at every step. [Mean flow](https://arxiv.org/abs/2505.13447){% include geometry/cite.html k="mf" %} learns the average direction of the journey, so it can arrive in one jump. Musk says the display uses a conditional form of it. It starts from the last picture with noise added, is guided by what the cameras just saw, and runs on half of one accelerator.
+
+A beautiful display is not proof of understanding. The screen and the steering share the same eyes, but they are different minds.
+
+<details class="deep" markdown="1">
+<summary>Diffusion and mean flow in equations</summary>
+
+Mix a picture with noise, and train the network to point from one to the other.
+
+<div class="eq">
+<p>Learning to remove noise</p>
+<div>$$z_t=(1-t)\,\class{hue-a}{x}+t\,\class{hue-b}{\epsilon},\qquad \min_\theta\;\mathbb E\,\Big\|\,v_\theta(z_t,t\mid c)-\big(\class{hue-b}{\epsilon}-\class{hue-a}{x}\big)\Big\|^{2}$$</div>
+<dl>
+<dt>$\class{hue-a}{x}$</dt><dd>a real picture</dd>
+<dt>$\class{hue-b}{\epsilon}$</dt><dd>pure noise</dd>
+<dt>$z_t$</dt><dd>a mixture of the two, from clean at 0 to noise at 1</dd>
+<dt>$v_\theta$</dt><dd>the direction from picture to noise, as the network guesses it</dd>
+<dt>$c$</dt><dd>the condition: what the cameras saw, or what the car did</dd>
+</dl>
+</div>
+
+Following $v$ backward in small steps leads from noise to a picture. Mean flow learns the average of $v$ over the whole path.
+
+<div class="eq">
+<p>Mean flow</p>
+<div>$$u(z_t,r,t)=\frac{1}{t-r}\int_{r}^{t}\class{hue-b}{v(z_\tau,\tau)}\,d\tau\qquad\Longrightarrow\qquad \class{hue-a}{x}\;=\;z_1-u_\theta(z_1,\,0,\,1\mid c)$$</div>
+<dl>
+<dt>$\class{hue-b}{v}$</dt><dd>the small correction at each instant</dd>
+<dt>$u$</dt><dd>its average between two moments</dd>
+<dt>$z_1,\ \class{hue-a}{x}$</dt><dd>the noisy start, and the finished picture</dd>
+<dt>$c$</dt><dd>the camera features that guide it</dd>
+</dl>
+</div>
+
+How many steps Tesla uses in the car is not public.
+
+</details>
+
+### In the car: the wall is memory
+
+The features refresh every 56 milliseconds. At 30 m/s, the car moves 1.7 meters between two looks. And at every look, the network must read its own weights again.
+
+<div class="eq">
+<p>The cost of reading a network</p>
+<div>$$\underbrace{\class{hue-a}{3\ \text{GB}}}_{\text{weights}}\;\times\;\underbrace{\class{hue-b}{18\ \text{s}^{-1}}}_{\text{looks per second}}\;=\;54\ \text{GB/s}$$</div>
+</div>
+
+One Hardware 3 chip can move about [68 GB/s](https://en.wikichip.org/wiki/FSD_Chip){% include geometry/cite.html k="wchip" %}. These weights alone would take four fifths of that, before a single image arrives. AI4 is estimated at [384 GB/s](https://electrek.co/2025/11/25/tesla-ai4-vs-nvidia-thor-reality-self-driving-computers/){% include geometry/cite.html k="thor" %}. This is my rough count, but it suggests why older cars did not receive v15.
+
+Even AI4 is [nearly full](https://electrek.co/2026/11/23/tesla-fsd-v15-ai4-last-shot-compute-limit/){% include geometry/cite.html k="ai4" %}. The second chip, meant to take over if the first fails, now also decodes video and paints the display. Tesla has not explained how much of the driving one chip can carry alone. Nor has it explained how a driving model of 3 billion parameters fits its earlier talk of [10 billion](https://www.notateslaapp.com/news/4679/tesla-ai-chief-talks-about-whats-coming-in-fsd-v15){% include geometry/cite.html k="p10" %}.
+
+A chip is not as fast as it can multiply. It is as fast as it can remember.
+{: .takeaway}
+
+## What comes next
+
+**Maps that learn.** A camera cannot see around a corner. A map can. After years of arguing against detailed maps, Tesla said in October 2026 that it is [building its own](https://electrek.co/2026/10/22/tesla-building-own-maps-fsd-after-mocking-maps/){% include geometry/cite.html k="map" %}, learned from the fleet. The clean way to use one is as a prior, with the cameras as evidence.
+
+<div class="eq">
+<p>What to believe about the road</p>
+<div>$$\underbrace{p(\text{road}\mid \class{hue-b}{\text{images}},\,\class{hue-a}{\text{map}})}_{\text{belief}}\;\propto\;\underbrace{p(\class{hue-b}{\text{images}}\mid\text{road})}_{\text{what the cameras say}}\;\underbrace{p(\text{road}\mid \class{hue-a}{\text{map}})}_{\text{what to expect}}$$</div>
+</div>
+
+When the view is clear, the first term decides. When a truck hides the sign, the second one carries you through.
+
+**New chips, for robots first.** Musk says the next chip, AI5, goes to the Optimus robot, and that cars will stay on AI4.
+
+| Computer | In cars | Compute | Memory |
+| --- | --- | --- | --- |
+| Hardware 3 | 2019 | 144 trillion operations per second | 68 GB/s per chip |
+| AI4 | 2023 | Not published. Estimates run from 100 to 500 trillion | 16 GB per chip, 384 GB/s by one estimate |
+| AI4.5 | Planned | A small gain | 24 GB per chip |
+| AI5 | Not planned for cars | [About 8 times AI4](https://www.notateslaapp.com/news/3115/musk-calls-teslas-ai5-chip-a-monster-reveals-specs-for-next-gen-fsd-hardware){% include geometry/cite.html k="ai5m" %}, by Musk's account | 96 GB, about 5 times the bandwidth |
+| AI6 | Not announced | – | 144 GB |
+
+AI5 [finished its design](https://electrek.co/2026/04/15/tesla-ai5-chip-taped-out-musk-ai6-dojo3/){% include geometry/cite.html k="ai5" %} in April 2026, with volume production expected in 2027.
+
+**Cars without a driver.** On its [October 2026 earnings call](https://stockanalysis.com/stocks/tsla/transcripts/712902-q3-2026/){% include geometry/cite.html k="q3" %}, Tesla suggested that the first customer cars could join its robotaxi fleet around the second quarter of 2027. Its dates have often slipped.
+
+## What is still open
+
+**Is it safe enough?** The version sold to customers is called FSD (Supervised), and the driver remains responsible. Tesla also runs driverless robotaxis in several cities. For v15 it claims 25 times fewer critical interventions, without saying compared with what. To show with 95% confidence that a system is at least as safe as people, it would need about 275 million miles without a death, as [RAND calculated](https://www.rand.org/pubs/research_reports/RR1478.html){% include geometry/cite.html k="rand" %}. Every new version raises the question again.
+
+**Are cameras enough?** Tesla removed radar in 2021. Most other driverless programs kept radar and lidar, which measure distance directly and fail for different reasons than a camera does. In March 2026 the US safety agency NHTSA upgraded [an investigation](https://static.nhtsa.gov/odi/inv/2026/INOA-EA26002-10023.pdf){% include geometry/cite.html k="ea" %} into nine crashes in poor visibility, one of them fatal. In those it reviewed, it wrote, the system did not detect that its view was impaired, or did not warn the driver until immediately before the crash. The case was still open in the sources I found.
+
+A sensor can be blind. A system must never be blind to its blindness.
+{: .takeaway}
+
+## What to remember
+
+1. **2019, share the body.** Many tasks, one set of features.
+2. **2021, share the space.** BEV puts all cameras on one map. The data engine keeps improving it.
+3. **2022, ask better questions.** Is it solid, and where is it going? How do the lanes connect? Which future is best?
+4. **2024, remove the doors.** One foundation model, from pixels to controls.
+5. **2025, practice.** A world model lets the network make its mistakes in private.
+6. **2026, share the eyes.** One way of seeing, for every machine.
+
+Every step replaced a rule that someone wrote with a judgment that something learned. The gain is a car that handles what nobody foresaw. The price is that nobody can read why.
+
+<details class="deep" markdown="1">
+<summary>Watch the original talks</summary>
+
+| Talk | Section | Start |
+| --- | --- | --- |
+| [AI Day 2021](https://www.youtube.com/watch?v=j0z4FweCy4M&t=3130s) | HydraNet | 52:10 |
+| [AI Day 2021](https://www.youtube.com/watch?v=j0z4FweCy4M&t=3660s) | Vector space and attention | 1:01:00 |
+| [AI Day 2021](https://www.youtube.com/watch?v=j0z4FweCy4M&t=3885s) | Memory and video | 1:04:45 |
+| [CVPR 2022, Ashok Elluswamy](https://www.youtube.com/watch?v=jPCV4GKX9Dw) | Occupancy networks | – |
+| [AI Day 2022](https://www.youtube.com/watch?v=ODSJsviD_SU&t=3872s) | Planning | 1:04:32 |
+| [AI Day 2022](https://www.youtube.com/watch?v=ODSJsviD_SU&t=4331s) | Occupancy network | 1:12:11 |
+| [AI Day 2022](https://www.youtube.com/watch?v=ODSJsviD_SU&t=5148s) | Lanes and objects | 1:25:48 |
+| [AI Day 2022](https://www.youtube.com/watch?v=ODSJsviD_SU&t=6813s) | Data engine | 1:53:33 |
+| [CVPR 2023, Ashok Elluswamy](https://www.youtube.com/watch?v=6x-Xb_uT7ts) | Occupancy and world models | – |
+
+</details>
+
+## References
+
+{% include geometry/references.html %}

@@ -1,0 +1,43 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 740 300" class="geo-diagram" style="min-width:680px;max-width:828px" role="img" aria-label="Before and after version 12. Before, modules pass small summaries. After, one network maps video to controls and errors flow back through all of it.">
+<rect x="6" y="6" width="728" height="132" rx="10" class="panel"/>
+<text x="20" y="28" text-anchor="start" class="b" font-size="13.5">Before: a chain of modules</text>
+<rect x="20" y="52" width="96" height="48" rx="8" class="node io"/>
+<text x="68" y="81" text-anchor="middle" class="b" font-size="14.5">Video</text>
+<rect x="166" y="52" width="130" height="48" rx="8" class="node key"/>
+<text x="231" y="81" text-anchor="middle" class="b" font-size="14.5">Perception</text>
+<rect x="384" y="52" width="130" height="48" rx="8" class="node warmnode"/>
+<text x="449" y="81" text-anchor="middle" class="b" font-size="14.5">Planner</text>
+<rect x="602" y="52" width="118" height="48" rx="8" class="node io"/>
+<text x="661" y="81" text-anchor="middle" class="b" font-size="14.5">Controls</text>
+<path d="M116 76L166 76" class="wire "/>
+<path d="M166.0 76.0L158.8 72.5L158.8 79.5Z" class="tip "/>
+<path d="M296 76L384 76" class="wire "/>
+<path d="M384.0 76.0L376.8 72.5L376.8 79.5Z" class="tip "/>
+<path d="M514 76L602 76" class="wire "/>
+<path d="M602.0 76.0L594.8 72.5L594.8 79.5Z" class="tip "/>
+<text x="340" y="66" text-anchor="middle" class="soft" font-size="12">boxes, lanes</text>
+<text x="558" y="66" text-anchor="middle" class="soft" font-size="12">a path</text>
+<path d="M340 86V112M558 86V112" class="wire warm dash"/>
+<text x="449" y="126" text-anchor="middle" class="soft" font-size="12">everything else is lost at these two doors</text>
+<rect x="6" y="152" width="728" height="142" rx="10" class="panel"/>
+<text x="20" y="174" text-anchor="start" class="b" font-size="13.5">After: one network</text>
+<rect x="20" y="198" width="96" height="48" rx="8" class="node io"/>
+<text x="68" y="227" text-anchor="middle" class="b" font-size="14.5">Video</text>
+<rect x="166" y="190" width="348" height="64" rx="8" class="node key"/>
+<text x="340" y="218.5" text-anchor="middle" class="b" font-size="14.5">One neural network</text>
+<text x="340" y="235.5" text-anchor="middle" class="soft" font-size="12.5">trained on millions of clips of human driving</text>
+<rect x="602" y="198" width="118" height="48" rx="8" class="node io"/>
+<text x="661" y="227" text-anchor="middle" class="b" font-size="14.5">Controls</text>
+<path d="M116 222L166 222" class="wire "/>
+<path d="M166.0 222.0L158.8 218.5L158.8 225.5Z" class="tip "/>
+<path d="M514 222L602 222" class="wire "/>
+<path d="M602.0 222.0L594.8 218.5L594.8 225.5Z" class="tip "/>
+<path d="M661 246L661 278L186 278L186 256" class="wire warm"/>
+<path d="M186.0 256.0L182.5 263.2L189.5 263.2Z" class="tip warm"/>
+<text x="424" y="272" text-anchor="middle" class="soft" font-size="12">errors travel all the way back to the first layer</text>
+</svg>
+</div>
+<figcaption><strong>Figure 11.</strong> The change in version 12. Tesla has not published the inside of this network.</figcaption>
+</figure>
