@@ -1,6 +1,6 @@
-<script src="{{ base_path }}/assets/js/main.min.js"></script>
+<script src="{{ base_path }}/assets/js/main.min.js?v={{ site.time | date: '%s' }}"></script>
 
 {% include analytics.html %}
 
-{% if page.guide %}<script defer src="{{ '/assets/js/geometry.js' | relative_url }}"></script>
-<script defer src="{{ '/assets/js/geometry-motion.js' | relative_url }}"></script>{% endif %}
+{% if page.guide %}<script defer src="{{ '/assets/js/geometry.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/geometry-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
