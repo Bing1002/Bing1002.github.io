@@ -1,0 +1,68 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 740 392" class="geo-diagram" style="min-width:690px;max-width:828px" role="img" aria-label="A possible next map. Sensors produce tokens that ask a tile for memories. The tile holds readable facts and learned impressions. A shared network combines both with what is seen. Surprises are replayed overnight and written back.">
+<rect x="6" y="6" width="200" height="262" rx="10" class="panel"/>
+<text x="18" y="27" text-anchor="start" class="b accent-text" font-size="13">1</text>
+<text x="30" y="27" text-anchor="start" class="b" font-size="13">See</text>
+<rect x="228" y="6" width="230" height="262" rx="10" class="panel"/>
+<text x="240" y="27" text-anchor="start" class="b accent-text" font-size="13">2</text>
+<text x="252" y="27" text-anchor="start" class="b" font-size="13">Remember</text>
+<rect x="480" y="6" width="254" height="262" rx="10" class="panel"/>
+<text x="492" y="27" text-anchor="start" class="b accent-text" font-size="13">3</text>
+<text x="504" y="27" text-anchor="start" class="b" font-size="13">Combine</text>
+<rect x="6" y="284" width="728" height="100" rx="10" class="panel"/>
+<text x="18" y="305" text-anchor="start" class="b accent-text" font-size="13">4</text>
+<text x="30" y="305" text-anchor="start" class="b" font-size="13">Learn, later</text>
+<rect x="22" y="44" width="168" height="56" rx="8" class="node "/>
+<text x="106" y="68.5" text-anchor="middle" class="b" font-size="14.5">Sensors</text>
+<text x="106" y="85.5" text-anchor="middle" class="soft" font-size="12.5">camera, lidar, radar</text>
+<rect x="22" y="140" width="168" height="66" rx="8" class="node "/>
+<text x="106" y="169.5" text-anchor="middle" class="b" font-size="14.5">What I see now</text>
+<text x="106" y="186.5" text-anchor="middle" class="soft" font-size="12.5">200 tokens × 128</text>
+<path d="M106 100L106 140" class="wire "/>
+<path d="M106.0 140.0L109.5 132.8L102.5 132.8Z" class="tip "/>
+<rect x="244" y="38" width="198" height="76" rx="8" class="node "/>
+<text x="343" y="64" text-anchor="middle" class="b" font-size="14.5">Facts</text>
+<text x="343" y="81" text-anchor="middle" class="soft" font-size="12.5">lines, links, rules, signs</text>
+<text x="343" y="98" text-anchor="middle" class="soft" font-size="12.5">readable, 1.2 KB a tile</text>
+<rect x="244" y="136" width="198" height="76" rx="8" class="node key"/>
+<text x="343" y="162" text-anchor="middle" class="b" font-size="14.5">Impressions</text>
+<text x="343" y="179" text-anchor="middle" class="soft" font-size="12.5">50 tokens × 128</text>
+<text x="343" y="196" text-anchor="middle" class="soft" font-size="12.5">learned, 6.4 KB a tile</text>
+<path d="M190 173L244 173" class="wire "/>
+<path d="M244.0 173.0L236.8 169.5L236.8 176.5Z" class="tip "/>
+<text x="217" y="164" text-anchor="middle" class="soft" font-size="11.5">ask</text>
+<path d="M166 206L166 244" class="wire"/>
+<path d="M166 244L469 244" class="wire"/>
+<path d="M469 244L469 76" class="wire"/>
+<path d="M442 173L469 173" class="wire"/>
+<path d="M442 76L496 76" class="wire "/>
+<path d="M496.0 76.0L488.8 72.5L488.8 79.5Z" class="tip "/>
+<rect x="496" y="44" width="222" height="62" rx="8" class="node key"/>
+<text x="607" y="71.5" text-anchor="middle" class="b" font-size="14.5">Shared network</text>
+<text x="607" y="88.5" text-anchor="middle" class="soft" font-size="12.5">knows how roads work</text>
+<rect x="496" y="140" width="222" height="96" rx="8" class="node "/>
+<text x="607" y="167.5" text-anchor="middle" class="b" font-size="14.5">Answers</text>
+<text x="607" y="184.5" text-anchor="middle" class="soft" font-size="12.5">where I am</text>
+<text x="607" y="201.5" text-anchor="middle" class="soft" font-size="12.5">lanes near and beyond</text>
+<text x="607" y="218.5" text-anchor="middle" class="soft" font-size="12.5">what usually happens here</text>
+<path d="M607 106L607 140" class="wire "/>
+<path d="M607.0 140.0L610.5 132.8L603.5 132.8Z" class="tip "/>
+<rect x="22" y="316" width="168" height="54" rx="8" class="node "/>
+<text x="106" y="339.5" text-anchor="middle" class="b" font-size="14.5">Surprise</text>
+<text x="106" y="356.5" text-anchor="middle" class="soft" font-size="12.5">seen, minus recalled</text>
+<rect x="244" y="316" width="198" height="54" rx="8" class="node "/>
+<text x="343" y="339.5" text-anchor="middle" class="b" font-size="14.5">Overnight replay</text>
+<text x="343" y="356.5" text-anchor="middle" class="soft" font-size="12.5">many drives must agree</text>
+<path d="M130 206L130 316" class="wire "/>
+<path d="M130.0 316.0L133.5 308.8L126.5 308.8Z" class="tip "/>
+<path d="M190 343L244 343" class="wire "/>
+<path d="M244.0 343.0L236.8 339.5L236.8 346.5Z" class="tip "/>
+<path d="M343 316L343 212" class="wire "/>
+<path d="M343.0 212.0L339.5 219.2L346.5 219.2Z" class="tip "/>
+<text x="462" y="334" text-anchor="start" class="" font-size="12.5">True of this road? Write it in the tile.</text>
+<text x="462" y="356" text-anchor="start" class="" font-size="12.5">True of all roads? Train the network.</text>
+</svg>
+</div>
+<figcaption><strong>Figure 11.</strong> A sketch of a next map, for one tile of 500 m. This is my own proposal, not a system in use.</figcaption>
+</figure>

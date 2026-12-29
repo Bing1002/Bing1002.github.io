@@ -1,0 +1,92 @@
+<figure>
+<div class="geo-scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 740 372" class="geo-diagram" style="min-width:680px;max-width:828px" role="img" aria-label="Localization pipeline. Fast motion sensors predict. Camera, lidar and radar each compare what they see with a layer of the map. Every comparison is weighed and combined.">
+<rect x="6" y="6" width="176" height="360" rx="10" class="panel"/>
+<text x="18" y="27" text-anchor="start" class="b accent-text" font-size="13">1</text>
+<text x="30" y="27" text-anchor="start" class="b" font-size="13">Feel the motion</text>
+<rect x="20" y="44" width="148" height="46" rx="8" class="node "/>
+<text x="94" y="63.5" text-anchor="middle" class="b" font-size="14.5">IMU</text>
+<text x="94" y="80.5" text-anchor="middle" class="soft" font-size="12.5">turning, pushing</text>
+<rect x="20" y="106" width="148" height="46" rx="8" class="node "/>
+<text x="94" y="125.5" text-anchor="middle" class="b" font-size="14.5">Wheels</text>
+<text x="94" y="142.5" text-anchor="middle" class="soft" font-size="12.5">distance</text>
+<rect x="20" y="168" width="148" height="46" rx="8" class="node "/>
+<text x="94" y="187.5" text-anchor="middle" class="b" font-size="14.5">Radar speed</text>
+<text x="94" y="204.5" text-anchor="middle" class="soft" font-size="12.5">from one scan</text>
+<rect x="20" y="262" width="148" height="52" rx="8" class="node key"/>
+<text x="94" y="284.5" text-anchor="middle" class="b" font-size="14.5">Predict</text>
+<text x="94" y="301.5" text-anchor="middle" class="soft" font-size="12.5">hundreds a second</text>
+<path d="M94 214L94 262" class="wire "/>
+<path d="M94.0 262.0L97.5 254.8L90.5 254.8Z" class="tip "/>
+<text x="94" y="338" text-anchor="middle" class="soft" font-size="12">smooth, but drifts</text>
+<rect x="194" y="6" width="330" height="360" rx="10" class="panel"/>
+<text x="206" y="27" text-anchor="start" class="b accent-text" font-size="13">2</text>
+<text x="218" y="27" text-anchor="start" class="b" font-size="13">Compare with the map</text>
+<rect x="208" y="44" width="108" height="48" rx="8" class="node "/>
+<text x="262" y="64.5" text-anchor="middle" class="b" font-size="14.5">Camera</text>
+<text x="262" y="81.5" text-anchor="middle" class="soft" font-size="12.5">lines, signs</text>
+<rect x="404" y="44" width="108" height="48" rx="8" class="node key"/>
+<text x="458" y="73" text-anchor="middle" class="b" font-size="14.5">Lanes, signs</text>
+<path d="M316 68L404 68" class="wire "/>
+<path d="M404.0 68.0L396.8 64.5L396.8 71.5Z" class="tip "/>
+<path d="M404 68L316 68" class="wire "/>
+<path d="M316.0 68.0L323.2 71.5L323.2 64.5Z" class="tip "/>
+<text x="360" y="60" text-anchor="middle" class="soft" font-size="11.5">match</text>
+<text x="360" y="106" text-anchor="middle" class="soft" font-size="11.5">sideways</text>
+<rect x="208" y="118" width="108" height="48" rx="8" class="node "/>
+<text x="262" y="138.5" text-anchor="middle" class="b" font-size="14.5">Lidar</text>
+<text x="262" y="155.5" text-anchor="middle" class="soft" font-size="12.5">shapes</text>
+<rect x="404" y="118" width="108" height="48" rx="8" class="node key"/>
+<text x="458" y="147" text-anchor="middle" class="b" font-size="14.5">Surfaces</text>
+<path d="M316 142L404 142" class="wire "/>
+<path d="M404.0 142.0L396.8 138.5L396.8 145.5Z" class="tip "/>
+<path d="M404 142L316 142" class="wire "/>
+<path d="M316.0 142.0L323.2 145.5L323.2 138.5Z" class="tip "/>
+<text x="360" y="134" text-anchor="middle" class="soft" font-size="11.5">match</text>
+<text x="360" y="180" text-anchor="middle" class="soft" font-size="11.5">both ways</text>
+<rect x="208" y="192" width="108" height="48" rx="8" class="node "/>
+<text x="262" y="212.5" text-anchor="middle" class="b" font-size="14.5">Radar</text>
+<text x="262" y="229.5" text-anchor="middle" class="soft" font-size="12.5">metal, edges</text>
+<rect x="404" y="192" width="108" height="48" rx="8" class="node key"/>
+<text x="458" y="221" text-anchor="middle" class="b" font-size="14.5">Structures</text>
+<path d="M316 216L404 216" class="wire "/>
+<path d="M404.0 216.0L396.8 212.5L396.8 219.5Z" class="tip "/>
+<path d="M404 216L316 216" class="wire "/>
+<path d="M316.0 216.0L323.2 219.5L323.2 212.5Z" class="tip "/>
+<text x="360" y="208" text-anchor="middle" class="soft" font-size="11.5">match</text>
+<text x="360" y="254" text-anchor="middle" class="soft" font-size="11.5">in any weather</text>
+<rect x="208" y="266" width="108" height="48" rx="8" class="node io"/>
+<text x="262" y="286.5" text-anchor="middle" class="b" font-size="14.5">Satellites</text>
+<text x="262" y="303.5" text-anchor="middle" class="soft" font-size="12.5">position</text>
+<rect x="404" y="266" width="108" height="48" rx="8" class="node key"/>
+<text x="458" y="295" text-anchor="middle" class="b" font-size="14.5">Earth</text>
+<path d="M316 290L404 290" class="wire "/>
+<path d="M404.0 290.0L396.8 286.5L396.8 293.5Z" class="tip "/>
+<path d="M404 290L316 290" class="wire "/>
+<path d="M316.0 290.0L323.2 293.5L323.2 286.5Z" class="tip "/>
+<text x="360" y="282" text-anchor="middle" class="soft" font-size="11.5">match</text>
+<text x="360" y="328" text-anchor="middle" class="soft" font-size="11.5">roughly, everywhere</text>
+<rect x="536" y="6" width="198" height="360" rx="10" class="panel"/>
+<text x="548" y="27" text-anchor="start" class="b accent-text" font-size="13">3</text>
+<text x="560" y="27" text-anchor="start" class="b" font-size="13">Weigh and combine</text>
+<rect x="552" y="92" width="166" height="64" rx="8" class="node key"/>
+<text x="635" y="112" text-anchor="middle" class="b" font-size="14.5">Fuse</text>
+<text x="635" y="129" text-anchor="middle" class="soft" font-size="12.5">trust each one as much</text>
+<text x="635" y="146" text-anchor="middle" class="soft" font-size="12.5">as it deserves</text>
+<path d="M518 124L552 124" class="wire "/>
+<path d="M552.0 124.0L544.8 120.5L544.8 127.5Z" class="tip "/>
+<path d="M168 288L188 288L188 358L530 358L530 140L552 140" class="wire "/>
+<path d="M552.0 140.0L544.8 136.5L544.8 143.5Z" class="tip "/>
+<path d="M635 156L635 196" class="wire "/>
+<path d="M635.0 196.0L638.5 188.8L631.5 188.8Z" class="tip "/>
+<rect x="552" y="196" width="166" height="56" rx="8" class="node "/>
+<text x="635" y="220.5" text-anchor="middle" class="b" font-size="14.5">Pose</text>
+<text x="635" y="237.5" text-anchor="middle" class="soft" font-size="12.5">place, heading, doubt</text>
+<path d="M635 252L635 286" class="wire warm"/>
+<path d="M635.0 286.0L638.5 278.8L631.5 278.8Z" class="tip warm"/>
+<text x="635" y="304" text-anchor="middle" class="soft" font-size="12">corrects the drift</text>
+<text x="635" y="320" text-anchor="middle" class="soft" font-size="12">and the next guess</text>
+</svg>
+</div>
+<figcaption><strong>Figure 8.</strong> Localization with a light map. No single comparison has to be right every time, as long as they fail for different reasons.</figcaption>
+</figure>

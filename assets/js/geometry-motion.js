@@ -172,6 +172,232 @@
       }};
     },
 
+    // Ten seconds of localization on a light map: a Kalman filter along the road and one across it.
+    // Grid-cell code: three repeating rulers, each ambiguous alone, name one place together.
+    rulers() {
+      const P = [7, 8, 9], span = 504, X = x => 20 + 600 * x / span;
+      const fits = (x, step) => { const out = []; for (let v = ((x % step) + step) % step; v < span; v += step) out.push(v); return out; };
+      return {seconds: 14, fits, render(u, g) {
+        const n = u < .2 ? 1 : u < .4 ? 2 : 3, x = 187 + (u < .55 ? 0 : 150 * (u - .55) / .45), step = P.slice(0, n).reduce((a, b) => a * b, 1), all = fits(x, step);
+        g.draw('rect', {x: 10, y: 14, width: 620, height: 30, class: 'road'}); g.truck(X(x), 29, .72);
+        P.forEach((p, k) => { const y = 78 + 46 * k, on = k < n;
+          g.text(10, y - 10, `Ruler ${k + 1} repeats every ${p} m`, 'start', 'tiny');
+          if (on) for (const v of fits(x, p)) g.draw('line', {x1: X(v), x2: X(v), y1: y, y2: y + 18, class: '', style: 'stroke-width:2;opacity:.45'});
+          else g.draw('line', {x1: 20, x2: 620, y1: y + 9, y2: y + 9, class: 'axis', style: 'opacity:.2'}); });
+        g.text(10, 220, 'Where they all agree', 'start', 'tiny');
+        for (const v of all) g.draw('line', {x1: X(v), x2: X(v), y1: 230, y2: 260, class: 'alt', style: `stroke-width:${n === 3 ? 5 : 2.5}`});
+        g.draw('line', {x1: 20, x2: 620, y1: 262, y2: 262, class: 'axis', style: 'opacity:.4'});
+        return n < 3 ? `${n === 1 ? 'One ruler' : 'Two rulers'}: ${all.length} possible places.` : u < .55 ? 'Three rulers: one place left out of 504.' : `The truck moves, every ruler slides, and the answer follows: ${Math.round(x)} m.`;
+      }};
+    },
+    // Two trucks reach a hidden bend: one knows it from the map, one must see it first.
+    foresight() {
+      const V = 25, W = Math.sqrt(.98 / .01), bend = 2200, soft = .98, sight = 120, late = sight - V;
+      const run = (a, from) => { const out = []; let x = 1780, v = V;
+        for (let t = 0; t <= 34; t += .05) { out.push([x, v, x >= from && v > W]); if (x >= from && v > W) v = Math.max(W, v - a * .05); x += v * .05; } return out; };
+      const a2 = (V * V - W * W) / (2 * late), from = bend - (V * V - W * W) / (2 * soft), A = run(soft, from), B = run(a2, bend - late);
+      return {seconds: 11, a2, from, A, B, render(u, g) {
+        const i = Math.round(u * 460), X = x => 66 + 1.17 * (x - 1780), Y = v => 274 - 3.7 * v, end = 2240;
+        [[A, 46, 'With a map', ''], [B, 112, 'Eyes only', 'alt']].forEach(([L, y, name, c], k) => {
+          const [x, , braking] = L[i], q = Math.min(x, end);
+          g.text(10, y - 21, name, 'start'); g.draw('rect', {x: 10, y: y - 13, width: 620, height: 26, class: 'road'});
+          g.draw('line', {x1: X(bend), x2: X(bend), y1: y - 15, y2: y + 15, style: 'stroke-width:3'});
+          if (k && x < bend) g.draw('line', {x1: X(q), x2: Math.min(X(q) + 1.17 * sight, X(bend)), y1: y, y2: y, class: 'alt', style: 'stroke-width:2;stroke-dasharray:4 3'});
+          g.truck(X(q), y, .72);
+          if (braking) g.text(X(q) - 16, y + 30, `braking ${((k ? a2 : soft) / 9.81).toFixed(2)} g`, 'middle', 'tiny');
+          g.path(L.slice(0, i + 1).filter(p => p[0] <= end).map(p => [X(p[0]), Y(p[1])]), 'trace ' + c);
+        });
+        g.text(X(bend), 18, 'hidden bend', 'middle', 'tiny');
+        for (const v of [0, 10, 20]) { g.draw('line', {x1: 66, x2: 604, y1: Y(v), y2: Y(v), class: 'axis', style: 'opacity:.2'}); g.text(58, Y(v) + 5, v ? `${v} m/s` : '0', 'end', 'tiny'); }
+        for (const x of [1800, 1900, 2000, 2100, 2200]) g.text(X(x), 292, `${x.toLocaleString('en-US')} m`, 'middle', 'tiny');
+        const a = A[i][0], b = B[i][0];
+        return b >= bend ? `Both make the bend at ${W.toFixed(1)} m/s. One braked at 0.10 g, the other at ${(a2 / 9.81).toFixed(2)} g.` : b >= bend - sight ? `The second truck sees the bend ${Math.round(bend - b)} m away. It must brake hard.` : a >= from ? 'The first truck is already slowing, for a bend that nobody can see yet.' : 'A bend waits behind a hillside. Only one truck knows.';
+      }};
+    },
+    tenseconds() {
+      let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+      const dt = .05, N = 200, V = 25, vm = V * 1.006, rad = Math.PI / 180, hidden = t => t >= 4.8 && t < 6.6;
+      const marks = [{name: 'overhead sign', map: 1118, at: 1118.12, k: 'sign'}, {name: 'pole', map: 1198, at: 1197.9, k: 'pole'}, {name: 'moved sign', map: 1236, at: 1240.5, k: 'moved'}];
+      let s = 1002.4, b = 0, P = [9, 0, .008 ** 2], d = 1.3, th = 0, C = [1.5 ** 2, 0, (2 * rad) ** 2], S = 1000; const log = [], events = [];
+      for (let i = 0; i <= N; i++) {
+        const t = i * dt;
+        if (i) {
+          S += V * dt; const f = -vm * dt; s += vm * dt * (1 - b);
+          P = [P[0] + 2 * f * P[1] + f * f * P[2] + .03 ** 2 * dt, P[1] + f * P[2], P[2]];
+          const h = V * dt; d += h * th; C = [C[0] + 2 * h * C[1] + h * h * C[2] + .02 ** 2 * dt, C[1] + h * C[2], C[2] + (.25 * rad) ** 2 * dt];
+        }
+        if (i && i % 20 === 0) { const R = 36, y = S + 2.4 + .4 * gauss() - s, q = P[0] + R, k = [P[0] / q, P[1] / q]; s += k[0] * y; b += k[1] * y; P = [P[0] - k[0] * P[0], P[1] - k[0] * P[1], P[2] - k[1] * P[1]]; }
+        for (const m of marks) if (S >= m.at - 40 && !m.seen) { m.seen = t; const z = m.at - S + .1 * gauss(), R = .12 ** 2 + .2 ** 2, y = m.map - z - s, q = P[0] + R, g2 = y * y / q, e = {t, name: m.name, z, pred: m.map - s, y, before: Math.sqrt(P[0]), gate: Math.sqrt(g2)};
+          if (g2 < 9) { const k = [P[0] / q, P[1] / q]; e.K = k[0]; s += k[0] * y; b += k[1] * y; P = [P[0] - k[0] * P[0], P[1] - k[0] * P[1], P[2] - k[1] * P[1]]; e.after = Math.sqrt(P[0]); } else { e.rejected = true; e.after = e.before; } m.used = !e.rejected; events.push(e); }
+        if (!hidden(t) && t >= .3) {
+          for (const [j, z, R] of [[0, .18 + .05 * gauss(), .06 ** 2], [1, .3 * rad * gauss(), (.3 * rad) ** 2]]) {
+            const y = z - (j ? th : d), q = (j ? C[2] : C[0]) + R, k = j ? [C[1] / q, C[2] / q] : [C[0] / q, C[1] / q]; d += k[0] * y; th += k[1] * y;
+            C = j ? [C[0] - k[0] * C[1], C[1] - k[0] * C[2], C[2] - k[1] * C[2]] : [C[0] - k[0] * C[0], C[1] - k[0] * C[1], C[2] - k[1] * C[1]]; }
+        }
+        log.push({t, S, s, es: s - S, ss: Math.sqrt(P[0]), d, sd: Math.sqrt(C[0]), b});
+      }
+      return {seconds: 16, log, events, render(u, g) {
+        const i = Math.round(u * N), q = log[i], X = v => 24 + 2.05 * (v - 995), Y = v => 66 - 11 * v, T = t => 74 + 53 * t, L = e => 262 - 34 * (Math.log10(e) + 2);
+        g.draw('rect', {x: 10, y: 14, width: 620, height: 104, class: 'road'});
+        g.draw('path', {d: `M10 ${Y(5.4 - 1)}H630`, class: 'mark'}); for (const l of [1.8, -1.8]) g.draw('path', {d: `M10 ${Y(l) + 0}H630`, class: 'mark dashed'});
+        if (hidden(q.t)) g.draw('rect', {x: X(q.S) - 24, y: Y(-3.9) - 12, width: 74, height: 24, rx: 3, class: 'obstacle'});
+        marks.forEach(m => { const x = X(m.map), c = m.k === 'moved' ? 'alt' : ''; g.draw('line', {x1: x, x2: x, y1: m.k === 'sign' ? 16 : 100, y2: 116, class: c, style: 'stroke-width:3'}); g.dot(x, m.k === 'sign' ? 16 : 100, 4.5, c);
+          if (m.seen !== undefined && q.t >= m.seen && q.t < m.seen + 1) g.draw('line', {x1: X(q.S), y1: Y(0), x2: X(m.at), y2: m.k === 'sign' ? 40 : 102, class: 'alt', style: 'stroke-width:1.5;stroke-dasharray:4 3'}); });
+        g.draw('ellipse', {cx: X(q.s), cy: Y(q.d), rx: Math.max(3, 2.05 * 2 * q.ss * 3), ry: Math.max(3, Math.min(46, 11 * 2 * q.sd)), class: 'cloud alt'});
+        g.truck(X(q.S), Y(.18), .72);
+        for (const [e, l] of [[10, '10 m'], [1, '1 m'], [.1, '10 cm'], [.01, '1 cm']]) { g.draw('line', {x1: T(0), x2: T(10), y1: L(e), y2: L(e), class: 'axis', style: 'opacity:.2'}); g.text(66, L(e) + 5, l, 'end', 'tiny'); }
+        for (const t of [0, 2, 4, 6, 8, 10]) g.text(T(t), 284, `${t} s`, 'middle', 'tiny');
+        g.path(log.slice(0, i + 1).map(r => [T(r.t), L(r.ss)]), 'trace alt'); g.path(log.slice(0, i + 1).map(r => [T(r.t), L(Math.min(10, r.sd))]), 'trace');
+        g.text(626, L(q.ss) - 6, u > .93 ? 'along' : '', 'end'); g.text(626, L(q.sd) - 6, u > .93 ? 'sideways' : '', 'end');
+        const e = events.filter(v => q.t >= v.t && q.t < v.t + 1).pop();
+        return q.t < .3 ? 'A satellite fix gives a rough start: 3 m along the road.' : e ? (e.rejected ? `The next sign is ${Math.abs(e.y).toFixed(1)} m from where it should be. The map is doubted, and the sign is ignored.` : `The ${e.name} is found. Along the road: ${e.before.toFixed(2)} m becomes ${e.after.toFixed(2)} m.`)
+          : hidden(q.t) ? `Another truck hides the lines. Sideways doubt grows to ${(100 * q.sd).toFixed(0)} cm.` : `Lines hold the truck to ${(100 * q.sd).toFixed(0)} cm sideways. Along the road it knows ${q.ss.toFixed(2)} m.`;
+      }};
+    },
+
+    // Two trucks with the same poor position fix: one steers by it, one steers by the paint.
+    relative() {
+      let seed = 10; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+      for (let i = 0; i < 5; i++) rnd();
+      const N = 300, fix = [0]; for (let i = 1; i <= N; i++) fix.push(fix[i - 1] * .985 + .27 * gauss());
+      const drive = seen => { let y = 0, v = 0; const out = [0]; for (let i = 1; i <= N; i++) { v += .1 * (-1.1 * seen(y, i) - 1.9 * v); y += .1 * v * 3; out.push(y); } return out; };
+      const byFix = drive((y, i) => y + fix[i]), byPaint = drive(y => y + .05 * gauss()), X = i => 60 + 520 * i / N, S = 9;
+      return {seconds: 12, render(t, g) {
+        const n = Math.max(1, Math.round(t * N));
+        [['Steers by position on a map', byFix, 'alt', 62], ['Steers by the paint it sees', byPaint, '', 188]].forEach(([name, e, c, oy]) => {
+          g.draw('rect', {x: 10, y: oy - 49, width: 620, height: 98, class: 'road'});
+          for (const l of [-5.4, 5.4]) g.draw('path', {d: `M10 ${oy + S * l}H630`, class: 'mark'}); for (const l of [-1.8, 1.8]) g.draw('path', {d: `M10 ${oy + S * l}H630`, class: 'mark dashed'});
+          g.path(e.slice(0, n + 1).map((v, i) => [X(i), oy - S * v]), 'trace' + (c ? ' alt' : ''));
+          g.draw('ellipse', {cx: X(n) - 24, cy: oy - S * (e[n] + fix[n]), rx: 30, ry: 24, class: 'cloud ' + c, style: 'opacity:.16'});
+          g.truck(X(n), oy - S * e[n], 1.45);
+          g.text(14, oy + 66, name, 'start'); const off = Math.abs(e[n]); g.text(626, oy + 66, `${off.toFixed(1)} m from the center`, 'end', off > .5 ? 'warn' : 'faint');
+        });
+        return t < .12 ? 'Both trucks have the same poor position fix. The cloud shows where it puts them.' : t < .75 ? 'One follows its fix, and wanders with it. The other uses the lines in front of it.' : 'The same fix is still good enough to say: your exit is in two kilometers.';
+      }};
+    },
+
+    // Aligning several drifting drives of one road with shared landmarks.
+    stitch() {
+      let seed = 33; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+      const K = 25, D = 5, truth = Array.from({length: K}, (_, k) => [40 + 22.5 * k, 112 + 38 * Math.sin(k / 4.2) - 8 * Math.cos(k / 2.4)]), marks = [1, 5, 9, 13, 17, 21, 24];
+      const drives = Array.from({length: D}, () => { const bend = .0075 * gauss(), scale = 1 + .012 * gauss(), a0 = .04 * gauss(), p = [[truth[0][0] + 7 * gauss(), truth[0][1] + 14 * gauss()]], step = [];
+        for (let k = 1; k < K; k++) { const a = a0 + bend * k, d = [truth[k][0] - truth[k - 1][0], truth[k][1] - truth[k - 1][1]]; step[k] = [scale * (d[0] * Math.cos(a) - d[1] * Math.sin(a)), scale * (d[0] * Math.sin(a) + d[1] * Math.cos(a))]; p[k] = [p[k - 1][0] + step[k][0], p[k - 1][1] + step[k][1]]; }
+        return {p, step, fix: p.map((_, k) => [truth[k][0] + 9 * gauss(), truth[k][1] + 9 * gauss()])}; });
+      const spread = P => { let s = 0, n = 0; marks.forEach(k => { const m = [0, 1].map(i => P.reduce((a, p) => a + p[k][i], 0) / D); P.forEach(p => { s += (p[k][0] - m[0]) ** 2 + (p[k][1] - m[1]) ** 2; n++; }); }); return Math.sqrt(s / n) / 9; };
+      const frames = []; let P = drives.map(d => d.p.map(q => q.slice()));
+      for (let it = 0; it <= 150; it++) {
+        frames.push({it, P: P.map(p => p.map(q => q.slice())), s: spread(P)});
+        const L = {}; marks.forEach(k => { L[k] = [0, 1].map(i => P.reduce((a, p) => a + p[k][i], 0) / D); });
+        P.forEach((p, d) => { for (let k = 0; k < K; k++) { let w = .02, s = drives[d].fix[k].map(v => v * .02);
+          if (k) { w += 4; s = s.map((v, i) => v + 4 * (p[k - 1][i] + drives[d].step[k][i])); } if (k < K - 1) { w += 4; s = s.map((v, i) => v + 4 * (p[k + 1][i] - drives[d].step[k + 1][i])); }
+          if (L[k]) { w += 5; s = s.map((v, i) => v + 5 * L[k][i]); } p[k] = s.map((v, i) => p[k][i] + .16 * (v / w - p[k][i])); } }); }
+      return {seconds: 11, render(t, g) {
+        const u = Math.max(0, Math.min(1, (t - .15) / .7)), F = frames[Math.min(frames.length - 1, Math.floor(u * u * (frames.length - 1)))];
+        g.draw('rect', {x: 6, y: 8, width: 628, height: 206, rx: 8, class: 'frame'});
+        if (t > .1) marks.forEach(k => { for (let d = 1; d < D; d++) g.draw('line', {x1: F.P[0][k][0], y1: F.P[0][k][1], x2: F.P[d][k][0], y2: F.P[d][k][1], class: 'alt', style: 'stroke-width:1.6;opacity:.7'}); });
+        F.P.forEach((p, d) => { g.path(p, 'drive'); marks.forEach(k => g.dot(p[k][0], p[k][1], 3.6, 'alt')); });
+        g.text(14, 236, 'five drives of one road', 'start'); g.text(626, 236, `they disagree by ${F.s.toFixed(1)} m`, 'end', F.s > .6 ? 'warn' : 'faint');
+        return t < .1 ? 'Five trucks drove the same road. Each believes a slightly different shape.' : u < 1 ? 'Dots are the same signs, seen by all. Pull them together, and bend each drive as little as possible.' : 'Now the drives agree, and what they saw can be merged.';
+      }};
+    },
+
+    // A car without satellites finds itself on a street map from distance and turns alone.
+    streets() {
+      const V = [[30, 40], [150, 28], [290, 44], [430, 30], [600, 46], [24, 128], [172, 118], [282, 134], [452, 122], [606, 132], [36, 216], [150, 222], [300, 210], [440, 224], [598, 214]];
+      const E = [[0, 1], [1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [7, 8], [8, 9], [10, 11], [11, 12], [12, 13], [13, 14], [0, 5], [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [6, 11], [7, 12], [8, 13], [9, 14]];
+      const next = V.map((_, i) => E.filter(e => e.includes(i)).map(e => e[0] === i ? e[1] : e[0]));
+      const len = (a, b) => Math.hypot(V[b][0] - V[a][0], V[b][1] - V[a][1]), dir = (a, b) => Math.atan2(V[b][1] - V[a][1], V[b][0] - V[a][0]);
+      const wrap = d => Math.atan2(Math.sin(d), Math.cos(d)), at = (a, b, s) => { const u = s / len(a, b); return [V[a][0] + (V[b][0] - V[a][0]) * u, V[a][1] + (V[b][1] - V[a][1]) * u]; };
+      const route = [5, 6, 1, 2, 7, 12, 13, 8, 9], STEP = 6;
+      let seg = 0, s = 40; const truth = [];
+      while (seg < route.length - 1) { const a = route[seg], b = route[seg + 1]; truth.push({p: at(a, b, s), h: dir(a, b)}); s += STEP; if (s >= len(a, b)) { s -= len(a, b); seg++; } }
+      let H = []; E.forEach(([a, b]) => [[a, b], [b, a]].forEach(([p, q]) => { for (let d = 3; d < len(p, q); d += 6) H.push({a: p, b: q, s: d, h0: dir(p, q), w: 1}); }));
+      const frames = truth.map((t, k) => {
+        if (k) { const out = new Map();
+          H.forEach(q => { let list = [{...q, s: q.s + STEP}];
+            if (list[0].s >= len(q.a, q.b)) { const rest = list[0].s - len(q.a, q.b), opts = next[q.b].filter(n => n !== q.a); list = opts.map(n => ({...q, a: q.b, b: n, s: rest, w: q.w / opts.length})); }
+            list.forEach(r => { const e = wrap((dir(r.a, r.b) - r.h0) - (t.h - truth[0].h)) / .12; r.w *= Math.exp(-.45 * Math.min(4, e * e / 2));
+              const key = [r.a, r.b, Math.round(r.s / 5), r.h0.toFixed(2)].join(); const o = out.get(key); if (o) o.w += r.w; else out.set(key, r); }); });
+          H = [...out.values()]; }
+        const top = Math.max(...H.map(q => q.w)); H = H.filter(q => q.w > top * 2e-3); const sum = H.reduce((a, q) => a + q.w, 0); H.forEach(q => { q.w /= sum; });
+        const spots = new Map(); H.forEach(q => { const [x, y] = at(q.a, q.b, q.s), key = Math.round(x / 18) + ',' + Math.round(y / 18), o = spots.get(key) || {x: 0, y: 0, w: 0}; o.x += x * q.w; o.y += y * q.w; o.w += q.w; spots.set(key, o); });
+        const list = [...spots.values()].map(o => [o.x / o.w, o.y / o.w, o.w]), m = Math.max(...list.map(o => o[2]));
+        return {list, m, n: list.filter(o => o[2] > .12 * m).length};
+      });
+      return {seconds: 15, render(t, g) {
+        const k = Math.min(truth.length - 1, Math.floor(t * truth.length)), F = frames[k], T = truth[k];
+        g.draw('rect', {x: 6, y: 8, width: 628, height: 232, rx: 8, class: 'frame'});
+        E.forEach(([a, b]) => g.draw('line', {x1: V[a][0], y1: V[a][1], x2: V[b][0], y2: V[b][1], class: 'street'}));
+        g.car(T.p[0], T.p[1], T.h * 180 / Math.PI, 4.6);
+        F.list.forEach(([x, y, w]) => { const u = w / F.m; if (u > .02) g.draw('circle', {cx: x, cy: y, r: 3 + 6 * Math.sqrt(u), class: 'alt', style: `opacity:${(.15 + .6 * u).toFixed(2)}`}); });
+        const turns = truth.slice(1, k + 1).filter((q, i) => Math.abs(wrap(q.h - truth[i].h)) > .6).length;
+        return F.n > 40 ? 'No satellite fix. The car could be on any street, facing either way.' : F.n > 2 ? `After ${turns} turn${turns === 1 ? '' : 's'}, only ${F.n} places on the map still fit the drive.` : `After ${turns} turns, one place is left. The shape of the drive gave it away.`;
+      }};
+    },
+
+    // Ego speed from one radar scan: static returns follow a cosine of the viewing angle.
+    doppler() {
+      let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+      const Vx = 25, rad = Math.PI / 180, pts = [];
+      for (let i = 0; i < 46; i++) { const a = -62 + 124 * (i + rnd() * .8) / 46, r = 60 + 120 * rnd(); pts.push({a, r, v: -Vx * Math.cos(a * rad) + .35 * gauss(), mv: 0}); }
+      for (const [a, r, u] of [[-9, 120, 21], [-5, 125, 21], [14, 150, -24], [17, 146, -24]]) pts.push({a, r, v: (u - Vx) * Math.cos(a * rad) + .3 * gauss(), mv: u});
+      pts.sort((p, q) => p.a - q.a);
+      let best = 0, keep = []; pts.forEach(p => { const c = -p.v / Math.cos(p.a * rad), inl = pts.filter(q => Math.abs(q.v + c * Math.cos(q.a * rad)) < 1.2); if (inl.length > keep.length) { keep = inl; best = c; } });
+      const est = -keep.reduce((s, p) => s + p.v * Math.cos(p.a * rad), 0) / keep.reduce((s, p) => s + Math.cos(p.a * rad) ** 2, 0);
+      return {seconds: 9, render(t, g) {
+        const O = [52, 126], S = 1.28, sweep = -64 + 128 * Math.min(1, t / .7), X = a => 372 + 244 * (a + 64) / 128, Y = v => 206 + 3.2 * v;
+        g.draw('rect', {x: 6, y: 8, width: 300, height: 236, rx: 8, class: 'road'}); g.draw('rect', {x: 330, y: 8, width: 304, height: 236, rx: 8, class: 'frame'});
+        const b = sweep * rad; if (t < .7) g.draw('path', {d: `M${O[0]} ${O[1]}L${O[0] + 250 * Math.cos(b - .05)} ${O[1] + 250 * Math.sin(b - .05)}L${O[0] + 250 * Math.cos(b + .05)} ${O[1] + 250 * Math.sin(b + .05)}Z`, class: 'cone', style: 'opacity:.3'});
+        for (const v of [0, -25, -50]) { g.draw('line', {x1: X(-64), x2: X(64), y1: Y(v), y2: Y(v), class: 'axis', style: 'opacity:.25'}); g.text(X(-64) - 6, Y(v) + 5, String(-v), 'end', 'tiny'); }
+        g.text(346, 236, 'closing speed, m/s', 'start', 'faint'); g.text(624, 236, 'viewing angle', 'end', 'faint');
+        pts.forEach(p => { if (p.a > sweep) return; const x = O[0] + S * p.r * Math.cos(p.a * rad), y = O[1] + S * p.r * Math.sin(p.a * rad); if (y < 14 || y > 238 || x > 300) return;
+          const c = Math.cos(p.a * rad), sn = Math.sin(p.a * rad), l = p.v * .8; g.draw('line', {x1: x, y1: y, x2: x + l * c, y2: y + l * sn, class: p.mv ? 'alt' : '', style: 'stroke-width:2'}); g.dot(x, y, 3.4, p.mv ? 'alt' : ''); });
+        pts.forEach(p => { if (p.a <= sweep) g.dot(X(p.a), Y(p.v), 3.4, p.mv ? 'alt' : ''); });
+        g.car(O[0] - 8, O[1], 0, 6.5);
+        if (t > .74) g.path(Array.from({length: 65}, (_, i) => -64 + 2 * i).map(a => [X(a), Y(-est * Math.cos(a * rad))]), 'trace');
+        return t < .7 ? 'The radar sweeps once. Each echo carries the speed at which that thing comes closer.' : t < .76 ? 'Things fixed to the ground fall on one smooth curve. Moving cars do not.' : `The top of the curve is the car's own speed: ${est.toFixed(1)} m/s, from a single scan.`;
+      }};
+    },
+
+    // Many drives averaged: random error shrinks, shared error stays.
+    fleet() {
+      let seed = 21; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+      const N = 100, sd = .6, bias = .08, off = Array.from({length: N}, () => [bias + sd * gauss(), .02 * gauss()]), mean = []; off.reduce((s, o, i) => { s += o[0]; mean[i] = s / (i + 1); return s; }, 0);
+      const rms = n => Math.sqrt(sd * sd / n + bias * bias), Y0 = 108, S = 34, lane = x => 18 * Math.sin((x - 20) / 120);
+      return {seconds: 11, render(t, g) {
+        const n = Math.max(1, Math.min(N, Math.round(Math.pow(N, t / .92))));
+        g.draw('rect', {x: 6, y: 8, width: 376, height: 200, rx: 8, class: 'road'}); g.draw('rect', {x: 402, y: 8, width: 232, height: 200, rx: 8, class: 'frame'});
+        const line = d => Array.from({length: 37}, (_, i) => 10 + 10 * i).map(x => [x, Math.max(12, Math.min(204, Y0 + lane(x) - S * (d[0] + d[1] * (x - 190) / 40)))]);
+        off.slice(0, n).forEach(d => g.draw('path', {d: 'M' + line(d).map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'), class: 'pass'}));
+        g.path(line([0, 0]), 'truthline'); g.path(line([mean[n - 1], 0]), 'trace alt');
+        const X = v => 440 + 88 * Math.log10(v), Y = e => 176 - 128 * (Math.log10(e) + 1.4) / 1.4;
+        g.path([1, 2, 4, 8, 16, 32, 64, 100].map(v => [X(v), Y(rms(v))]), 'trace'); g.dot(X(n), Y(rms(n)), 6, 'alt');
+        g.draw('line', {x1: X(1), x2: X(100), y1: Y(bias), y2: Y(bias), class: 'axis dashed', style: 'opacity:.6'}); g.text(X(100), Y(bias) + 18, 'shared error', 'end', 'faint');
+        g.text(416, 30, 'expected error', 'start', 'faint'); g.text(X(100), 226, '100 drives', 'end', 'faint'); g.text(X(1), 226, '1', 'start', 'faint');
+        g.text(14, 226, `${n} drive${n > 1 ? 's' : ''}`, 'start');
+        return n < 6 ? 'One cheap car draws the lane line badly.' : n < 60 ? `${n} cars disagree at random, and their average closes in on the truth.` : 'More cars stop helping. What is left is the error that all of them share.';
+      }};
+    },
+
+    // A stale map against fresh evidence, fused with and without the possibility of change.
+    stale() {
+      const sp = .1, se = .15, pc = .02, wide = 1.5, N = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+      const fuse = (m, a, b) => (m / (b * b)) / (1 / (a * a) + 1 / (b * b));
+      return {seconds: 10, render(t, g) {
+        const z = t < .3 ? .05 * Math.sin(t * 40) : 1.3 * Math.min(1, (t - .3) / .5), keep = (1 - pc) * N(z, 0, Math.hypot(sp, se)), moved = pc * N(z, 0, Math.hypot(wide, se)), p = moved / (keep + moved);
+        const naive = fuse(z, sp, se), wise = (1 - p) * naive + p * fuse(z, wide, se), X = v => 190 + 150 * v;
+        [['Trusts the map', naive, 'alt', 60], ['Doubts the map', wise, '', 160]].forEach(([name, e, c, y]) => {
+          g.draw('rect', {x: 10, y: y - 34, width: 620, height: 64, class: 'road'});
+          g.draw('rect', {x: X(0) - 3, y: y - 34, width: 6, height: 64, class: 'token'}); g.draw('rect', {x: X(z) - 3, y: y - 34, width: 6, height: 64, class: 'paint'});
+          g.car(X(e), y, -90, 9.5, ''); g.draw('line', {x1: X(e), x2: X(e), y1: y - 40, y2: y - 25, class: c, style: 'stroke-width:4'});
+          g.text(622, y + 4, name, 'end');
+        });
+        g.text(X(0) - 8, 16, 'line on the map', 'end', 'faint'); if (z > .5) g.text(X(z) + 8, 18, 'line on the road', 'start', 'faint');
+        return t < .3 ? 'The road and the map agree. Both cars follow the line.' : p < .5 ? 'The road was repainted. The line has moved, and doubt begins to grow.'
+          : `Chance that the map is old: ${(100 * p).toFixed(0)}%. The first car drives between two truths, where there is no line at all.`;
+      }};
+    },
+
     // Which cameras see a patch of ground? Fields of view are approximate.
     query() {
       const S = 7.4, O = [210, 150], P = (x, y) => [O[0] + S * x, O[1] - S * y], deg = Math.PI / 180;
